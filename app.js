@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),KEY='bosver';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('tr-TR');
 const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
-const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
+const ROOMS=[['dunya','Dünya'],['pencere','Pencere'],['tren','Tren'],['canli','Canlı'],['amerika','Amerika'],['sozler','Sözler']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 // [söz, kimin, zemin, yazı rengi]
 const QUOTES=[["Your time is limited, so don't waste it living someone else's life.","Steve Jobs, 2005","#2456ff","#ffffff"],
 ["The truth is I had to work very hard to make it look easy.","Roger Federer, 2024","#ffcf33","#1b1400"],
@@ -152,11 +152,16 @@ function ses(i,v){if(!v&&!on[i])return;audio();
 const boxed=!!window.claude,SITE='https://talhagks.github.io/works/';let sound=false,find='';
 const CITIES=Object.entries(WALKS).sort((a,b)=>a[1].n.localeCompare(b[1].n,'tr'));
 const KITA={'Kuzey Amerika':['ABD','Kanada','Meksika'],'Güney Amerika':['Arjantin','Brezilya','Şili'],Avrupa:['Almanya','Avusturya','Belçika','Çekya','Danimarka','Finlandiya','Fransa','Hollanda','İngiltere','İrlanda','İskoçya','İspanya','İsveç','İsviçre','İtalya','Macaristan','Norveç','Polonya','Portekiz','Rusya','Sırbistan','Yunanistan'],Asya:['Çin','Güney Kore','Japonya','Malezya','Singapur','Tayland','Tayvan'],Okyanusya:['Avustralya','Yeni Zelanda']},kita=c=>Object.keys(KITA).find(k=>KITA[k].includes(c))||'Diğer';
+/* W.ev: 0 şehirler, yoksa liste adı; W.ek: listenin bölümü */
+const MOD={mah:{ad:'Dünya',alt:'Amerikan mahallelerinde yürü',bas:'Amerikan mahalleleri',ras:'Rastgele mahalle',v:EVLER},
+pencere:{ad:'Pencere',alt:'Başka bir pencereden bak',bas:'Manzara seç',ras:'Rastgele pencere',v:KANAL.pencere},
+tren:{ad:'Tren',alt:'Öne otur, yolu izle',bas:'Yol seç',ras:'Rastgele tren',v:KANAL.tren},
+canli:{ad:'Canlı',alt:'Şu an ne oluyor, bak',bas:'Kamera seç',ras:'Rastgele kamera',v:KANAL.canli}};
 const turlar=x=>W.nt?x.night:x.day;
 const pool=all=>CITIES.filter(([,x])=>turlar(x).length&&(all||!W.kt||kita(x.c)===W.kt));
 const kitalar=()=>{const n={};pool(1).forEach(([,x])=>n[kita(x.c)]=(n[kita(x.c)]||0)+1);$('wkt').innerHTML='<option value="">Bütün kıtalar</option>'+[...Object.keys(KITA),'Diğer'].filter(k=>n[k]).map(k=>`<option value="${k}">${k} (${n[k]})</option>`).join('');$('wkt').value=n[W.kt]?W.kt:W.kt=''};
 function cur(){
-  if(W.ev){if(!EVLER[W.ek])W.ek='aksam';const E=EVLER[W.ek],L=E.v,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec,c]=L[i];return{n:E.n,c:c||'ABD',id,by,sec,i,len:L.length}}
+  if(W.ev){if(!MOD[W.ev])W.ev='mah';const M=MOD[W.ev].v;if(!M[W.ek])W.ek=Object.keys(M)[0];const E=M[W.ek],L=E.v,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec,c]=L[i];return{n:E.n,c:c||(W.ev==='mah'?'ABD':''),id,by,sec,i,len:L.length}}
   if(!WALKS[W.wc])W.wc=pick(CITIES.map(x=>x[0]));
   const C=WALKS[W.wc],L=(W.nt&&C.night.length)||!C.day.length?C.night:C.day,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec]=L[i];
   return{n:C.n,c:C.c,id,by,sec,i,len:L.length}}
@@ -166,15 +171,17 @@ function fit(){const s=$('stage'),f=s.querySelector('iframe');if(!f||!s.clientWi
 new ResizeObserver(fit).observe($('stage'));
 const HD={tiny:'144p',small:'240p',medium:'360p',large:'480p',hd720:'720p',hd1080:'1080p',hd1440:'1440p',hd2160:'4K',highres:'4K üstü'};
 function walk(){
-  const v=cur(),at=W.ev?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
-  if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu yürüyüşü YouTube'da aç</a></p></div></div>`;
-  else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${v.id}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
+  const v=cur(),at=W.ev&&W.ev!=='tren'?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
+  if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu videoyu YouTube'da aç</a></p></div></div>`;
+  else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0${v.sec?`&loop=1&playlist=${v.id}`:''}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1${at?'&start='+at:''}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
     f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f);fit()}
-  $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`Tur ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;$('wq').textContent='';
-  $('ts').checked=sound;$('tn').checked=!!W.nt&&!W.ev;$('te').checked=!!W.ev;cities()}
+  $('wname').textContent=[v.n,v.c].filter(Boolean).join(', ');$('wtour').textContent=`${v.sec?'Tur':'Kamera'} ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;$('wq').textContent='';
+  $('ts').checked=sound;$('tn').checked=!!W.nt&&!W.ev;$('te').checked=W.ev==='mah';
+  const M=MOD[W.ev],s=!M||W.ev==='mah';$('mad').textContent=M?M.ad:'Dünya';$('malt').textContent=M?M.alt:CITIES.length+' şehirde yürü';$('wrand').textContent=$('wrand2').textContent=M?M.ras:'Rastgele şehir';
+  $('tn').parentElement.hidden=$('te').parentElement.hidden=!s;$('fact').hidden=!!M;cities()}
 function cities(){
-  $('wkt').hidden=$('wfind').hidden=!!W.ev;$('wrand').textContent=W.ev?'Rastgele mahalle':'Rastgele şehir';
-  if(W.ev){$('cities').innerHTML='<h3>Amerikan mahalleleri</h3>'+Object.entries(EVLER).map(([k,x])=>`<button data-c="${k}" aria-pressed="${k===W.ek}">${x.n} (${x.v.length})</button>`).join('');return}
+  $('wkt').hidden=$('wfind').hidden=!!W.ev;
+  if(W.ev){$('cities').innerHTML=`<h3>${MOD[W.ev].bas}</h3>`+Object.entries(MOD[W.ev].v).map(([k,x])=>`<button data-c="${k}" aria-pressed="${k===W.ek}">${x.n} (${x.v.length})</button>`).join('');return}
   kitalar();const q=find.toLocaleLowerCase('tr'),g={};
   pool().filter(([,x])=>`${x.n} ${x.c} ${kita(x.c)}`.toLocaleLowerCase('tr').includes(q)).forEach(([k,x])=>(g[kita(x.c)]??=[]).push(`<button data-c="${k}" aria-pressed="${k===W.wc}">${x.n}, ${x.c}</button>`));
   $('cities').innerHTML=[...Object.keys(KITA),'Diğer'].filter(k=>g[k]).map(k=>`<h3>${k}</h3>${g[k].join('')}`).join('')||'<p class="soft">Böyle bir yer yok.</p>';
@@ -185,29 +192,30 @@ $('wkt').onchange=e=>{W.kt=e.target.value;draft();cities();if(!$('cities').query
 $('wfind').oninput=e=>{find=e.target.value;cities()};
 $('wprev').onclick=()=>pickWalk({wi:(W.wi|0)-1});$('wnext').onclick=()=>pickWalk({wi:(W.wi|0)+1});
 /* her video eşit şansla gelsin */
-const evRast=()=>{const L=Object.entries(EVLER).flatMap(([k,x])=>x.v.map((_,i)=>[k,i])),[k,i]=L[Math.floor(Math.random()*L.length)];return{ev:1,ek:k,wi:i}};
+const evRast=(m=W.ev)=>{const L=Object.entries(MOD[m].v).flatMap(([k,x])=>x.v.map((_,i)=>[k,i])),[k,i]=L[Math.floor(Math.random()*L.length)];return{ev:m,ek:k,wi:i}};
 $('wrand').onclick=$('wrand2').onclick=()=>pickWalk(W.ev?evRast():{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0});
 $('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,ev:0,wi:0});
-$('te').onchange=e=>pickWalk({ev:e.target.checked?1:0,kt:'',wi:0});
+$('te').onchange=e=>pickWalk({ev:e.target.checked?'mah':0,kt:'',wi:0});
 $('ts').onchange=e=>{sound=e.target.checked;cmd(sound?'unMute':'mute')};
 $('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open');cities()};
-$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.ev?'e-'+W.ek:'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
+$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.ev==='mah'?'e-'+W.ek:W.ev||'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
 addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
 
 /* Amerika sayfasından evlere giriş */
 $('evler').innerHTML=Object.entries(EVLER).map(([k,x])=>`<a href="#e-${k}">${x.n}</a>`).join('');
-$('evr').onclick=()=>{Object.assign(W,evRast());draft();go('dunya')};
+$('evr').onclick=()=>{Object.assign(W,evRast('mah'));draft();go('dunya')};
 
 /* sayfalar */
 function render(){favState();usa();soz()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
   let h=location.hash.slice(1);
-  const y=/^([ye])-(.+)$/.exec(h);if(y&&y[1]==='e')Object.assign(W,{ev:1,ek:y[2],wi:0});else if(y&&WALKS[y[2]])Object.assign(W,{wc:y[2],ev:0,kt:'',wi:0});
-  const r=PL[h]?'yer':ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
+  const y=/^([ye])-(.+)$/.exec(h);if(y&&y[1]==='e')Object.assign(W,{ev:'mah',ek:y[2],wi:0});else if(y&&WALKS[y[2]])Object.assign(W,{wc:y[2],ev:0,kt:'',wi:0});
+  const ka=KANAL[h]?h:'';if(ka){if(W.ev!==ka)Object.assign(W,evRast(ka))}else if(KANAL[W.ev]&&!PL[h]&&h!=='amerika'&&h!=='sozler')Object.assign(W,{ev:0,wi:0});
+  const r=PL[h]?'yer':!ka&&ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');
   ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
-  $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
+  $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?ka||'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
 $('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
 
 function start(d){

@@ -67,7 +67,8 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 #days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:20px auto 22px}#days i{aspect-ratio:1;border-radius:22%;background:#ffffff14;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--soft)}#days .y{background:var(--red);color:#1a0602}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.chips{margin-block:14px 0}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:8px 10px 8px 20px;border-radius:99px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);font-weight:600;min-height:60px;box-shadow:0 8px 30px #0008}#toast span{padding-right:10px}#toast button{background:none;border-color:var(--night)}
-@media(max-width:820px){#ucity{grid-template-columns:repeat(2,minmax(0,1fr))}#ucity .card b{font-size:17px}#uday ol,.two{grid-template-columns:minmax(0,1fr)}#uday ol{gap:16px}#plc>div{grid-template-columns:minmax(0,1fr)}#ptext{min-height:0}#shot{height:56svh;min-height:330px}.card{width:138px;height:98px}.th{width:76px;height:54px}nav a{padding:10px 6px;font-size:14px}nav a:first-child{font-size:17px}#days{gap:5px}}
+@media(max-width:820px){#ucity{grid-template-columns:repeat(2,minmax(0,1fr))}#ucity .card b{font-size:17px}#uday ol,.two{grid-template-columns:minmax(0,1fr)}#uday ol{gap:16px}#plc>div{grid-template-columns:minmax(0,1fr)}#ptext{min-height:0}#shot{height:56svh;min-height:330px}.card{width:138px;height:98px}.th{width:76px;height:54px}nav a{padding:10px 6px;font-size:14px}nav a:first-child{font-size:17px}nav a:not(:first-child){font-size:13px;padding:10px 5px}#days{gap:5px}}
+@media(max-width:480px){#nav a:first-child{display:none}#nav{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){#shot img{animation:none}.card img{transition:none}}
 </style></head><body>
 <nav aria-label="Bölümler"><div id="nav"></div></nav>
@@ -75,14 +76,14 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <div class="room" id="r-yuru"><div id="world"><div id="stage"></div>
 <div id="mbar"><button id="wshow2">Menü</button><button class="go" id="wrand2">Rastgele şehir</button></div><button id="wshow">Menü</button>
 <aside>
-<div class="row between"><p><b>Dünya</b><span>164 şehirde yürü</span></p><button id="whide">Menüyü gizle</button></div>
+<div class="row between"><p><b id="mad">Dünya</b><span id="malt"></span></p><button id="whide">Menüyü gizle</button></div>
 <div class="row between"><h1 id="wname"></h1><span class="tour"><button id="wprev" aria-label="Önceki tur">‹</button><span id="wtour"></span><button id="wnext" aria-label="Sonraki tur">›</button></span></div>
-<div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bu yürüyüşü paylaş</button></div>
-<div><label class="sw"><input type="checkbox" id="ts">Şehir sesleri</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label><label class="sw"><input type="checkbox" id="te">Amerikan mahalleleri</label></div>
+<div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bunu paylaş</button></div>
+<div><label class="sw"><input type="checkbox" id="ts">Ses</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label><label class="sw"><input type="checkbox" id="te">Amerikan mahalleleri</label></div>
 <select id="wkt" aria-label="Kıta seç"></select>
 <input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara">
 <div id="cities" aria-label="Şehirler"></div>
-<div class="fact"><b>Kısa bilgi</b><p>Tokyo'da gece yürüyüşüne çık, sonra New York sokaklarına geç. Hepsi ücretsiz, üyelik yok.</p></div>
+<div class="fact" id="fact"><b>Kısa bilgi</b><p>Tokyo'da gece yürüyüşüne çık, sonra New York sokaklarına geç. Hepsi ücretsiz, üyelik yok.</p></div>
 <p><a id="wby"></a><br><span id="wq"></span></p>
 </aside></div></div>
 <div class="room" id="r-yer" hidden><div id="shot"><div class="pics"></div><button id="pv" aria-label="Önceki fotoğraf">Önceki</button><button id="nt" aria-label="Sonraki fotoğraf">Sonraki</button></div>
@@ -104,5 +105,5 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <section class="band up"><h2>Hepsi bir arada</h2><div id="wall" lang="en"></div></section></div>
 </main>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
-<script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=d3cc7718"></script>
-<script src="app.js?v=d24ea9ca"></script></body></html>
+<script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=8d6c782a"></script>
+<script src="app.js?v=c2274898"></script></body></html>
