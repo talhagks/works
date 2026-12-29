@@ -31,13 +31,12 @@ nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-w
 #shot::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#05070da0,transparent)}
 #plc{padding-top:26px}#plc>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:start}#plc h1{font-size:clamp(38px,6.4vw,84px)}#ptext{font-size:clamp(21px,2.4vw,29px);line-height:1.35;font-weight:500;min-height:4.1em;margin:20px 0}
 /* dünya */
-body.walking{overflow:hidden}body.walking nav{display:none}
-#world{position:fixed;inset:0;display:flex;background:#000}#stage{flex:1;background:#000}#stage iframe{width:100%;height:100%;border:0;display:block}
+body.walking{overflow:hidden}@media(max-width:430px){nav a:first-child{display:none}nav>div{justify-content:space-between}}
+#world{position:fixed;inset:60px 0 0;display:flex;background:#000}#stage{flex:1;background:#000}#stage iframe{width:100%;height:100%;border:0;display:block}
 .closed{height:100%;display:grid;place-items:center;text-align:center;padding:16px}.closed p+p{margin-top:16px}.closed .go{display:inline-block;padding:13px 28px;border-radius:99px;text-decoration:none}
 aside{width:312px;flex:none;background:#3f3f3f;padding:14px 18px;display:flex;flex-direction:column;gap:11px;overflow-y:auto;font-size:15px}
 .between{justify-content:space-between;flex-wrap:nowrap}aside p b{display:block;font-size:24px;font-weight:900;font-stretch:118%;line-height:1.1}aside p span{font-size:13px}
 aside button{min-height:38px;padding:6px 12px;border-radius:10px;font-size:14px;background:#22272f}
-#wnav{gap:4px 14px}#wnav a{padding:4px 0;font-weight:650}
 #wname{font-size:17px;line-height:1.25;font-stretch:100%}.tour{display:flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700;font-size:13px}.tour button{width:38px;padding:0;border-radius:99px;font-size:20px}
 .two2{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}.two2 button{font-size:13px;padding:6px 4px;white-space:nowrap}#wshare{background:#c9fff0;color:#0d3b30;border-color:#c9fff0}
 .sw{display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}
@@ -77,8 +76,7 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <div class="room" id="r-yuru"><div id="world"><div id="stage"></div>
 <div id="mbar"><button id="wshow2">Menü</button><button class="go" id="wrand2">Rastgele şehir</button></div><button id="wshow">Menü</button>
 <aside>
-<div class="row between"><p><b>Boşver</b><span>Dünyayı yürüyerek gez</span></p><button id="whide">Menüyü gizle</button></div>
-<div id="wnav" class="row"></div>
+<div class="row between"><p><b>Dünya</b><span>179 şehirde yürü</span></p><button id="whide">Menüyü gizle</button></div>
 <div class="row between"><h1 id="wname"></h1><span class="tour"><button id="wprev" aria-label="Önceki tur">‹</button><span id="wtour"></span><button id="wnext" aria-label="Sonraki tur">›</button></span></div>
 <div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bu yürüyüşü paylaş</button></div>
 <div><label class="sw"><input type="checkbox" id="ts">Şehir sesleri</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label><label class="sw"><input type="checkbox" id="tb">Sahil yürüyüşleri</label></div>
@@ -89,7 +87,7 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 </aside></div></div>
 <div class="room" id="r-yer" hidden><div id="shot"><div class="pics"></div><button id="pv" aria-label="Önceki fotoğraf">Önceki</button><button id="nt" aria-label="Sonraki fotoğraf">Sonraki</button></div>
 <section class="band" id="plc"><div><div><h1 id="pname"></h1><p class="soft" id="pinfo" style="font-size:19px;margin-top:10px"></p></div>
-<div><div class="row" id="phs"></div><p id="ptext" aria-live="polite"></p><p style="margin:-8px 0 18px;font-size:14px" class="soft"><a id="cred"></a></p><div class="row"><button class="go" id="nx">Başka yere uç</button><button id="want">Bir gün gerçekten gideceğim</button><button id="card">Kartpostal yaz</button><button id="snd" aria-pressed="false">Ortam sesi</button><button id="gowalk">Sokaklarında yürü</button></div></div></div></section><section class="band up" id="tour" hidden><div class="head"><div><h2 id="th"></h2><p class="soft" id="tn"></p></div><button class="go" id="ns"></button></div><div id="stops"></div></section>
+<div><div class="row" id="phs"></div><p id="ptext" aria-live="polite"></p><p style="margin:-8px 0 18px;font-size:14px" class="soft"><a id="cred"></a></p><div class="row"><button class="go" id="nx">Başka yere uç</button><button id="want">Bir gün gerçekten gideceğim</button><button id="card">Kartpostal yaz</button><button id="snd" aria-pressed="false">Ortam sesi</button><button id="gowalk">Sokaklarında yürü</button></div></div></div></section><section class="band up" id="tour" hidden><div class="head"><div><h2 id="th"></h2><p class="soft" id="tnote"></p></div><button class="go" id="ns"></button></div><div id="stops"></div></section>
 </div>
 <div class="room" id="r-amerika" hidden>
 <section id="uhero"><img id="ui" alt=""><div><h1 id="ut"></h1><p id="uh"></p><a id="uc" class="cr"></a></div></section>

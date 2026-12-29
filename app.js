@@ -3,22 +3,25 @@ const $=i=>document.getElementById(i),KEY='bosver';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('tr-TR');
 const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
-const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler'],['hayaller','Hayaller'],['yazi','Yazı']],PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
+const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler'],['hayaller','Hayaller'],['yazi','Yazı']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 const QS=['Çocukken en sevdiğin yer neresiydi? Orayı kokusuyla anlat.','Bugün gördüğün en sıradan şeyi ilginçmiş gibi anlat.','Bir günlüğüne görünmez olsan nereye giderdin?','Şehrine hiç gelmemiş birine onu üç cümlede anlat.','Seni en son ne çok güldürdü?','Beş yıl sonraki sana kısa bir not bırak.','Otobüste yanında oturan yabancının hayatını uydur.','Kendi dükkânın olsa ne satardın, adı ne olurdu?','Unutamadığın bir yemeği anlat.','Bir ada senin olsa ilk üç kuralın ne olurdu?','Evindeki bir eşya konuşabilse senin hakkında ne derdi?','Kimsenin bilmediği küçük bir başarın ne?','Bir hikâye şöyle başlıyor: "Kapıyı açtığımda deniz oradaydı." Devam et.','Yağmur olmasa dünya nasıl olurdu?','Hangi yaşına bir günlüğüne dönmek isterdin, neden?','Son zamanlarda fikrini değiştirdiğin bir konu var mı?','Bir şarkıyı hiç duymamış birine sözcüklerle anlat.','Gece üçte şehirde kim uyanık, ne yapıyor?','Yarını güzel yapacak tek bir şey seç.','İki düşman bir asansörde kalıyor. İlk cümle ne?'];
 // [söz, kimin, zemin, yazı rengi]
-const QUOTES=[['En güzel deniz henüz gidilmemiş olandır.','Nâzım Hikmet','#2456ff','#ffffff'],
-['Hangi limana gideceğini bilmeyene hiçbir rüzgâr yardım etmez.','Seneca','#ffcf33','#1b1400'],
-['Bin millik yolculuk tek bir adımla başlar.','Lao Tzu','#0f7a5a','#ffffff'],
-['Yine dene. Yine yenil. Daha iyi yenil.','Samuel Beckett','#16181d','#f3e9d8'],
-['Zor olduğu için cesaret edemiyor değiliz, cesaret edemediğimiz için zor.','Seneca','#e5202e','#ffffff'],
-['Defalarca başarısız oldum. İşte bu yüzden başarıyorum.','Michael Jordan','#b81414','#ffffff'],
-['Atmadığın şutların hiçbiri gol olmaz.','Wayne Gretzky','#bfe4ff','#06223a'],
-['İyi bir insanın nasıl olacağını tartışmayı bırak, öyle biri ol.','Marcus Aurelius','#f4f1ea','#c2101f'],
-['Aya gitmeyi kolay olduğu için değil, zor olduğu için seçiyoruz.','John F. Kennedy','#0a2540','#8fd3ff'],
-['Sevelim, sevilelim, dünya kimseye kalmaz.','Yunus Emre','#f7b5d0','#3d0a22'],
-['Damlaya damlaya göl olur.','Atasözü','#ff7a1a','#200b00'],
-['İşleyen demir ışıldar.','Atasözü','#cdd6e0','#10141f'],
-['Bakarsan bağ olur, bakmazsan dağ olur.','Atasözü','#7bc043','#0b1f05']];
+const QUOTES=[["Zamanın sınırlı, onu başkasının hayatını yaşayarak harcama.","Steve Jobs, 2005","#2456ff","#ffffff"],
+["Kolay görünmesi için çok çalışmam gerekti.","Roger Federer, 2024","#ffcf33","#1b1400"],
+["Denemekten asla utanma. Zahmetsizlik bir efsane.","Taylor Swift, 2022","#0f7a5a","#ffffff"],
+["Sporda başarısızlık yoktur. İyi günler vardır, kötü günler vardır.","Giannis Antetokounmpo, 2023","#16181d","#f3e9d8"],
+["İstemediğin işte de başarısız olabilirsin, o yüzden sevdiğin şeyi denemeye değer.","Jim Carrey, 2014","#e5202e","#ffffff"],
+["Hedeflerinin seviyesine yükselmezsin, sistemlerinin seviyesine düşersin.","James Clear, 2018","#b81414","#ffffff"],
+["Dibe vurmak, hayatımı yeniden kurduğum sağlam zemin oldu.","J.K. Rowling, 2008","#bfe4ff","#06223a"],
+["Ben yeni Usain Bolt ya da Michael Phelps değilim. Ben ilk Simone Biles'ım.","Simone Biles, 2016","#f4f1ea","#c2101f"],
+["İş bitmedi. Bitti mi? Sanmıyorum.","Kobe Bryant, 2009","#0a2540","#8fd3ff"],
+["Bir şey yeterince önemliyse, büyük ihtimalle başaramayacak olsan bile denemelisin.","Elon Musk, 2014","#f7b5d0","#3d0a22"],
+["Yıldızlara bakmayı unutma, ayaklarına değil.","Stephen Hawking, 2012","#ff7a1a","#200b00"],
+["Çok çalışmalı, inatçı olmalısınız.","Aziz Sancar, 2021","#cdd6e0","#10141f"],
+["Attığın her adım, olmak istediğin kişiye verilmiş bir oydur.","James Clear, 2018","#7bc043","#0b1f05"],
+["Gerçekten çok çalışır ve nazik olursan harika şeyler olur.","Conan O'Brien, 2010","#5b2bd9","#ffffff"],
+["Beklediğimiz kişiler biziz. Aradığımız değişim biziz.","Barack Obama, 2008","#0b6e8f","#ffffff"],
+["Bir öğretmen, bir kitap, bir kalem dünyayı değiştirebilir.","Malala Yousafzai, 2013","#f2a7a0","#3a0d0a"]];
 const DREAMS=['Bir enstrümanda tek bir şarkıyı baştan sona çal','Gece çadırda yıldızların altında uyu','Tek başına başka bir şehre git','Bir dağın zirvesine çık','Kendi paramla bir yolculuk yap','Yabancı bir dilde sohbet et'],SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
 
 /* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı.
@@ -53,7 +56,7 @@ losangeles:{'Şehir merkezi':[34.0522,-118.2437],'Palmiyeli yollar':[34.078,-118
 const near=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return (6371*Math.hypot(x,y)).toLocaleString('tr-TR',{maximumFractionDigits:1})};
 function tour(){
   const T=STOPS[place.id];$('tour').hidden=!T;if(!T)return;const L=pics(),names=Object.keys(T),cur=L[shot].s,i=names.indexOf(cur),prev=names[i-1];
-  $('th').textContent=`${place.n} içinde gez`;$('tn').textContent=prev&&T[prev]&&T[cur]?`${prev} durağından ${cur} durağına kuş uçuşu ${near(T[prev],T[cur])} km.`:`Durak ${i+1} / ${names.length}: ${cur}`;
+  $('th').textContent=`${place.n} içinde gez`;$('tnote').textContent=prev&&T[prev]&&T[cur]?`${prev} durağından ${cur} durağına kuş uçuşu ${near(T[prev],T[cur])} km.`:`Durak ${i+1} / ${names.length}: ${cur}`;
   $('stops').innerHTML=names.map((n,k)=>{const f=L.find(x=>x.s===n);return `<button class="card" data-s="${n}" aria-pressed="${n===cur}"><img src="img/${f.f}" alt="" loading="lazy"><b>${k+1}. ${n}</b></button>`}).join('');
   $('ns').textContent=names[i+1]?`Sıradaki durak: ${names[i+1]}`:'Baştan başla';$('ns').onclick=()=>stop(names[i+1]||names[0])}
 function stop(n){scene(pics().findIndex(x=>x.s===n));scrollTo({top:0,behavior:'smooth'})}
@@ -84,12 +87,12 @@ const STEPS=['Şehrini seç','Nasıl gideceğine karar ver','Pasaportunu çıkar
 const plan=()=>items.amerika||{k:'u',at:0,city:'',done:{},own:[]};
 const setPlan=o=>put('amerika',{...plan(),at:Date.now(),...o});
 function usa(){
-  const p=plan(),c=CITY[p.city]?p.city:'',x=PL[c||'newyork'],km=dist(PL.istanbul,x);
+  const p=plan(),c=CITY[p.city]?p.city:'',x=PL[c||'newyork'],km=dist(HOME,x);
   $('uh').textContent=c?`${x.n}, orada saat ${hour(x.z)}. İstanbul'dan ${num(km)} km uzakta.`:'Önce şehrini seç. Fikrini istediğin zaman değiştirebilirsin.';
   const im=$('ui');if(im.dataset.c!==x.id){im.dataset.c=x.id;im.src='img/'+PHOTOS[x.id][0].f;const f=PHOTOS[x.id][0];$('uc').textContent=`Fotoğraf: ${f.a}, ${f.l}`;$('uc').href=f.u}
   $('ut').textContent=c?`Bir gün ${x.n}`:'Amerika\'da yaşamak';
   $('ucity').innerHTML=Object.keys(CITY).map(k=>`<article><button class="card" data-c="${k}" aria-pressed="${k===c}"><img src="img/${k}-s.jpg" alt="" loading="lazy"><b>${PL[k].n}</b></button><p>${CITY[k][0]}</p><a href="#${k}">Fotoğraflarına bak</a></article>`).join('');
-  $('ufly').innerHTML=PLACES.filter(q=>q.c==='ABD').map(q=>{const d=dist(PL.istanbul,q);return `<button class="card" data-p="${q.id}"><img src="img/${q.id}-s.jpg" alt="" loading="lazy"><b>${q.n}<br><small>${num(d)} km</small></b></button>`}).join('');
+  $('ufly').innerHTML=PLACES.filter(q=>q.c==='ABD').map(q=>{const d=dist(HOME,q);return `<button class="card" data-p="${q.id}"><img src="img/${q.id}-s.jpg" alt="" loading="lazy"><b>${q.n}<br><small>${num(d)} km</small></b></button>`}).join('');
   $('uday').hidden=!c;if(c)$('uday').innerHTML=`<h2>${x.n} şehrinde sıradan bir gün</h2><ol>${CITY[c][1].map((t,i)=>`<li><b>${['Sabah','Öğle','Akşam','Gece'][i]}</b><p>${t}</p></li>`).join('')}</ol>`;
   const all=[...STEPS,...(p.own||[])],dn=p.done||{},k=all.filter(t=>dn[t]||(t===STEPS[0]&&c)).length;
   $('uk').textContent=`${all.length} adımdan ${k} tanesi tamam.`;$('ub').style.width=k/all.length*100+'%';
@@ -105,9 +108,9 @@ $('uw').innerHTML=WAYS.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join(
 /* motivasyon */
 let nk='';const ink=()=>document.querySelector('nav').style.color=$('r-sozler').hidden?'':nk;
 function story(){const s=QUOTES[W.st=((W.st|0)%QUOTES.length+QUOTES.length)%QUOTES.length],e=$('story');e.style.setProperty('--c',s[2]);e.style.setProperty('--k',s[3]);nk=s[3];ink();$('quote').textContent=s[0];$('who').textContent=s[1];favState()}
-const favId=()=>'f'+(W.st|0),favState=()=>{const on=!!items[favId()];$('fav').textContent=on?'Kaydedildi':'Bunu sakla';$('fav').setAttribute('aria-pressed',on);
+const favId=()=>list('f').find(([,v])=>v.t===QUOTES[W.st|0][0])?.[0],favState=()=>{const on=!!favId();$('fav').textContent=on?'Kaydedildi':'Bunu sakla';$('fav').setAttribute('aria-pressed',on);
   $('favs').innerHTML=list('f').map(([,v])=>`<li>${esc(v.t)} <span>${esc(v.w)}</span></li>`).join('');$('favbox').hidden=!list('f').length};
-$('fav').onclick=()=>{const s=QUOTES[W.st|0];put(favId(),items[favId()]?null:{k:'f',at:Date.now(),t:s[0],w:s[1]});favState()};
+$('fav').onclick=()=>{const s=QUOTES[W.st|0];const f=favId();put(f||nid('f'),f?null:{k:'f',at:Date.now(),t:s[0],w:s[1]});favState()};
 $('sn').onclick=()=>{W.st++;story();draft()};$('sp').onclick=()=>{W.st--;story();draft()};
 function soz(){
   if(document.activeElement?.id==='newJ'&&$('jx').contains(document.activeElement))return;
@@ -210,7 +213,7 @@ function route(){
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';document.body.classList.toggle('walking',r==='yuru');
   ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
   $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
-$('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';$('wnav').innerHTML=ROOMS.slice(1).map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('');addEventListener('hashchange',route);
+$('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
 
 function start(d){
   Object.assign(W,ls('w')||{},d?.W||{});if(!Array.isArray(W.st))W.st=+W.st||0;else W.st=0;if(!d&&!ls('w'))W.st=Math.floor(Date.parse(key())/864e5);

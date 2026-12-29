@@ -1,6 +1,5 @@
 // Gezilecek yerler. la/lo konum, z saat dilimi, w/wi ortam sesinde dalga ve rüzgâr. Fotoğraflar photos.js içinde.
 window.PLACES=[
-{id:'istanbul',n:'İstanbul',c:'Türkiye',la:41.01,lo:28.98,z:'Europe/Istanbul',w:1,wi:0},
 {id:'newyork',n:'New York',c:'ABD',la:40.748,lo:-73.986,z:'America/New_York',w:.4,wi:.1},
 {id:'losangeles',n:'Los Angeles',c:'ABD',la:34.05,lo:-118.24,z:'America/Los_Angeles',w:.7,wi:.1},
 {id:'sanfrancisco',n:'San Francisco',c:'ABD',la:37.82,lo:-122.48,z:'America/Los_Angeles',w:.6,wi:.7},
@@ -10,12 +9,10 @@ window.PLACES=[
 {id:'grandcanyon',n:'Büyük Kanyon',c:'ABD',la:36.06,lo:-112.14,z:'America/Phoenix',w:0,wi:.9},
 {id:'yosemite',n:'Yosemite',c:'ABD',la:37.75,lo:-119.59,z:'America/Los_Angeles',w:.2,wi:.5},
 {id:'lasvegas',n:'Las Vegas',c:'ABD',la:36.115,lo:-115.173,z:'America/Los_Angeles',w:0,wi:.3},
-{id:'kapadokya',n:'Kapadokya',c:'Türkiye',la:38.64,lo:34.83,z:'Europe/Istanbul',w:0,wi:1},
 {id:'paris',n:'Paris',c:'Fransa',la:48.858,lo:2.294,z:'Europe/Paris',w:.4,wi:0},
 {id:'santorini',n:'Santorini',c:'Yunanistan',la:36.46,lo:25.375,z:'Europe/Athens',w:.8,wi:.2},
 {id:'gize',n:'Gize',c:'Mısır',la:29.979,lo:31.134,z:'Africa/Cairo',w:0,wi:.8},
 {id:'serengeti',n:'Serengeti',c:'Tanzanya',la:-2.33,lo:34.83,z:'Africa/Dar_es_Salaam',w:0,wi:.7},
-{id:'taj',n:'Tac Mahal',c:'Hindistan',la:27.175,lo:78.042,z:'Asia/Kolkata',w:.2,wi:0},
 {id:'fuji',n:'Fuji Dağı',c:'Japonya',la:35.36,lo:138.73,z:'Asia/Tokyo',w:0,wi:.5},
 {id:'sydney',n:'Sidney',c:'Avustralya',la:-33.857,lo:151.215,z:'Australia/Sydney',w:.8,wi:.1},
 {id:'borabora',n:'Bora Bora',c:'Fransız Polinezyası',la:-16.5,lo:-151.74,z:'Pacific/Tahiti',w:1,wi:.15},
