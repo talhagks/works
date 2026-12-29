@@ -157,12 +157,16 @@ function cur(){
   const C=WALKS[W.wc],L=(W.nt&&C.night.length)||!C.day.length?C.night:C.day,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec]=L[i];
   return{n:C.n,c:C.c,id,by,sec,i,len:L.length}}
 const cmd=(func,args='')=>$('stage').querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube-nocookie.com');
+/* YouTube kaliteyi oynatıcının boyutuna göre seçer: en az 720p istemesi için büyük çizilip ekrana küçültülür */
+function fit(){const s=$('stage'),f=s.querySelector('iframe');if(!f||!s.clientWidth)return;const w=Math.max(s.clientWidth,innerWidth<821?1280:1600),k=s.clientWidth/w;f.style.width=w+'px';f.style.height=s.clientHeight/k+'px';f.style.transform=`scale(${k})`}
+new ResizeObserver(fit).observe($('stage'));
+const HD={tiny:'144p',small:'240p',medium:'360p',large:'480p',hd720:'720p',hd1080:'1080p',hd1440:'1440p',hd2160:'4K',highres:'4K üstü'};
 function walk(){
   const v=cur(),at=30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
   if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu yürüyüşü YouTube'da aç</a></p></div></div>`;
   else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${v.id}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
-    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f)}
-  $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`Tur ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;
+    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f);fit()}
+  $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`Tur ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;$('wq').textContent='';
   $('ts').checked=sound;$('tn').checked=!!W.nt;cities()}
 function cities(){
   const q=find.toLocaleLowerCase('tr'),L=CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(([k,x])=>[k,x.n,x.c,k===W.wc]);
@@ -177,7 +181,7 @@ $('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,wi:0});
 $('ts').onchange=e=>{sound=e.target.checked;cmd(sound?'unMute':'mute')};
 $('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open')};
 $('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+'y-'+W.wc;try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
-addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{if(JSON.parse(e.data).event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(CITIES.map(x=>x[0]),W.wc),wi:0})}}catch{}});
+addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(CITIES.map(x=>x[0]),W.wc),wi:0})}}catch{}});
 
 /* sayfalar */
 function render(){favState();usa();soz()}

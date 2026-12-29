@@ -32,7 +32,7 @@ nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-w
 #plc{padding-top:26px}#plc>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:start}#plc h1{font-size:clamp(38px,6.4vw,84px)}#ptext{font-size:clamp(21px,2.4vw,29px);line-height:1.35;font-weight:500;min-height:4.1em;margin:20px 0}
 /* dünya */
 body.walking{overflow:hidden}
-#world{position:fixed;inset:60px 0 0;display:flex;background:#000}#stage{flex:1;background:#000}#stage iframe{width:100%;height:100%;border:0;display:block}
+#world{position:fixed;inset:60px 0 0;display:flex;background:#000}#stage{flex:1;background:#000;overflow:hidden;position:relative}#stage iframe{position:absolute;left:0;top:0;transform-origin:0 0;width:100%;height:100%;border:0;display:block}
 .closed{height:100%;display:grid;place-items:center;text-align:center;padding:16px}.closed p+p{margin-top:16px}.closed .go{display:inline-block;padding:13px 28px;border-radius:99px;text-decoration:none}
 aside{width:312px;flex:none;background:#3f3f3f;padding:14px 18px;display:flex;flex-direction:column;gap:11px;overflow-y:auto;font-size:15px}
 .between{justify-content:space-between;flex-wrap:nowrap}aside p b{display:block;font-size:24px;font-weight:900;font-stretch:118%;line-height:1.1}aside p span{font-size:13px}
@@ -79,7 +79,7 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara">
 <div id="cities" aria-label="Şehirler"></div>
 <div class="fact"><b>Kısa bilgi</b><p>Tokyo'da gece yürüyüşüne çık, sonra New York sokaklarına geç. Hepsi ücretsiz, üyelik yok.</p></div>
-<p><a id="wby"></a></p>
+<p><a id="wby"></a><br><span id="wq"></span></p>
 </aside></div></div>
 <div class="room" id="r-yer" hidden><div id="shot"><div class="pics"></div><button id="pv" aria-label="Önceki fotoğraf">Önceki</button><button id="nt" aria-label="Sonraki fotoğraf">Sonraki</button></div>
 <section class="band" id="plc"><div><div><h1 id="pname"></h1><p class="soft" id="pinfo" style="font-size:19px;margin-top:10px"></p></div>
@@ -100,4 +100,4 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 </main>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
 <script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=34eec155"></script>
-<script src="app.js?v=a7856e05"></script></body></html>
+<script src="app.js?v=9baeb2bd"></script></body></html>
