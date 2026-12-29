@@ -56,6 +56,7 @@ aside input[type=text]{min-height:40px;font-size:16px;background:#2b2f36;border-
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}#ul{list-style:none;padding:0;margin:18px 0}#ul li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1.5px solid var(--line)}#ul label{display:flex;gap:14px;align-items:center;min-height:56px;font-size:18px;cursor:pointer;overflow-wrap:anywhere}#uw>div{border-top:1.5px solid var(--line);padding:16px 0}#uw>div:first-child{margin-top:26px}#uw p{margin-top:4px;color:var(--soft)}
 #stops,#ufly{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:8px}#stops .card,#ufly .card{width:100%;height:130px}#stops .card b,#ufly .card b{color:var(--ink)}#stops [aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}#ufly{margin-top:22px}#ufly small{font-weight:400;font-size:13px}
 @media(max-width:500px){#stops,#ufly{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#evler a{padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;text-decoration:none;font-weight:650}#evler a:hover{border-color:var(--soft)}
 /* sözler */
 #story{min-height:min(720px,calc(100svh - 60px));margin-top:-60px;padding-top:90px;background:var(--c);color:var(--k);display:flex;flex-direction:column;justify-content:center;gap:26px;transition:background .4s}#story>*{width:100%}
 figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-weight:850;font-stretch:112%;line-height:1.08;text-wrap:balance}figcaption{font-size:clamp(19px,2vw,26px);margin-top:20px;font-weight:600}
@@ -76,7 +77,7 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <div class="row between"><p><b>Dünya</b><span>164 şehirde yürü</span></p><button id="whide">Menüyü gizle</button></div>
 <div class="row between"><h1 id="wname"></h1><span class="tour"><button id="wprev" aria-label="Önceki tur">‹</button><span id="wtour"></span><button id="wnext" aria-label="Sonraki tur">›</button></span></div>
 <div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bu yürüyüşü paylaş</button></div>
-<div><label class="sw"><input type="checkbox" id="ts">Şehir sesleri</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label></div>
+<div><label class="sw"><input type="checkbox" id="ts">Şehir sesleri</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label><label class="sw"><input type="checkbox" id="te">Amerikan evleri</label></div>
 <select id="wkt" aria-label="Kıta seç"></select>
 <input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara">
 <div id="cities" aria-label="Şehirler"></div>
@@ -90,16 +91,17 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <div class="room" id="r-amerika" hidden>
 <section id="uhero"><img id="ui" alt=""><div><h1 id="ut"></h1><p id="uh"></p><a id="uc" class="cr"></a></div></section>
 <section class="band up"><h2>Amerika içinde gez</h2><p class="soft" style="margin-top:8px">Bir şehre bas, fotoğraflarıyla gez.</p><div id="ufly"></div></section>
-<section class="band"><h2>Hangi şehirde yaşardın?</h2><div id="ucity"></div></section>
-<section class="band up" id="uday" hidden></section>
+<section class="band"><div class="head"><div><h2>Amerikan evlerini gez</h2><p class="soft">Müstakil evlerin içine gir, mahallelerinde yürü. Bir şehre bas.</p></div><button class="go" id="evr">Rastgele bir eve gir</button></div><div id="evler" class="row"></div></section>
+<section class="band up"><h2>Hangi şehirde yaşardın?</h2><div id="ucity"></div></section>
+<section class="band" id="uday" hidden></section>
 <section class="band"><div class="two"><div><h2>Yol haritan</h2><p class="soft" id="uk" style="margin-top:8px"></p><div class="bar"><i id="ub"></i></div><ul id="ul"></ul><form class="add" id="addU"><input type="text" id="newU" maxlength="120" aria-label="Kendi adımın" placeholder="Kendi adımını ekle" required><button>Ekle</button></form></div>
 <div><h2>Nasıl gidilir?</h2><div id="uw"></div><p class="soft" style="margin-top:16px">Kurallar sık değişir. Başvurmadan önce resmi siteye bak: <a href="https://travel.state.gov">travel.state.gov</a></p></div></div></section></div>
 <div class="room" id="r-sozler" hidden>
-<section class="band" id="story"><figure aria-live="polite"><blockquote id="quote"></blockquote><figcaption id="who"></figcaption></figure><div class="row"><button class="fill" id="sn">Bir tane daha</button><button id="sp">Önceki</button><button id="fav">Bunu sakla</button></div></section>
+<section class="band" id="story"><figure aria-live="polite"><blockquote id="quote" lang="en"></blockquote><figcaption id="who"></figcaption></figure><div class="row"><button class="fill" id="sn">Bir tane daha</button><button id="sp">Önceki</button><button id="fav">Bunu sakla</button></div></section>
 <section class="band up" id="favbox" hidden><h2>Sakladığın sözler</h2><ul id="favs"></ul></section>
 <section class="band"><div id="jx"></div></section>
-<section class="band up"><h2>Hepsi bir arada</h2><div id="wall"></div></section></div>
+<section class="band up"><h2>Hepsi bir arada</h2><div id="wall" lang="en"></div></section></div>
 </main>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
-<script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=34eec155"></script>
-<script src="app.js?v=76d24c3e"></script></body></html>
+<script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=14d10648"></script>
+<script src="app.js?v=b553acb2"></script></body></html>

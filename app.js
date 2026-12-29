@@ -5,37 +5,36 @@ const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
 const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 // [söz, kimin, zemin, yazı rengi]
-const QUOTES=[["Zamanın sınırlı, onu başkasının hayatını yaşayarak harcama.","Steve Jobs, 2005","#2456ff","#ffffff"],
-["Kolay görünmesi için çok çalışmam gerekti.","Roger Federer, 2024","#ffcf33","#1b1400"],
-["Denemekten asla utanma. Zahmetsizlik bir efsane.","Taylor Swift, 2022","#0f7a5a","#ffffff"],
-["Sporda başarısızlık yoktur. İyi günler vardır, kötü günler vardır.","Giannis Antetokounmpo, 2023","#16181d","#f3e9d8"],
-["İstemediğin işte de başarısız olabilirsin, o yüzden sevdiğin şeyi denemeye değer.","Jim Carrey, 2014","#e5202e","#ffffff"],
-["Hedeflerinin seviyesine yükselmezsin, sistemlerinin seviyesine düşersin.","James Clear, 2018","#b81414","#ffffff"],
-["Dibe vurmak, hayatımı yeniden kurduğum sağlam zemin oldu.","J.K. Rowling, 2008","#bfe4ff","#06223a"],
-["Ben yeni Usain Bolt ya da Michael Phelps değilim. Ben ilk Simone Biles'ım.","Simone Biles, 2016","#f4f1ea","#c2101f"],
-["İş bitmedi. Bitti mi? Sanmıyorum.","Kobe Bryant, 2009","#0a2540","#8fd3ff"],
-["Bir şey yeterince önemliyse, büyük ihtimalle başaramayacak olsan bile denemelisin.","Elon Musk, 2014","#f7b5d0","#3d0a22"],
-["Yıldızlara bakmayı unutma, ayaklarına değil.","Stephen Hawking, 2012","#ff7a1a","#200b00"],
-["Çok çalışmalı, inatçı olmalısınız.","Aziz Sancar, 2021","#cdd6e0","#10141f"],
-["Attığın her adım, olmak istediğin kişiye verilmiş bir oydur.","James Clear, 2018","#7bc043","#0b1f05"],
-["Gerçekten çok çalışır ve nazik olursan harika şeyler olur.","Conan O'Brien, 2010","#5b2bd9","#ffffff"],
-["Beklediğimiz kişiler biziz. Aradığımız değişim biziz.","Barack Obama, 2008","#0b6e8f","#ffffff"],
-["Bir öğretmen, bir kitap, bir kalem dünyayı değiştirebilir.","Malala Yousafzai, 2013","#f2a7a0","#3a0d0a"],
-["Mesele kaç kez reddedildiğin değil, kaç kez ayağa kalkıp devam ettiğin.","Lady Gaga, 2019","#ffcf33","#1b1400"],
-["Hayaller inanman gereken şeylerdir. Ben kendiminkinden neredeyse vazgeçiyordum.","Ke Huy Quan, 2023","#2456ff","#ffffff"],
-["Kimsenin sana en iyi çağının geçtiğini söylemesine izin verme.","Michelle Yeoh, 2023","#f7b5d0","#3d0a22"],
-["Elimize gelen kartları değiştiremeyiz, sadece nasıl oynayacağımızı seçeriz.","Randy Pausch, 2007","#0f7a5a","#ffffff"],
-["Hayaller sırf kurdun diye gerçek olmaz. İşleri yürüten çok çalışmaktır.","Shonda Rhimes, 2014","#e5202e","#ffffff"],
-["Dünyayı değiştirmek istiyorsan yatağını toplayarak başla.","William McRaven, 2014","#bfe4ff","#06223a"],
-["Hiçbir insanın sınırı yok.","Eliud Kipchoge, 2019","#16181d","#f3e9d8"],
-["Hiçbir şey verilmez. Her şey kazanılır.","LeBron James, 2014","#7bc043","#0b1f05"],
-["Başarısızlık diye bir şey yoktur. O sadece hayatın bizi başka bir yöne çevirmeye çalışmasıdır.","Oprah Winfrey, 2013","#5b2bd9","#ffffff"],
-["En büyük risk, hiç risk almamaktır.","Mark Zuckerberg, 2011","#f4f1ea","#c2101f"],
-["Sonunda hepimiz seçimlerimizden ibaretiz. Kendine harika bir hikâye kur.","Jeff Bezos, 2010","#0a2540","#8fd3ff"],
-["Şampiyonu kazandıkları değil, düştüğünde nasıl toparlandığı belirler.","Serena Williams, 2012","#ff7a1a","#200b00"],
-["Fark yaratmak için asla çok küçük değilsin.","Greta Thunberg, 2018","#0b6e8f","#ffffff"],
-["Azim, hayatı kısa bir koşu gibi değil, maraton gibi yaşamaktır.","Angela Duckworth, 2013","#cdd6e0","#10141f"],
-["Mesele ne kadar sert vurduğun değil, ne kadar sert darbe alıp yürümeye devam edebildiğin.","Rocky Balboa filmi, 2006","#b81414","#ffffff"]];
+const QUOTES=[["Your time is limited, so don't waste it living someone else's life.","Steve Jobs, 2005","#2456ff","#ffffff"],
+["The truth is I had to work very hard to make it look easy.","Roger Federer, 2024","#ffcf33","#1b1400"],
+["Never be ashamed of trying. Effortlessness is a myth.","Taylor Swift, 2022","#0f7a5a","#ffffff"],
+["There's no failure in sports. There are good days, bad days.","Giannis Antetokounmpo, 2023","#16181d","#f3e9d8"],
+["You can fail at what you don't want, so you might as well take a chance on doing what you love.","Jim Carrey, 2014","#e5202e","#ffffff"],
+["You do not rise to the level of your goals. You fall to the level of your systems.","James Clear, 2018","#b81414","#ffffff"],
+["Rock bottom became the solid foundation on which I rebuilt my life.","J.K. Rowling, 2008","#bfe4ff","#06223a"],
+["I'm not the next Usain Bolt or Michael Phelps. I'm the first Simone Biles.","Simone Biles, 2016","#f4f1ea","#c2101f"],
+["The job's not finished. Is the job finished? I don't think so.","Kobe Bryant, 2009","#0a2540","#8fd3ff"],
+["If something's important enough, you should try. Even if the probable outcome is failure.","Elon Musk, 2014","#f7b5d0","#3d0a22"],
+["Remember to look up at the stars and not down at your feet.","Stephen Hawking, 2012","#ff7a1a","#200b00"],
+["Every action you take is a vote for the type of person you wish to become.","James Clear, 2018","#7bc043","#0b1f05"],
+["If you work really hard and you're kind, amazing things will happen.","Conan O'Brien, 2010","#5b2bd9","#ffffff"],
+["We are the ones we've been waiting for. We are the change that we seek.","Barack Obama, 2008","#0b6e8f","#ffffff"],
+["One child, one teacher, one book and one pen can change the world.","Malala Yousafzai, 2013","#f2a7a0","#3a0d0a"],
+["It's about how many times you stand up and are brave and you keep on going.","Lady Gaga, 2019","#ffcf33","#1b1400"],
+["Dreams are something you have to believe in. I almost gave up on mine.","Ke Huy Quan, 2023","#2456ff","#ffffff"],
+["Don't let anybody tell you you are ever past your prime.","Michelle Yeoh, 2023","#f7b5d0","#3d0a22"],
+["We cannot change the cards we are dealt, just how we play the hand.","Randy Pausch, 2007","#0f7a5a","#ffffff"],
+["Dreams do not come true just because you dream them. It's hard work that makes things happen.","Shonda Rhimes, 2014","#e5202e","#ffffff"],
+["If you want to change the world, start off by making your bed.","William McRaven, 2014","#bfe4ff","#06223a"],
+["No human is limited.","Eliud Kipchoge, 2019","#16181d","#f3e9d8"],
+["Nothing is given. Everything is earned.","LeBron James, 2014","#7bc043","#0b1f05"],
+["There is no such thing as failure. Failure is just life trying to move us in another direction.","Oprah Winfrey, 2013","#5b2bd9","#ffffff"],
+["The biggest risk is not taking any risk.","Mark Zuckerberg, 2011","#f4f1ea","#c2101f"],
+["In the end, we are our choices. Build yourself a great story.","Jeff Bezos, 2010","#0a2540","#8fd3ff"],
+["I really think a champion is defined not by their wins but by how they can recover when they fall.","Serena Williams, 2012","#ff7a1a","#200b00"],
+["You are never too small to make a difference.","Greta Thunberg, 2018","#0b6e8f","#ffffff"],
+["Grit is living life like it's a marathon, not a sprint.","Angela Duckworth, 2013","#cdd6e0","#10141f"],
+["It ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.","Rocky Balboa, 2006","#b81414","#ffffff"]];
 const SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
 
 /* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı.
@@ -81,7 +80,7 @@ $('phs').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefi
 $('pv').onclick=()=>scene(shot-1);$('nt').onclick=()=>scene(shot+1);
 addEventListener('keydown',e=>{if($('r-yer').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')scene(shot+1);if(e.key==='ArrowLeft')scene(shot-1)});
 const info=()=>{if(place)$('pinfo').textContent=`${place.c}, orada saat ${hour(place.z)}`};setInterval(info,2e4);
-function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.kt='';W.wi=0;draft();go('dunya')};info();scene(0);air()}
+function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.kt='';W.ev=0;W.wi=0;draft();go('dunya')};info();scene(0);air()}
 let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0)};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);air()};
 
@@ -153,11 +152,13 @@ function ses(i,v){if(!v&&!on[i])return;audio();
 const boxed=!!window.claude,SITE='https://talhagks.github.io/works/';let sound=false,find='';
 const CITIES=Object.entries(WALKS).sort((a,b)=>a[1].n.localeCompare(b[1].n,'tr'));
 const KITA={'Kuzey Amerika':['ABD','Kanada','Meksika'],'Güney Amerika':['Arjantin','Brezilya','Şili'],Avrupa:['Almanya','Avusturya','Belçika','Çekya','Danimarka','Finlandiya','Fransa','Hollanda','İngiltere','İrlanda','İskoçya','İspanya','İsveç','İsviçre','İtalya','Macaristan','Norveç','Polonya','Portekiz','Rusya','Sırbistan','Yunanistan'],Asya:['Çin','Güney Kore','Japonya','Malezya','Singapur','Tayland','Tayvan'],Okyanusya:['Avustralya','Yeni Zelanda']},kita=c=>Object.keys(KITA).find(k=>KITA[k].includes(c))||'Diğer';
-const pool=all=>CITIES.filter(([,x])=>(W.nt?x.night:x.day).length&&(all||!W.kt||kita(x.c)===W.kt));
+const turlar=x=>W.ev?x.ev||[]:W.nt?x.night:x.day;
+const pool=all=>CITIES.filter(([,x])=>turlar(x).length&&(all||!W.kt||kita(x.c)===W.kt));
 const kitalar=()=>{const n={};pool(1).forEach(([,x])=>n[kita(x.c)]=(n[kita(x.c)]||0)+1);$('wkt').innerHTML='<option value="">Bütün kıtalar</option>'+[...Object.keys(KITA),'Diğer'].filter(k=>n[k]).map(k=>`<option value="${k}">${k} (${n[k]})</option>`).join('');$('wkt').value=n[W.kt]?W.kt:W.kt=''};
 function cur(){
   if(!WALKS[W.wc])W.wc=pick(CITIES.map(x=>x[0]));
-  const C=WALKS[W.wc],L=(W.nt&&C.night.length)||!C.day.length?C.night:C.day,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec]=L[i];
+  if(W.ev&&!WALKS[W.wc].ev)W.wc=pick(CITIES.filter(([,x])=>x.ev).map(x=>x[0]));
+  const C=WALKS[W.wc],L=W.ev?C.ev:(W.nt&&C.night.length)||!C.day.length?C.night:C.day,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec]=L[i];
   return{n:C.n,c:C.c,id,by,sec,i,len:L.length}}
 const cmd=(func,args='')=>$('stage').querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube-nocookie.com');
 /* YouTube kaliteyi oynatıcının boyutuna göre seçer: en az 720p istemesi için büyük çizilip ekrana küçültülür */
@@ -165,12 +166,12 @@ function fit(){const s=$('stage'),f=s.querySelector('iframe');if(!f||!s.clientWi
 new ResizeObserver(fit).observe($('stage'));
 const HD={tiny:'144p',small:'240p',medium:'360p',large:'480p',hd720:'720p',hd1080:'1080p',hd1440:'1440p',hd2160:'4K',highres:'4K üstü'};
 function walk(){
-  const v=cur(),at=30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
+  const v=cur(),at=W.ev?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
   if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu yürüyüşü YouTube'da aç</a></p></div></div>`;
   else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${v.id}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
     f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f);fit()}
-  $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`Tur ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;$('wq').textContent='';
-  $('ts').checked=sound;$('tn').checked=!!W.nt;cities()}
+  $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`${W.ev?'Ev':'Tur'} ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;$('wq').textContent='';
+  $('ts').checked=sound;$('tn').checked=!!W.nt&&!W.ev;$('te').checked=!!W.ev;cities()}
 function cities(){
   kitalar();const q=find.toLocaleLowerCase('tr'),g={};
   pool().filter(([,x])=>`${x.n} ${x.c} ${kita(x.c)}`.toLocaleLowerCase('tr').includes(q)).forEach(([k,x])=>(g[kita(x.c)]??=[]).push(`<button data-c="${k}" aria-pressed="${k===W.wc}">${x.n}, ${x.c}</button>`));
@@ -182,18 +183,22 @@ $('wkt').onchange=e=>{W.kt=e.target.value;draft();cities();if(!$('cities').query
 $('wfind').oninput=e=>{find=e.target.value;cities()};
 $('wprev').onclick=()=>pickWalk({wi:(W.wi|0)-1});$('wnext').onclick=()=>pickWalk({wi:(W.wi|0)+1});
 $('wrand').onclick=$('wrand2').onclick=()=>pickWalk({wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0});
-$('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,wi:0});
+$('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,ev:0,wi:0});
+$('te').onchange=e=>pickWalk({ev:e.target.checked?1:0,kt:'',wi:0});
 $('ts').onchange=e=>{sound=e.target.checked;cmd(sound?'unMute':'mute')};
 $('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open');cities()};
-$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+'y-'+W.wc;try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
+$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.ev?'e-':'y-')+W.wc;try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
 addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
+
+/* Amerika sayfasından evlere giriş */
+{const L=CITIES.filter(([,x])=>x.ev);$('evler').innerHTML=L.map(([k,x])=>`<a href="#e-${k}">${x.n}</a>`).join('');$('evr').onclick=()=>go('e-'+pick(L.map(x=>x[0]),W.wc))}
 
 /* sayfalar */
 function render(){favState();usa();soz()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
   let h=location.hash.slice(1);
-  const y=/^y-(.+)$/.exec(h);if(y&&WALKS[y[1]])Object.assign(W,{wc:y[1],kt:'',wi:0});
+  const y=/^([ye])-(.+)$/.exec(h);if(y&&WALKS[y[2]])Object.assign(W,{wc:y[2],ev:y[1]==='e'?1:0,kt:'',wi:0});
   const r=PL[h]?'yer':ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');
   ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
