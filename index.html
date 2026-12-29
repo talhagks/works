@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Boşver</title>
-<meta name="claude:search" content="Boşver: sanal şehir yürüyüşü ve dünya turu sitesi. Gündüz, gece ve sahil yürüyüş videoları açılır, dönen dünyada uçulur, gerçek fotoğraflarla gezilir. Amerika planı, sözler, hayaller ve yazı bölümleri var. Koyu zemin, büyük video ve fotoğraflar.">
+<meta name="claude:search" content="Boşver: sanal şehir yürüyüşü sitesi, CityWalks benzeri. Tam ekran video, sağda şehir menüsü, gündüz, gece ve sahil yürüyüşleri, rastgele şehir ve paylaşma. Amerika planı, sözler, hayaller ve yazı bölümleri var.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
@@ -23,30 +23,32 @@ input[type=range]{accent-color:var(--red);width:100%;min-height:44px}input[type=
 nav{position:relative;z-index:5;height:60px;padding:0 max(4vw,16px)}nav>div{max-width:1240px;margin:auto;height:100%;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px}nav a:first-child{font-size:21px;font-weight:900;font-stretch:118%;padding-left:0}nav a[aria-current]:not(:first-child){background:color-mix(in srgb,currentColor 16%,transparent)}
 #where{font-size:14px;margin-left:auto;flex:none;opacity:.8}
-/* dünya */
-#hero{position:relative;height:100svh;min-height:600px;max-height:1050px;margin-top:-60px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding-top:60px}
-#globe,#globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#globe canvas{cursor:grab;touch-action:pan-y}#globe canvas:active{cursor:grabbing}
-.pin{position:absolute;left:-7px;top:-22px;min-height:44px;padding:0 6px 0 0;border:0;background:none!important;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 10px #000;visibility:hidden}
-.pin i{width:14px;height:14px;border-radius:50%;background:var(--red);border:2.5px solid #fff;flex:none}.pin.seen i{background:#fff;border-color:var(--red)}.pin.dot span{display:none}.pin:hover span{display:inline}
-#say{position:relative;pointer-events:none;padding:clamp(14px,7vh,84px) max(4vw,16px,calc((100% - 1240px)/2)) 0}#say>*{pointer-events:auto;max-width:460px}
-#say h1{font-size:clamp(40px,6.6vw,86px);max-width:7em}#say p{margin:14px 0 20px;font-size:18px}#say .go{font-size:19px;min-height:56px;padding:12px 28px}
-#strip{position:relative;display:flex;gap:12px;overflow-x:auto;padding:14px max(4vw,16px) 20px;scroll-snap-type:x proximity;scroll-padding:max(4vw,16px);scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
 .card{position:relative;flex:none;width:168px;height:118px;padding:0;border-radius:14px;overflow:hidden;border:0;scroll-snap-align:start;text-align:left;text-decoration:none;display:block}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.card b{position:absolute;inset:auto 0 0;padding:26px 12px 9px;font-size:15px;line-height:1.15;background:linear-gradient(transparent,#05070de0)}.card:hover img{transform:scale(1.05)}
-#hud{position:absolute;inset:auto 0 clamp(28px,7vh,70px);text-align:center;display:grid;gap:10px;justify-items:center;text-shadow:0 1px 10px #000}#hud b{font-size:clamp(26px,4.4vw,48px);font-weight:850;font-stretch:118%;line-height:1.05}#hud span{font-size:20px;font-variant-numeric:tabular-nums}
-.fly #say,.fly #strip{visibility:hidden}
-#pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}#pass .card{width:100%}#pass .no img{filter:grayscale(1) brightness(.42)}#pass .no b{color:var(--soft)}
-#km{font-size:clamp(44px,8vw,104px);font-weight:850;font-stretch:118%;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bar{height:12px;border-radius:9px;background:#ffffff1c;overflow:hidden;margin:16px auto 10px!important}.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
 /* yer */
 #shot{position:relative;height:min(72svh,820px);min-height:380px;margin-top:-60px;background:#0a0d15;overflow:hidden}#shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:in .6s both}#shot>button{position:absolute;z-index:2;bottom:18px;right:max(4vw,16px)}#pv{margin-right:110px}.th{width:92px;height:62px;padding:0;border-radius:12px;overflow:hidden;border-width:3px}.th img{width:100%;height:100%;object-fit:cover;display:block}@keyframes in{from{opacity:0}}
 #shot::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#05070da0,transparent)}
 #plc{padding-top:26px}#plc>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:start}#plc h1{font-size:clamp(38px,6.4vw,84px)}#ptext{font-size:clamp(21px,2.4vw,29px);line-height:1.35;font-weight:500;min-height:4.1em;margin:20px 0}
-/* yürüyüş */
-#stage{height:calc(100svh - 60px - 190px);min-height:300px;background:#000}#stage iframe{width:100%;height:100%;border:0;display:block}
-.closed{position:relative;height:100%;display:grid;place-items:center;text-align:center;padding:16px}.closed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}.closed div{position:relative}.closed a{display:inline-block;margin-top:14px;padding:14px 26px;border-radius:99px;text-decoration:none}
-#bar{padding:18px max(4vw,16px) 40px}#bar>*{max-width:1240px;margin-inline:auto}#bar .head{margin-bottom:16px}#bar h1{font-size:clamp(30px,4.4vw,52px)}
-@media(max-width:820px){#stage{height:56svh}}
+/* dünya */
+body.walking{overflow:hidden}body.walking nav{display:none}
+#world{position:fixed;inset:0;display:flex;background:#000}#stage{flex:1;background:#000}#stage iframe{width:100%;height:100%;border:0;display:block}
+.closed{height:100%;display:grid;place-items:center;text-align:center;padding:16px}.closed p+p{margin-top:16px}.closed .go{display:inline-block;padding:13px 28px;border-radius:99px;text-decoration:none}
+aside{width:312px;flex:none;background:#3f3f3f;padding:14px 18px;display:flex;flex-direction:column;gap:11px;overflow-y:auto;font-size:15px}
+.between{justify-content:space-between;flex-wrap:nowrap}aside p b{display:block;font-size:24px;font-weight:900;font-stretch:118%;line-height:1.1}aside p span{font-size:13px}
+aside button{min-height:38px;padding:6px 12px;border-radius:10px;font-size:14px;background:#22272f}
+#wnav{gap:4px 14px}#wnav a{padding:4px 0;font-weight:650}
+#wname{font-size:17px;line-height:1.25;font-stretch:100%}.tour{display:flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700;font-size:13px}.tour button{width:38px;padding:0;border-radius:99px;font-size:20px}
+.two2{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}.two2 button{font-size:13px;padding:6px 4px;white-space:nowrap}#wshare{background:#c9fff0;color:#0d3b30;border-color:#c9fff0}
+.sw{display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}
+.sw input{appearance:none;width:34px;height:20px;border-radius:99px;background:#fff;position:relative;margin:0;cursor:pointer}.sw input::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#9aa3ac;top:3px;left:3px;transition:left .2s}.sw input:checked{background:#1fbf94}.sw input:checked::after{left:17px;background:#fff}
+aside input[type=text]{min-height:40px;font-size:16px;background:#2b2f36;border-color:#5b616b;flex:none}
+#cities{flex:1;min-height:150px;overflow-y:auto;position:relative;border-block:2px solid #fff}#cities button{display:block;width:100%;text-align:left;border:0;background:none;min-height:32px;padding:4px 10px 4px 24px;font-weight:450;font-size:15px;border-radius:8px}
+#cities button[aria-pressed=true]{background:#c9fff0;color:#0d3b30;font-weight:750}#cities button[aria-pressed=true]::before{content:"▶";font-size:10px;margin-left:-16px;margin-right:6px}
+.fact{background:#2d3237;border-radius:12px;padding:10px 14px;font-size:14px}
+#wshow,#mbar{display:none}#world.hide aside{display:none}#world.hide #wshow{display:block;position:absolute;top:12px;right:12px;background:#22272f}
+@media(max-width:820px){#world{flex-direction:column}#mbar{display:flex;gap:10px;justify-content:center;padding:10px;background:#3f3f3f}#world aside{display:none;position:absolute;inset:0;width:auto;z-index:3}#world.open aside{display:flex}#world.hide #wshow{display:none}}
+@media(max-height:640px){.fact{display:none}}
 /* amerika */
 #uhero{position:relative;height:min(82svh,860px);min-height:440px;margin-top:-60px;overflow:hidden;display:flex;align-items:end}#uhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#uhero::after{content:"";position:absolute;inset:0;background:linear-gradient(#05070d90,transparent 22%,transparent 45%,#05070de8)}#uhero>div{position:relative;z-index:1;width:100%;padding:0 max(4vw,16px,calc((100% - 1240px)/2)) 28px}#uhero h1{font-size:clamp(42px,8vw,108px)}#uhero p{font-size:clamp(17px,1.8vw,21px);margin:12px 0 10px}.cr{font-size:13px;color:#dfe4ef}
 #ucity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin-top:26px}#ucity .card{width:100%;height:clamp(130px,19vw,240px)}#ucity .card b{font-size:22px;color:var(--ink)}#ucity .card[aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}#ucity p{margin:12px 0 6px;font-size:16px}#ucity a{color:var(--soft);font-size:15px;display:inline-block;padding:8px 0}
@@ -72,23 +74,26 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 </style></head><body>
 <nav aria-label="Bölümler"><div id="nav"></div></nav>
 <main>
-<div class="room" id="r-yuru"><div id="stage"></div>
-<section id="bar"><div class="head"><div><h1 id="wname"></h1><p class="soft" id="wsub"></p></div><div class="row"><span class="row" id="dn"><button data-t="gunduz">Gündüz</button><button data-t="gece">Gece</button></span><button id="beach">Sahil yürüyüşü</button><button id="mute">Sesi aç</button><button class="go" id="wrand">Rastgele şehir</button></div></div>
-<div class="row" id="cities" aria-label="Şehirler"></div><p class="soft" style="font-size:14px;margin-top:16px">Video: <a id="wby"></a></p></section></div>
-<div class="room" id="r-dunya" hidden>
-<section id="hero"><div id="globe"></div>
-<div id="say"><h1>Bugün nereye?</h1><p id="sum">Dünyayı çevir, bir yere bas ve uç.</p><button class="go" id="any">Beni bir yere götür</button></div>
-<div id="strip" aria-label="Gidilecek yerler"></div>
-<div id="hud" hidden><b></b><span></span><button>Uçuşu geç</button></div></section>
-<section class="band up"><div class="head"><div><h2>Pasaportun</h2><p class="soft" id="pn"></p></div></div><p id="km"></p><div class="bar"><i id="kb"></i></div><p class="soft" id="kt" style="margin-bottom:28px"></p><div id="pass"></div></section>
-</div>
+<div class="room" id="r-yuru"><div id="world"><div id="stage"></div>
+<div id="mbar"><button id="wshow2">Menü</button><button class="go" id="wrand2">Rastgele şehir</button></div><button id="wshow">Menü</button>
+<aside>
+<div class="row between"><p><b>Boşver</b><span>Dünyayı yürüyerek gez</span></p><button id="whide">Menüyü gizle</button></div>
+<div id="wnav" class="row"></div>
+<div class="row between"><h1 id="wname"></h1><span class="tour"><button id="wprev" aria-label="Önceki tur">‹</button><span id="wtour"></span><button id="wnext" aria-label="Sonraki tur">›</button></span></div>
+<div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bu yürüyüşü paylaş</button></div>
+<div><label class="sw"><input type="checkbox" id="ts">Şehir sesleri</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label><label class="sw"><input type="checkbox" id="tb">Sahil yürüyüşleri</label></div>
+<input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara">
+<div id="cities" aria-label="Şehirler"></div>
+<div class="fact"><b>Kısa bilgi</b><p>Tokyo'da gece yürüyüşüne çık, sonra ışıkları bırakıp Waikiki sahiline geç. Hepsi ücretsiz, üyelik yok.</p></div>
+<p><a id="wby"></a></p>
+</aside></div></div>
 <div class="room" id="r-yer" hidden><div id="shot"><div class="pics"></div><button id="pv" aria-label="Önceki fotoğraf">Önceki</button><button id="nt" aria-label="Sonraki fotoğraf">Sonraki</button></div>
 <section class="band" id="plc"><div><div><h1 id="pname"></h1><p class="soft" id="pinfo" style="font-size:19px;margin-top:10px"></p></div>
 <div><div class="row" id="phs"></div><p id="ptext" aria-live="polite"></p><p style="margin:-8px 0 18px;font-size:14px" class="soft"><a id="cred"></a></p><div class="row"><button class="go" id="nx">Başka yere uç</button><button id="want">Bir gün gerçekten gideceğim</button><button id="card">Kartpostal yaz</button><button id="snd" aria-pressed="false">Ortam sesi</button><button id="gowalk">Sokaklarında yürü</button></div></div></div></section><section class="band up" id="tour" hidden><div class="head"><div><h2 id="th"></h2><p class="soft" id="tn"></p></div><button class="go" id="ns"></button></div><div id="stops"></div></section>
 </div>
 <div class="room" id="r-amerika" hidden>
 <section id="uhero"><img id="ui" alt=""><div><h1 id="ut"></h1><p id="uh"></p><a id="uc" class="cr"></a></div></section>
-<section class="band up"><h2>Amerika içinde gez</h2><p class="soft" style="margin-top:8px">Bir yere bas, uçak bulunduğun yerden oraya uçsun.</p><div id="ufly"></div></section>
+<section class="band up"><h2>Amerika içinde gez</h2><p class="soft" style="margin-top:8px">Bir şehre bas, fotoğraflarıyla gez.</p><div id="ufly"></div></section>
 <section class="band"><h2>Hangi şehirde yaşardın?</h2><div id="ucity"></div></section>
 <section class="band up" id="uday" hidden></section>
 <section class="band"><div class="two"><div><h2>Yol haritan</h2><p class="soft" id="uk" style="margin-top:8px"></p><div class="bar"><i id="ub"></i></div><ul id="ul"></ul><form class="add" id="addU"><input type="text" id="newU" maxlength="120" aria-label="Kendi adımın" placeholder="Kendi adımını ekle" required><button>Ekle</button></form></div>
@@ -106,5 +111,5 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <section class="band up" id="mades" hidden><h2>Yaptıkların</h2><p class="soft" id="none" style="margin-top:10px">Kaydettiğin yazılar ve kartpostallar burada durur.</p><div id="made"></div></section>
 </main>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
-<script src="places.js"></script><script src="photos.js"></script><script src="walks.js"></script><script src="lib/three.min.js"></script><script src="lib/earth.js"></script><script src="globe.js"></script>
+<script src="places.js"></script><script src="photos.js"></script><script src="walks.js"></script>
 <script src="app.js"></script></body></html>

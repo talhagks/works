@@ -40,24 +40,10 @@ const list=k=>Object.entries(items).filter(([,v])=>v.k===k).sort((a,b)=>b[1].at-
 
 /* dünya */
 let place=null,shot=0,goTo=null;
-const seen=()=>new Set(list('v').map(([,v])=>v.p).filter(p=>PL[p])),here=()=>PL[list('v')[0]?.[1].p]||PL.istanbul;
-const card=(p,cls='')=>`<button class="card ${cls}" data-p="${p.id}"><img src="img/${p.id}-s.jpg" alt="" loading="lazy"><b>${p.n}</b></button>`;
-$('strip').innerHTML=PLACES.map(p=>card(p)).join('');
-const webgl=Globe.init($('globe'),PLACES,fly);Globe.look(here());
-function fly(id){
-  const a=here(),b=PL[id];if(!b||Globe.flying())return;if(location.hash!=='#dunya'){goTo=id;return go('dunya')}
-  if(a===b)return go(id);scrollTo(0,0);const km=Globe.km(a,b);document.body.classList.add('fly');$('hud').hidden=false;$('hud').children[0].textContent=a.n+' → '+b.n;
-  Globe.fly(a,b,t=>$('hud').children[1].textContent=num(km*t)+' / '+num(km)+' km',()=>{document.body.classList.remove('fly');$('hud').hidden=true;put(nid('v'),{k:'v',p:id,f:a.id,km,at:Date.now()});go(id)})}
-$('hud').lastChild.onclick=()=>Globe.end();
-const next=()=>{const s=seen(),h=here().id,left=PLACES.filter(p=>!s.has(p.id)&&p.id!==h);fly(pick(left.length?left:PLACES.filter(p=>p.id!==h)).id)};
-$('any').onclick=$('nx').onclick=next;$('strip').onclick=$('pass').onclick=e=>{const p=e.target.closest('.card')?.dataset.p;if(p)fly(p)};
-let passKey='';
-function pass(){
-  const v=list('v'),s=seen(),km=v.reduce((a,[,x])=>a+(+x.km||0),0),tur=km/40075;Globe.seen(s);
-  $('sum').textContent=!ready?'Kayıtların yükleniyor':v.length?`Şu an ${here().n} durağındasın. ${s.size} yer gördün.`:'Dünyayı çevir, bir yere bas ve uç. İstanbul\'dan kalkıyorsun.';
-  $('pn').textContent=s.size===PLACES.length?'Bütün yerleri gördün.':`${PLACES.length} yerden ${s.size} tanesini gördün.`;$('km').textContent=num(km)+' km';$('kb').style.width=(km?Math.max(1,tur%1*100):0)+'%';
-  $('kt').textContent=tur>=1?`Dünyanın çevresini ${Math.floor(tur)} kez dolaştın, sıradaki tura ${num(40075*(1-tur%1))} km var.`:`Dünyanın çevresi 40.075 km. İlk tura ${num(40075-km)} km var.`;
-  const k=[...s].sort().join()+'|';if(k!==passKey){passKey=k;$('pass').innerHTML=PLACES.map(p=>card(p,s.has(p.id)?'':'no')).join('')}}
+const card=p=>`<button class="card" data-p="${p.id}"><img src="img/${p.id}-s.jpg" alt="" loading="lazy"><b>${p.n}</b></button>`;
+const dist=(a,b)=>{const r=Math.PI/180,c=Math.sin(a.la*r)*Math.sin(b.la*r)+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.cos((a.lo-b.lo)*r);return Math.round(6371*Math.acos(Math.max(-1,Math.min(1,c))))};
+const fly=id=>{if(PL[id])go(id)};
+$('nx').onclick=()=>fly(pick(PLACES.map(p=>p.id),place?.id));
 
 /* yer */
 const hour=z=>{try{return new Date().toLocaleTimeString('tr-TR',{timeZone:z,hour:'2-digit',minute:'2-digit'})}catch{return''}};
@@ -78,7 +64,7 @@ $('phs').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefi
 $('pv').onclick=()=>scene(shot-1);$('nt').onclick=()=>scene(shot+1);
 addEventListener('keydown',e=>{if($('r-yer').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')scene(shot+1);if(e.key==='ArrowLeft')scene(shot-1)});
 const info=()=>{if(place)$('pinfo').textContent=`${place.c}, orada saat ${hour(place.z)}`};setInterval(info,2e4);
-function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.wb='';draft();go('yuru')};info();scene(0);wantState();air()}
+function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.bc=0;W.wi=0;draft();go('dunya')};info();scene(0);wantState();air()}
 let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0);[1,2].forEach(i=>$('a'+i).value=a?place[i===1?'w':'wi']*57:0)};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);air()};
 const wish=()=>place&&list('r').find(([,v])=>v.p===place.id),wantState=()=>{const w=!!wish();$('want').textContent=w?'Hayallerinde':'Bir gün gerçekten gideceğim';$('want').setAttribute('aria-pressed',w)};
@@ -98,12 +84,12 @@ const STEPS=['Şehrini seç','Nasıl gideceğine karar ver','Pasaportunu çıkar
 const plan=()=>items.amerika||{k:'u',at:0,city:'',done:{},own:[]};
 const setPlan=o=>put('amerika',{...plan(),at:Date.now(),...o});
 function usa(){
-  const p=plan(),c=CITY[p.city]?p.city:'',x=PL[c||'newyork'],km=Globe.km(PL.istanbul,x);
+  const p=plan(),c=CITY[p.city]?p.city:'',x=PL[c||'newyork'],km=dist(PL.istanbul,x);
   $('uh').textContent=c?`${x.n}, orada saat ${hour(x.z)}. İstanbul'dan ${num(km)} km uzakta.`:'Önce şehrini seç. Fikrini istediğin zaman değiştirebilirsin.';
   const im=$('ui');if(im.dataset.c!==x.id){im.dataset.c=x.id;im.src='img/'+PHOTOS[x.id][0].f;const f=PHOTOS[x.id][0];$('uc').textContent=`Fotoğraf: ${f.a}, ${f.l}`;$('uc').href=f.u}
   $('ut').textContent=c?`Bir gün ${x.n}`:'Amerika\'da yaşamak';
   $('ucity').innerHTML=Object.keys(CITY).map(k=>`<article><button class="card" data-c="${k}" aria-pressed="${k===c}"><img src="img/${k}-s.jpg" alt="" loading="lazy"><b>${PL[k].n}</b></button><p>${CITY[k][0]}</p><a href="#${k}">Fotoğraflarına bak</a></article>`).join('');
-  $('ufly').innerHTML=PLACES.filter(q=>q.c==='ABD').map(q=>{const d=Globe.km(here(),q);return `<button class="card" data-p="${q.id}"><img src="img/${q.id}-s.jpg" alt="" loading="lazy"><b>${q.n}<br><small>${q===here()?'Buradasın':num(d)+' km'}</small></b></button>`}).join('');
+  $('ufly').innerHTML=PLACES.filter(q=>q.c==='ABD').map(q=>{const d=dist(PL.istanbul,q);return `<button class="card" data-p="${q.id}"><img src="img/${q.id}-s.jpg" alt="" loading="lazy"><b>${q.n}<br><small>${num(d)} km</small></b></button>`}).join('');
   $('uday').hidden=!c;if(c)$('uday').innerHTML=`<h2>${x.n} şehrinde sıradan bir gün</h2><ol>${CITY[c][1].map((t,i)=>`<li><b>${['Sabah','Öğle','Akşam','Gece'][i]}</b><p>${t}</p></li>`).join('')}</ol>`;
   const all=[...STEPS,...(p.own||[])],dn=p.done||{},k=all.filter(t=>dn[t]||(t===STEPS[0]&&c)).length;
   $('uk').textContent=`${all.length} adımdan ${k} tanesi tamam.`;$('ub').style.width=k/all.length*100+'%';
@@ -182,42 +168,53 @@ function ses(i,v){if(!v&&!on[i])return;audio();
   on[i].gain.setTargetAtTime(v,ac.currentTime,.4)}
 
 
-/* yürüyüş: claude.ai çerçevesi dışarıdan video göstermez, orada YouTube bağlantısı verilir */
-const boxed=!!window.claude;let sound=false;
-const cur=()=>{const c=WALKS[W.wc]?W.wc:'newyork',C=WALKS[c],t=W.wt==='gece'?'gece':'gunduz',b=W.wb!==''&&W.wb!=null?C.sahil[W.wb]:null;return{c,C,t,v:b||C[t]||C.gunduz,b}};
-const cmd=f=>$('stage').querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:''}),'https://www.youtube-nocookie.com');
+/* dünya: tam ekran yürüyüş. claude.ai çerçevesi dışarıdan video göstermez, orada bağlantı verilir */
+const boxed=!!window.claude,SITE='https://talhagks.github.io/works/';let sound=false,find='';
+const CITIES=Object.entries(WALKS).sort((a,b)=>a[1].n.localeCompare(b[1].n,'tr'));
+function cur(){
+  if(!WALKS[W.wc])W.wc=pick(CITIES.map(x=>x[0]));
+  if(W.bc){const i=((W.wi|0)%BEACHES.length+BEACHES.length)%BEACHES.length,[n,c,id,by,sec]=BEACHES[i];return{n,c,id,by,sec,i,len:BEACHES.length}}
+  const C=WALKS[W.wc],L=(W.nt&&C.night.length)||!C.day.length?C.night:C.day,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec]=L[i];
+  return{n:C.n,c:C.c,id,by,sec,i,len:L.length}}
+const cmd=(func,args='')=>$('stage').querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube-nocookie.com');
 function walk(){
-  const{c,C,t,v,b}=cur(),at=30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
-  if(boxed){$('stage').innerHTML=`<div class="closed">${PL[c]?`<img src="img/${c}-s.jpg" alt="">`:''}<div><p>claude.ai sayfasında video oynatılamıyor.</p><a class="go" href="${url}&t=${at}s">Yürüyüşü YouTube'da aç</a></div></div>`}
-  else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.t;
-    f.onload=()=>{if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f)}
-  $('wname').textContent=b?b.ad:C.n;$('wsub').textContent=b?C.n+', sahil yürüyüşü':C.c+(t==='gece'?', gece yürüyüşü':', gündüz yürüyüşü');
-  $('wby').textContent=`${v.by}: ${v.t}`;$('wby').href=url;
-  document.querySelectorAll('#dn button').forEach(x=>x.setAttribute('aria-pressed',!b&&x.dataset.t===t));
-  $('beach').setAttribute('aria-pressed',!!b);$('mute').hidden=boxed;$('mute').textContent=sound?'Sesi kapat':'Sesi aç';
-  $('cities').innerHTML=Object.entries(WALKS).filter(([,x])=>x.gunduz).map(([k,x])=>`<button data-c="${k}" aria-pressed="${k===c}">${x.n}</button>`).join('')}
-const pickWalk=o=>{Object.assign(W,o);draft();walk()},BEACH=Object.entries(WALKS).flatMap(([c,x])=>x.sahil.map((_,i)=>[c,i]));
-$('cities').onclick=e=>{const c=e.target.dataset.c;if(c){pickWalk({wc:c,wb:''});$('cities').querySelector('[aria-pressed=true]').focus()}};
-$('dn').onclick=e=>{const t=e.target.dataset.t;if(t)pickWalk({wt:t,wb:'',wc:WALKS[cur().c].gunduz?cur().c:'newyork'})};
-$('beach').onclick=()=>{const{c,b}=cur(),i=BEACH.findIndex(([k,n])=>b&&k===c&&n==W.wb),[k,n]=BEACH[(i+1)%BEACH.length];pickWalk({wc:k,wb:n})};
-$('wrand').onclick=()=>pickWalk({wc:pick(Object.keys(WALKS).filter(k=>WALKS[k].gunduz),cur().c),wb:''});
-$('mute').onclick=()=>{sound=!sound;cmd(sound?'unMute':'mute');$('mute').textContent=sound?'Sesi kapat':'Sesi aç'};
+  const v=cur(),at=30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
+  if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu yürüyüşü YouTube'da aç</a></p></div></div>`;
+  else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${v.id}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
+    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f)}
+  $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`Tur ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;
+  $('ts').checked=sound;$('tn').checked=!!W.nt&&!W.bc;$('tb').checked=!!W.bc;cities()}
+function cities(){
+  const q=find.toLocaleLowerCase('tr'),L=W.bc?BEACHES.map(([n,c],i)=>[i,n,c,i===((W.wi|0)%BEACHES.length+BEACHES.length)%BEACHES.length]):CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(([k,x])=>[k,x.n,x.c,k===W.wc]);
+  $('cities').innerHTML=L.filter(([,n,c])=>(n+' '+c).toLocaleLowerCase('tr').includes(q)).map(([k,n,c,on])=>`<button data-c="${k}" aria-pressed="${on}">${n}, ${c}</button>`).join('')||'<p class="soft">Böyle bir yer yok.</p>';
+  const on=$('cities').querySelector('[aria-pressed=true]');if(on)$('cities').scrollTop=Math.max(0,on.offsetTop-$('cities').clientHeight/3)}
+const pickWalk=o=>{Object.assign(W,o);draft();walk()};
+$('cities').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;pickWalk(W.bc?{wi:+c}:{wc:c,wi:0});$('world').classList.remove('open')};
+$('wfind').oninput=e=>{find=e.target.value;cities()};
+$('wprev').onclick=()=>pickWalk({wi:(W.wi|0)-1});$('wnext').onclick=()=>pickWalk({wi:(W.wi|0)+1});
+$('wrand').onclick=$('wrand2').onclick=()=>W.bc?pickWalk({wi:Math.floor(Math.random()*BEACHES.length)}):pickWalk({wc:pick(CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(x=>x[0]),W.wc),wi:0});
+$('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,bc:0,wi:0});
+$('tb').onchange=e=>pickWalk({bc:e.target.checked?1:0,wi:0});
+$('ts').onchange=e=>{sound=e.target.checked;cmd(sound?'unMute':'mute')};
+$('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open')};
+$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.bc?'s-'+v.i:'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
+addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{if(JSON.parse(e.data).event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(CITIES.map(x=>x[0]),W.wc),wi:0})}}catch{}});
 
 /* sayfalar */
-function render(){pass();favState();usa();soz();dreams();made();wantState()}
+function render(){favState();usa();soz();dreams();made();wantState()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
-  const h=location.hash.slice(1),r=PL[h]?'yer':ROOMS.some(x=>x[0]===h)?h:'yuru';
-  if(Globe.flying()&&r!=='dunya'){Globe.end();return}
-  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';
-  ink();$('toast').hidden=true;Globe.show(r==='dunya');if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
-  $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0);
-  if(r==='dunya'){Globe.look(here());if(goTo){const g=goTo;goTo=null;setTimeout(()=>fly(g),350)}}}
-$('nav').innerHTML='<a href="#yuru">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
+  let h=location.hash.slice(1);
+  const y=/^y-(.+)$/.exec(h),s=/^s-(\d+)$/.exec(h);if(y&&WALKS[y[1]])Object.assign(W,{wc:y[1],bc:0,wi:0});if(s)Object.assign(W,{bc:1,wi:+s[1]});
+  const r=PL[h]?'yer':ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
+  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';document.body.classList.toggle('walking',r==='yuru');
+  ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
+  $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
+$('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';$('wnav').innerHTML=ROOMS.slice(1).map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('');addEventListener('hashchange',route);
 
 function start(d){
   Object.assign(W,ls('w')||{},d?.W||{});if(!Array.isArray(W.st))W.st=+W.st||0;else W.st=0;if(!d&&!ls('w'))W.st=Math.floor(Date.parse(key())/864e5);
-  $('newR').value=W.nr||'';$('newU').value=W.nu||'';if(!webgl)$('say').children[0].textContent='Nereye gidelim?';story();write();render();route()}
+  $('newR').value=W.nr||'';$('newU').value=W.nu||'';story();write();render();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({W}));hot?.ready?hot.ready(start):start(hot?.data);
 if(!ready)(async()=>{
   const off=()=>{if(!ready){ready=true;say('Yalnızca bu tarayıcıda kayıtlı');render()}},tm=setTimeout(off,1e4);

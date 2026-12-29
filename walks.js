@@ -1,304 +1,105 @@
-// Yürüyüş videoları: YouTube kimliği, başlık, çeken kanal, süre (sn). Videolar sahiplerinindir, YouTube oynatıcısıyla gösterilir.
+// Yürüyüş videoları: [YouTube kimliği, çeken kanal, süre sn]. Videolar sahiplerinindir, YouTube oynatıcısıyla gösterilir.
 window.WALKS={
- "newyork": {
-  "n": "New York",
-  "c": "ABD",
-  "gunduz": {
-   "id": "Hb08uAeYf6g",
-   "t": "A Day Out in Manhattan | Fifth Avenue, Rockefeller Centre | New York Walking Tour in 4K",
-   "by": "THE WALKING NEW YORK",
-   "sec": 1910
-  },
-  "gece": {
-   "id": "1K9XK8xos0w",
-   "t": "Christmas in Manhattan at Night 🎄✨ New York City Looks Incredible! | 4K Walking Tour",
-   "by": "NYC Walking Tours",
-   "sec": 2182
-  },
-  "sahil": []
- },
- "losangeles": {
-  "n": "Los Angeles",
-  "c": "ABD",
-  "gunduz": {
-   "id": "6ycuCtvqRks",
-   "t": "LOS ANGELES, California 🇺🇸 Sun, Palms & Famous Streets | 4K Walking Tour",
-   "by": "Walking OZ",
-   "sec": 13442
-  },
-  "gece": {
-   "id": "snHDjUBu4Fw",
-   "t": "LOS ANGELES at Night, California USA, 4K60fps Walking Tour",
-   "by": "Walking OZ",
-   "sec": 6628
-  },
-  "sahil": [
-   {
-    "id": "nKuvFUcqf7o",
-    "t": "VENICE BEACH Walking Tour | 4K Los Angeles Walk",
-    "by": "HP Walking Tours",
-    "sec": 2115,
-    "ad": "Venice Beach"
-   },
-   {
-    "id": "wZKTsYW8BoU",
-    "t": "SANTA MONICA Walking Tour | 4K Los Angeles Walk",
-    "by": "HP Walking Tours",
-    "sec": 1908,
-    "ad": "Santa Monica"
-   }
-  ]
- },
- "sanfrancisco": {
-  "n": "San Francisco",
-  "c": "ABD",
-  "gunduz": {
-   "id": "PPVXwlAja78",
-   "t": "This is SAN FRANCISCO Before 8AM | Van Ness to Powell & Market Walking Tour 4K",
-   "by": "CitySono Walks",
-   "sec": 4754
-  },
-  "gece": {
-   "id": "nF6go99h-wk",
-   "t": "Downtown San Francisco Night Walk — Super Bowl Weekend Atmosphere (4K)",
-   "by": "Quest City TV",
-   "sec": 6799
-  },
-  "sahil": []
- },
- "miami": {
-  "n": "Miami",
-  "c": "ABD",
-  "gunduz": {
-   "id": "RapwSliV5tk",
-   "t": "Brickell, Miami 4K Walking Tour | Sunny Daytime Walk in the Manhattan of Miami",
-   "by": "Travel Ambience",
-   "sec": 3208
-  },
-  "gece": {
-   "id": "m7WcUw9hqs4",
-   "t": "🇺🇸 MIAMI AFTER DARK | VICE CITY NIGHTLIFE | 4K WALKING TOUR",
-   "by": "WALKING WiLD 4k",
-   "sec": 7544
-  },
-  "sahil": [
-   {
-    "id": "NAGOsAMLeEw",
-    "t": "Miami South Beach | Ocean Drive Evening Walk 4K 2026",
-    "by": "Sunshine Riding",
-    "sec": 2297,
-    "ad": "South Beach"
-   }
-  ]
- },
- "chicago": {
-  "n": "Chicago",
-  "c": "ABD",
-  "gunduz": {
-   "id": "m5W2XMu69Cg",
-   "t": "Downtown Chicago Walking Tour | 4K HDR",
-   "by": "GWE",
-   "sec": 2889
-  },
-  "gece": {
-   "id": "Fm-SPFm7MoE",
-   "t": "Relaxing Night Walk in CHICAGO 🏙️ Downtown The Loop Walking Tour 4K",
-   "by": "WALKS and the CITY",
-   "sec": 30445
-  },
-  "sahil": []
- },
- "seattle": {
-  "n": "Seattle",
-  "c": "ABD",
-  "gunduz": {
-   "id": "ddhNbDu1PTc",
-   "t": "Seattle, Washington 🇺🇸 | Sunny Summer Walking Tour in 4K",
-   "by": "Walk & Vibes",
-   "sec": 3275
-  },
-  "gece": {
-   "id": "yafjyiusTzw",
-   "t": "[4k] Seattle City Walk at Night",
-   "by": "Sound Wayz",
-   "sec": 1430
-  },
-  "sahil": []
- },
- "lasvegas": {
-  "n": "Las Vegas",
-  "c": "ABD",
-  "gunduz": {
-   "id": "kFECzMsOlT4",
-   "t": "Las Vegas Strip Walking Tour | December 2026 | Vegas Is Packed! [4K HDR]",
-   "by": "4K WALK NATION",
-   "sec": 3038
-  },
-  "gece": {
-   "id": "HkSoQccKJRE",
-   "t": "LAS VEGAS STRIP 🇺🇸 Nightlife 4K Walking Tour in the City of Sin",
-   "by": "Walking OZ",
-   "sec": 6922
-  },
-  "sahil": []
- },
- "boston": {
-  "n": "Boston",
-  "c": "ABD",
-  "gunduz": {
-   "id": "8NVjJsjFLEA",
-   "t": "Boston, MA - Downtown Boston 4K Walking Tour",
-   "by": "Walking Expedition",
-   "sec": 4226
-  },
-  "gece": {
-   "id": "XHwtxqVkEKk",
-   "t": "Boston 4K HDR - Night Walk - 90 minutes",
-   "by": "VIRTUAL JAPAN",
-   "sec": 5170
-  },
-  "sahil": []
- },
- "istanbul": {
-  "n": "İstanbul",
-  "c": "Türkiye",
-  "gunduz": {
-   "id": "09yi1wNAntw",
-   "t": "🇹🇷 Istanbul, Türkiye - Walking Tour Through World's Most Popular City - 4K60fps",
-   "by": "Prowalk Tours",
-   "sec": 21648
-  },
-  "gece": {
-   "id": "cUQMNHQsnQQ",
-   "t": "Istanbul Turkey 2025 4K Night Walking Tour | Galata Tower, Istiklal Street, Taksim Square",
-   "by": "my delicious trips",
-   "sec": 3860
-  },
-  "sahil": []
- },
- "tokyo": {
-  "n": "Tokyo",
-  "c": "Japonya",
-  "gunduz": {
-   "id": "_s7jU75IoTk",
-   "t": "Tokyo, Japan 4K HDR Walking Tour 🇯🇵 Day & Night Street Views in 60fps",
-   "by": "World Wanderings: 4K Walking Tours",
-   "sec": 11549
-  },
-  "gece": {
-   "id": "0nTO4zSEpOs",
-   "t": "【4K HDR】Night Walk in Tokyo Shibuya (東京散歩)",
-   "by": "VIRTUAL JAPAN",
-   "sec": 6481
-  },
-  "sahil": []
- },
- "paris": {
-  "n": "Paris",
-  "c": "Fransa",
-  "gunduz": {
-   "id": "Sz5WxOUZeTU",
-   "t": "Paris France 🇫🇷 - A Parisian Walking Tour - 4k HDR 60fps (▶85min)",
-   "by": "Tourister",
-   "sec": 5133
-  },
-  "gece": {
-   "id": "6BPuGeS6O4w",
-   "t": "PARIS WALKING TOUR — France Evening Tour with Captions [4K/60fps]",
-   "by": "HP Walking Tours",
-   "sec": 6299
-  },
-  "sahil": []
- },
- "london": {
-  "n": "Londra",
-  "c": "İngiltere",
-  "gunduz": {
-   "id": "zFSVI96U8Jk",
-   "t": "🇬🇧 LONDON WALK 4K 🎄 London's Boxing Day Walk in the Most Famous Shopping Streets! 🎁 True 4K",
-   "by": "Meri Walks in LONDON",
-   "sec": 4275
-  },
-  "gece": {
-   "id": "GSnAjDu3VoM",
-   "t": "Central London Sunset Walk | Relaxing Evening Walk through West End [4K HDR]",
-   "by": "Mostly Walking",
-   "sec": 3385
-  },
-  "sahil": []
- },
- "rome": {
-  "n": "Roma",
-  "c": "İtalya",
-  "gunduz": {
-   "id": "cH1E97JIyUo",
-   "t": "Rome 4K Walking Tour - With Captions [4K/60fps]",
-   "by": "HP Walking Tours",
-   "sec": 13013
-  },
-  "gece": {
-   "id": "Gy6fDx9L-zk",
-   "t": "Rome Night Walking Tour 4K with Captions - Prowalk Tours",
-   "by": "Prowalk Tours",
-   "sec": 9474
-  },
-  "sahil": []
- },
- "barcelona": {
-  "n": "Barselona",
-  "c": "İspanya",
-  "gunduz": {
-   "id": "hHv9seE7xd8",
-   "t": "BARCELONA, Spain 🇪🇸 Sunny Day & Catalan Energy | 4K Walking Tour",
-   "by": "Walking OZ",
-   "sec": 4327
-  },
-  "gece": {
-   "id": "Mn_HBlSBMsE",
-   "t": "Barcelona, Spain 🌙 Night Walk | 4K Walking Tour",
-   "by": "Ambient Explorers",
-   "sec": 7605
-  },
-  "sahil": [
-   {
-    "id": "2MPT0SMJ2hM",
-    "t": "Still Warm Enough to Swim? 🌊 Barcelona Beach Walk 4K",
-    "by": "The 4K Walker",
-    "sec": 2258,
-    "ad": "Barselona sahili"
-   }
-  ]
- },
- "dubai": {
-  "n": "Dubai",
-  "c": "BAE",
-  "gunduz": {
-   "id": "I9XB1gHvF74",
-   "t": "DUBAI WALKING TOUR — Tour of Burj Khalifa, Marina, Mall, Creek, Gold Souks with Captions [4K/60fps]",
-   "by": "HP Walking Tours",
-   "sec": 12935
-  },
-  "gece": {
-   "id": "WQMlBoJz8jk",
-   "t": "Dubai [4K] Amazing Dubai City Center, Downtown Dubai Night Walking Tour",
-   "by": "Travel Algorithm",
-   "sec": 4021
-  },
-  "sahil": []
- },
- "rio": {
-  "n": "Rio",
-  "c": "Brezilya",
-  "gunduz": null,
-  "gece": null,
-  "sahil": [
-   {
-    "id": "6xX4rzbU8gY",
-    "t": "【4K】WALK 🇧🇷 COPACABANA  -  Rio de Janeiro  - BRAZIL",
-    "by": "4K WALK",
-    "sec": 1759,
-    "ad": "Copacabana"
-   }
-  ]
- }
-};
+"amsterdam":{"n":"Amsterdam","c":"Hollanda","day":[["uL6z9v7Cf9Y","Prowalk Tours",19395],["7Ttc3AaPNZs","PixelPulse Travels",2695],["cEprii1IhAY","Walking OZ",7922],["c9xYrsiAdCY","COUNTRY & CULTURE Tour",2934]],"night":[["J3Be4gw4QXk","Prowalk Tours",7529],["q-LeONjSrPU","Prowalk Tours",1572],["HxS4YZheLPw","Walking Man - Sightseeing",3249]]},
+"athens":{"n":"Atina","c":"Yunanistan","day":[["Z31214NyUmQ","Tourister",4138]],"night":[["qr4SMuGV1L4","The Periegete",5137],["bx8NutvBjWo","The Periegete",5140]]},
+"atlanta":{"n":"Atlanta","c":"ABD","day":[["O1NT6Rj2Gy4","Scape Walk 4K",1752],["KbnJSSm1oDk","This Gemini",2560],["nPQBJ27d4ZY","Let's Go Somewhere New",4564],["Q8U4B2SicHk","Time Travel Walk",1251]],"night":[["Uu_9VRcH1II","Time Travel Walk",1267],["QHAoaMPIbak","Fragile Rovers",2651],["B5vaTGzI1t4","4kWitness",2260]]},
+"auckland":{"n":"Auckland","c":"Yeni Zelanda","day":[["XcsVwkZawOU","World Traveler",7709],["73f6C_QIUMQ","4K Walking Travel",3873],["-DMP6Zcibik","Love Travel New Zealand & Beyond",1744],["y7zhnCmGvi8","Virtual New Zealand",2889]],"night":[["HW8aFjw2QMo","4K Walking Travel",3647],["mq5RnCTN0XM","Virtual New Zealand",963],["q3Ssi6gS0To","WALK.Explore",1652]]},
+"austin":{"n":"Austin","c":"ABD","day":[["5FIWPzxtevE","Fragile Rovers",3878],["qOq1syyUu2c","LOMAS POV",9212],["eJaxIEnjnvA","WalkMundo",3462],["VSnb5L0OO2A","Journify",2546]],"night":[["P72EwDpwlQo","Your World on Foot 4K",1192],["6KnzEMTtxjI","LOMAS POV",4796],["2VeJJbsaJBo","Keep Austin Walkin'",3600]]},
+"baku":{"n":"Bakü","c":"Azerbaycan","day":[["dClOFVLFQRo","traveler_HIRO",5960],["J7Ba3uyjhJ4","4K Walking Travel",3681],["IQ8jZEiPhzk","Road Sure",1949],["JRpDUQJnkVg","Through Streets & Tastes",8012]],"night":[["z4L76k4oMCg","To Walk in the Sun",3291],["KifWS9tgDAU","Ultra Traveler [ 4k ]",928],["hbmoLx-d6xo","Rasul Walks",2573]]},
+"bali":{"n":"Bali","c":"Endonezya","day":[["b4VLlbM_qHI","HP Walking Tours",5502],["LAkC7Xqbc28","Walking OZ",5009],["RbvxlcmKABI","Walking OZ",11261],["vZMDppjRHy0","Cokor Walk Tour",2742]],"night":[["QlgFtn0iIeY","Night Walking Tour",4304],["1sBZCjysoeg","Bali Walker ",1818],["xcwuaEod9Vs","Bali Walker ",1871]]},
+"bangkok":{"n":"Bangkok","c":"Tayland","day":[["3CRJWy5zXvg","HP Walking Tours",6166],["L_6HtFWVV6o","World Wanderings: 4K Walking Tours",7347],["wBF_pOja9fI","Ur Friendly Traveler",3593],["qkO-8-pvNI8","PRO THAILAND 4K",2942]],"night":[["tVcrYCaCMR8","Walk In Progress 4K and Walking Mission in Asia",5862],["tpmGrl1WQ5A","REAL THAILAND 4K",5364],["1AZiG0u0MUA","Night Walking Tour",8711]]},
+"barcelona":{"n":"Barselona","c":"İspanya","day":[["dt2AhV1gVWw","HP Walking Tours",4098],["thncN0KR_dE","HP Walking Tours",20276],["b5M8SwMgqDk","Ambient Explorers",11007]],"night":[["Mn_HBlSBMsE","Ambient Explorers",7605],["6WifQfRbAQY","WalkingTrails&TravelVibes",4698],["j7iqGqSLiFE","Prowalk Tours",11832]]},
+"beijing":{"n":"Pekin","c":"Çin","day":[["2Mbg4E_JVaI","Walking Expedition",3768],["uTj4l2KWqUc","4K WORLD TOUR",4114],["ozSI4ZnQb7M","4K WORLD TOUR",3470],["OCTYDElnU7Y","Slow Walker",4693]],"night":[["oN2un08_GWs","Beijing Walking",4097],["usAQ4z0T0WA","China Walking Tour 漫游中国",2370],["8o95ggldY3M","4K Night Tour",1226]]},
+"belgrade":{"n":"Belgrad","c":"Sırbistan","day":[["TXhNe05LWKA","Travelinita Walking Tours",4952],["gfBQJWomAb4","4K WORLD TOUR",5442],["wrruQS6rfkQ","Walking Tours Planet",6900],["QCtC9j0ur6M","Penique Travel",2065]],"night":[["UTczSDLuuXQ","Walking Tours Planet",3500],["C9m7AAtCwQ8","4K NIGHT TOUR",1811],["BLUS6wUUK9c","Haalz Travel ",1201]]},
+"berlin":{"n":"Berlin","c":"Almanya","day":[["1qitNAzhxQk","Walking OZ",15297],["cv38DPCSUNs","BookingHunterTV",9289],["SQFtqpuA-mQ","Atmos Walks",2776],["BN_21Qg6LIM","Kendin Walks",5074]],"night":[["IzZkjS4nBQI","URBAN ROAMER",2569],["hBW6YBFPyo0","Faceless Wanderers",2239],["xo-snUoiZlQ","Bibi Walking",982]]},
+"bogota":{"n":"Bogota","c":"Kolombiya","day":[["-CSMfkbM2QY","World Wanderings: 4K Walking Tours",4413],["bqg6JheGr_I","World Walking Tours",4320],["cMgcaUtXMkw","Travel with me folk",1624],["dF9ebR9crMI","Walking Raw",3770]],"night":[["1Wpt6_r7eeo","World Watcher",4156],["fnt20NFLfAs","Pulse Tourism",1286],["iReFUSTf2EA","City Trails & Wild Paths",4189]]},
+"boston":{"n":"Boston","c":"ABD","day":[["8NVjJsjFLEA","Walking Expedition",4226],["-mQoI6JedQE","Walking Expedition",4294],["fSGfTeUaLx8","Tingo Tango Walks",4556],["bkUU1ERaZRI","oskai",6878]],"night":[["XHwtxqVkEKk","VIRTUAL JAPAN",5170],["BtgCNhjj3nQ","New England Exploration",1592],["lWtpB8bYUs0","Vibrant Bhawna | Luxury Hotels & Travel",3016]]},
+"brussels":{"n":"Brüksel","c":"Belçika","day":[["7DNf0c0KSqw","Walking OZ",7834],["gb2GBwFWVN0","Walk The Tour",7040],["HdKO_HZhpHQ","World Wanderings: 4K Walking Tours",3807],["5AsFfpd1xXM","4K WORLD TOUR",4619]],"night":[["D-KsxLV-W9A","Walking POV 4K",3436],["3DUKTFopeQ4","Big Step World",1128],["mMxMaQvB5aQ","Roamure",1735]]},
+"budapest":{"n":"Budapeşte","c":"Macaristan","day":[["VvBy52kYmAQ","HP Walking Tours",13392],["8Vp5WihRtHg","Travel Time - Dj0rdje1",3155],["jso3vpe1uEw","Budapest Walker",4798]],"night":[["CQT1qcAax2A","Mostly Walking",2937],["bHkotjbUW6k","Walking Tours Planet",6098],["umlQ_rCC3Hc","BookingHunterTV",5549]]},
+"buenos-aires":{"n":"Buenos Aires","c":"Arjantin","day":[["O_xXKUQVu2Q","BLA BLA WALKER 🐧 Tokyo Walking Tour",7712],["tPAAzbIA304","WANDER WALKS ARGENTINA",3243],["Pbk--Bn19BE","WANDER WALKS ARGENTINA",3695],["Spl2inCHfEc","WANDER WALKS ARGENTINA",6637]],"night":[["kG3X4n8lVDw","WANDER WALKS ARGENTINA",2716],["TyG8K6XLvuY","Rami Travel",1244],["qq76ynHmWEg","Loop Ambience",4866]]},
+"busan":{"n":"Busan","c":"Güney Kore","day":[["E3Wbz8TotmY","World Wanderings: 4K Walking Tours",4582],["2tFo6iI7OSE","산책 TV | Korea Walking Tours TV (KWTT)",3720],["nheunTDr9WQ","Walking Expedition",3971],["t58n1nBFO1g","4K WORLD TOUR",3275]],"night":[["gF0P4_g-D_w","Ambient Explorers",4042],["AJzwCfXqqOE","Walk. No Talk.",2411],["7d4_UmhkH-M","Kendin Walks",3727]]},
+"cairo":{"n":"Kahire","c":"Mısır","day":[["2mGAKmK2zTk","World Wanderings: 4K Walking Tours",16228],["hTN8T-OAtAU","World Wanderings: 4K Walking Tours",3622],["_Ih-INwcPEg","Walking & Ambiance Asmr 4K\n\n",3505],["48PXW6V8Cj4","HP Walking Tours",4470]],"night":[["MY3kolw6mNI","Prowalk Tours",6485],["5RKMq8X8WTk","4K Walking Travel",3641],["Zxl-cbNxKI0","Walk In The Park",3861]]},
+"cape-town":{"n":"Cape Town","c":"Güney Afrika","day":[["BSxV9nUfDAU","Atmos Walks",2606],["Vz0sc6UP0kg","Dotted Paths: 4K Walking Tour",3966],["oIRZihs9pi0","Dotted Paths: 4K Walking Tour",4375],["-mGveaZ9iP4","traveler_HIRO",4926]],"night":[["mkMeFGjzyPE","HD WanderLens",1819],["PedjddHEdzs","Dotted Paths: 4K Walking Tour",1689],["oWCWeLirHCM","BL Images Travel ",3757]]},
+"chicago":{"n":"Chicago","c":"ABD","day":[["m5W2XMu69Cg","GWE",2889],["JY_olLeKs8E","Nomadic Ambience",2432],["75OQ94gCOeI","Worldly Walking",3828],["xKn_9YzkK44","This Gemini",2501]],"night":[["vtZSryVIJEg","WALKS and the CITY",42785],["Fm-SPFm7MoE","WALKS and the CITY",30445],["BszNtb6X5NQ","Wind Walk Travel Videos ʬ",2265]]},
+"chiang-mai":{"n":"Chiang Mai","c":"Tayland","day":[["_enulk5K5NY","Walking Expedition",4351],["hOLJmwB8CzY","Ur Friendly Traveler",3521],["iZHStWGjayA","REAL THAILAND 4K",5082],["EW9OeDJMQRc","Cinematic Walking Tours",5847]],"night":[["apcLhb1vvoE","REAL THAILAND 4K",3670],["IALoqTvAlzM","Walking Expedition",4740],["xZau1YlLlKg","REAL THAILAND 4K",5115]]},
+"copenhagen":{"n":"Kopenhag","c":"Danimarka","day":[["AQqPG14QjJM","4K Urban Life",9098],["7sy8iiqd5OY","Walking OZ",5062],["FMubfLKPSQM","BookingHunterTV",7787],["zuyHyf-NLvg","Walking OZ",6303]],"night":[["J-Z9rvKgorc","THE CITY WALKER",4635],["o9nl0kSX-fA","Emma Explores 4K",1379],["W1e_Ky-cLgE","Faceless Wanderers",1457]]},
+"dallas":{"n":"Dallas","c":"ABD","day":[["H5ASEM9dMiA","Wind Walk Travel Videos ʬ",6937],["d47OjIH7MGE","Fragile Rovers",4350],["90EoHQvYdRA","WalkVentures - 4K Walking Tours",2751],["gHtcqlO1eBI","traveler_HIRO",5630]],"night":[["OcdYeGzpa9E","The Perfect Walk",5614],["t4O3JyyTZcg","Wind Walk Travel Videos ʬ",1631],["mrf4jTz7hvw","Wind Walk Travel Videos ʬ",1803]]},
+"denver":{"n":"Denver","c":"ABD","day":[["offyaFXSxUI","TravelUSA_withme",2840],["4dXzIbVCTT0","Camera Tours",4203],["YX6DVjCdmNg","4K City Visuals",5989]],"night":[["6X8QpJJy4B4","TravelUSA_withme",3786],["__PNUssB7D8","Trek Wanders",1523],["9w_RD-xKxOg","Planet Cheapskate",3738]]},
+"doha":{"n":"Doha","c":"Katar","day":[["s1QfhiwwlqE","Walking OZ",3299],["MWvrDzIzfhQ","Atmos Walks",4293],["HgYi5hmxnI8","Walking OZ",3141],["PBsWxlyreXY","Walking OZ",14571]],"night":[["3salP4mKF_I","Walking Delight",1514],["Gh_thStMVe8","Walking OZ",2236],["bjferG6uEic","Walking OZ",5451]]},
+"dubai":{"n":"Dubai","c":"BAE","day":[["I9XB1gHvF74","HP Walking Tours",12935],["FneGZU96QpU","Walking OZ",9626],["cu2uJ7vG9iA","Travel Algorithm",2373],["bIigaY3m4KU","Alone in Dubai",16594]],"night":[["WQMlBoJz8jk","Travel Algorithm",4021],["xyipIWIFp14","DxB World",1516],["4Iu8-oF2W-o","CitiesWalk",1651]]},
+"dublin":{"n":"Dublin","c":"İrlanda","day":[["ZwC74uv3zic","George Walking Tours",2752],["K-axbeV7UuY","Gimbal Walk TV",4524],["yW33DalW0xI","Let's Walk!",4782],["cSNLOqsSTgU","traveler_HIRO",9177]],"night":[["sDKeL41g8qk","shadows of europe ",1801],["snsrj6CWPzI","World Wanderings: 4K Walking Tours",11547],["wgc4LDkqJYU","shadows of europe ",1581]]},
+"edinburgh":{"n":"Edinburgh","c":"İskoçya","day":[["BEt5ld_Eflk","Tourister",9394],["cLYnYRv0kV0","Scotland's Wild",3104],["o77jMwt32G0","Tourister",14812],["AJsnscvJN18","World Wanderings: 4K Walking Tours",6193]],"night":[["D6M4ZIbmgqs","Tourister",8486],["PX-G_Q4ZLOU","Virtual Tours TV",2678],["8E5P8rzukrg","Edinburgh Explorer",4670]]},
+"florence":{"n":"Floransa","c":"İtalya","day":[["2aZlTVnq2eQ","Prowalk Tours",17889],["RtJyvZYeQTk","Walking Expedition",4170],["yiI2Cg6U9So","Tourister",13607],["1A-ADuKLKxw","HP Walking Tours",9556]],"night":[["lC5Bs9ocubU","Walk With Ru!",3224],["Nx41jqn-Gb0","World Walks 4K — City & Beach Walking Tours",5889],["ed1Z7pPSep0","Prowalk Tours",6168]]},
+"geneva":{"n":"Cenevre","c":"İsviçre","day":[["21PBOnP8uu0","European Walking Tours",10902],["-75nCcpU5u8","Atmos Walks",3710],["BDaus1Aw1Zo","HD Switzerland",9116],["M0Qd-lRr3Lk","ESPLANADE",3740]],"night":[["Ol1ANYpxRmE","COUNTRY & CULTURE Tour",2440],["Z8WRLNJGShY","European Walking Tours",4886]]},
+"hamburg":{"n":"Hamburg","c":"Almanya","day":[["4s2HmU9DWlI","BookingHunterTV",8823],["85ob7U4kJ9c","Walking OZ",4682],["4sa9iv2bk1Q","Walking OZ",4539],["agxwguKMsa0","Walking OZ",5665]],"night":[["pXhaCU8b6eU","Haalz Travel ",1217],["KCuCVl1lSL4","Walk the Globe",1577],["McS7xaXVlSs","Lois von Berge",1841]]},
+"hanoi":{"n":"Hanoi","c":"Vietnam","day":[["nbQ_z-0ZO28","HP Walking Tours",4442],["1I4gT8grCuA","HP Walking Tours",3867],["lJN5xExV740","LADmob",11996],["KJlGvhKJqB0","4K WORLD TOUR",4130]],"night":[["LR8oauDCP2w","Travel with Dante",1903],["HeVBTB8vUaU","Vietnam Walks 4K",2775],["Ko4EX-Rve2E","TRAVEL VIETNAM 4K",1687]]},
+"havana":{"n":"Havana","c":"Küba","day":[["63ARQhtaUPs","Walking Tours",3050],["Dunn5w6kADY","Rami Travel",3010],["9LvxEJ0NdtM","Rami Travel",2049],["wtEYQmXSwRk","Wanna Walk",3925]],"night":[["K_5PbGFU-zA","Tripper Tours",2135],["IEnv4ZorXmY","World Watcher",6426],["6cA7cBh5G7c","TheTravelPOV and WORLD POV SESSIONS",1422]]},
+"helsinki":{"n":"Helsinki","c":"Finlandiya","day":[["MlnbvRXfJjE","Digital Walk101",3939],["S7mKDAoNoo8","BookingHunterTV",6626],["VysLx48_qS4","Digital Walk101",3941],["NdBcHEq8RFY","4K WORLD TOUR",7578]],"night":[["A4oRAILMI2U","Scenes By Sevy",2533],["-ZyUgPnjEzA","Helsinki Walks 🇫🇮",2642],["6dFXF6mZhGg","Scenes By Sevy",4180]]},
+"hong-kong":{"n":"Hong Kong","c":"Çin","day":[["NLubGdhZRk8","Walking OZ",9777],["MOvwsCjY2Ek","Walking OZ",11091],["GywHDXyi8FE","Walking OZ",14214],["2M7LCKBNpBo","Gimbal Walk TV",1786]],"night":[["7zhGAeOoOUg","Walking OZ",8809],["mk-XgAKAbh8","LADmob",3659],["tmjQuAgcZoU","Seoul Walker",3702]]},
+"honolulu":{"n":"Honolulu","c":"ABD","day":[["saRic7RKpdo","HP Walking Tours",5595],["0WFAbXjpC1s","Traveling with Andrew",2980],["iEXUi-5GlYo","Wind Walk Travel Videos ʬ",3974],["_KDoycakZ6I","Hawaii Walking Tours 4K",2369]],"night":[["T3nzPsDfazA","Wind Walk Travel Videos ʬ",3644],["mtDNDPXqGn4","Nomad Wanders | 4K Walking Tour & Travel Videos",1646],["YD1VN0Xz82c","SoundLessReels",1923]]},
+"houston":{"n":"Houston","c":"ABD","day":[["vRHDjXy91oY","Wind Walk Travel Videos ʬ",4748],["07rf6Ug_7DU","Fragile Rovers",2038],["7BV519HOdLc","traveler_HIRO",5331],["r6cLF5s2B_g","Fragile Rovers",3250]],"night":[["ZXaegxcOCUk","Walking Vibes",1945],["n58KtEJ7qJg","STREETS & STORIES ",2382],["gXRhXwWoY2w","Walkographer",3161]]},
+"istanbul":{"n":"İstanbul","c":"Türkiye","day":[["nnm6qsXOnEk","HP Walking Tours",12810],["npTBK0VmhxI","HP Walking Tours",10914],["jSwhjaRho0c","Walking OZ",5846],["lrzhz6H5TpM","Walk With Me in Turkey",3723]],"night":[["mXWzfxNIve4","WALKsee",1627],["1jhdhhbFXvI","Slow Walks & Travel",1461],["OrgNtpWCUzQ","my delicious trips",1967]]},
+"izmir":{"n":"İzmir","c":"Türkiye","day":[["4WyjDfFWGf0","BookingHunterTV",9182],["XAusgiT341A","Silent Walker",1281],["HaYQXrN0ANo","Silent Walker",1052],["evmeSlwbD7Y","Explore izmir",1091]],"night":[["Y8_2K3GvkXE","JUST WALKING TOUR",3321],["u_vRfRFZkRc","MJ Walking Tours  and MJ City Ambience",3028],["Qd0jWLDAIRU","MJ Walking Tours ",3395]]},
+"antalya":{"n":"Antalya","c":"Türkiye","day":[["NeejgaQrO9g","Walking OZ",8971],["_Twecs-dtKk","Walking OZ",3979],["ieNNjaNG09c","Walking OZ",4995],["QqDA9EnSN78","Magic Walk 4K",3528]],"night":[["pRTjtSDNYZA","Rami Travel",2130],["4kFE3wfzLoU","Antalya vibes 360",2493],["XMYumyi_AGY","Antalya vibes 360",4882]]},
+"ankara":{"n":"Ankara","c":"Türkiye","day":[["-vpyJZ1gMNo","Walking OZ",5403],["Ed4BWeXsdtI","Walking Tours TV",1591],["h1OMn63z1-E","LauraTravels",2109],["xYJkZS_KFkc","Walk With Ru!",2678]],"night":[["D4GaUhaWGPc","Walking OZ",2718],["Y2rYkCHLFoM","Emrah Zorba",3733],["gf8YGcU6kZk","Gezinti | WalkAround",3464]]},
+"jakarta":{"n":"Jakarta","c":"Endonezya","day":[["x-Dx4w4DPDc","Walking Expedition",5487],["htfALaZ84-I","Walking Expedition",3616],["9Rur62_2P6k","GloWalk",6098],["xyPD_WC4kjQ","traveler_HIRO",4819]],"night":[["IC3SmT1VNno","GloWalk",3668],["v4DQ9B6_X_A","Maori Sen",1447],["0y9vtKCbNck","MyJourneySolo",1488]]},
+"jerusalem":{"n":"Kudüs","c":"Kudüs","day":[["g7VCU8nv2U0","ExploreTheWorld",5650],["oPc5XvFzGwc","ISRAEL On Foot and JERUSALEM on Foot",2306],["CTT83_0nuvI","BIBLICAL Places & Nature in ISRAEL",3710],["k8kxakd06bg","HolyLandSite",6970]],"night":[["728II869JfM","Relaxing WALKER",4520],["delMmNuanMA","JERUSALEM on Foot and ISRAEL On Foot",2184],["uRG-gVs8j5w","4K WORLD TOUR",4442]]},
+"krakow":{"n":"Krakov","c":"Polonya","day":[["UjQOsnHAvvU","BookingHunterTV",9089],["sXPA_35GyFI","4K WORLD TOUR",9794],["DnF8dTLdkqU","Mostly Walking",3561],["wHQb2molvlI","Walk The Tour",6246]],"night":[["Qtw35rCppyA","4K Walking Tours",1161],["-G4wVaSVaso","Destination with me",2921],["JVoSmUliLF8","WALK WORLD",5036]]},
+"kuala-lumpur":{"n":"Kuala Lumpur","c":"Malezya","day":[["sHQsCaz8brM","Walking OZ",14394],["sLwhC92mF2k","Walking OZ",13534],["UNckRqCJFOM","traveler_HIRO",5849],["p3HNJEvwRZI","Camillus Walks",1077]],"night":[["C1EMLprSt4c","4K Walking Travel",3767],["r6LJHZXheUg","4K Walking Travel",3650],["YtHDrJ-o5vs","Wind Walk Travel Videos ʬ",1445]]},
+"kyoto":{"n":"Kyoto","c":"Japonya","day":[["arOQ7slh3pM","HP Walking Tours",4302],["SKJG4xqdH_0","Ambient Exploration",7612],["TOt-fUMCE78","traveler_HIRO",10531],["QP11A3q7ZP4","World Wanderings: 4K Walking Tours",4928]],"night":[["qgfd-uWTVwg","VIRTUAL JAPAN",3533],["5hJ0eVZsjwQ","Travel with Dante",2558],["a33TNP385jg","World Wanderings: 4K Walking Tours",4335]]},
+"lasvegas":{"n":"Las Vegas","c":"ABD","day":[["kFECzMsOlT4","4K WALK NATION",3038],["OImKEFPyT7E","HP Walking Tours",9949],["I0s0xVRERs0","HP Walking Tours",9787],["BLNFXToomGY","Walking OZ",14020]],"night":[["EaG2XjVmv-Y","Wind Walk Travel Videos ʬ",7832],["HkSoQccKJRE","Walking OZ",6922]]},
+"lisbon":{"n":"Lizbon","c":"Portekiz","day":[["aqevs6jLdJI","HP Walking Tours",13987],["5ieD4hXK7ng","HP Walking Tours",11524],["aSPjORdz5jM","Prowalk Tours",16958],["0JdC4P7RT8E","World Wanderings: 4K Walking Tours",18960]],"night":[["0WYMVPPwSrM","Portugal Walking Tour",2289],["veUO14k_Iys","Zen Walks",1681],["G55dbBd7zqo","Zen Walks",2391]]},
+"liverpool":{"n":"Liverpool","c":"İngiltere","day":[["NMnYrrzpVpA","Let's Walk!",4947],["Iz5c_v47lCY","Guillaume Laporte",1883],["_jZjUM80dDw","Guillaume Laporte",1999],["TP6dCp7WfSM","Tourister",9642]],"night":[["04ZnQ3Duw-c","Excitingnightlife",4095],["ePQzA8v6ka0","Tourister",9442],["aDNB-xxt50o","Tourister",3773]]},
+"london":{"n":"Londra","c":"İngiltere","day":[["zFSVI96U8Jk","Meri Walks in LONDON",4275],["XJm8X1kGoJ8","LONDON CITY WALK",5377],["8WlUiln-VeY","HP Walking Tours",17016],["A9C0nrbdGpo","Meri Walks in LONDON",2725]],"night":[["GSnAjDu3VoM","Mostly Walking",3385],["nr08cfo46Cg","LONDON CITY TOUR",1873],["YVrp5DD7BOc","The Walk Around The World",4805]]},
+"losangeles":{"n":"Los Angeles","c":"ABD","day":[["RZ9ZeSu8HIE","HP Walking Tours",16853],["VINOSu5y4ic","HP Walking Tours",14743],["6ycuCtvqRks","Walking OZ",13442],["3ecyAHQDsIU","HP Walking Tours",9452]],"night":[["snHDjUBu4Fw","Walking OZ",6628],["OAOWcEZwICg","World Picture",3807],["cxCDbWUOmcc","SoundLessReels",1283]]},
+"lyon":{"n":"Lyon","c":"Fransa","day":[["9vBFNZwOJT4","BookingHunterTV",6650],["QhxzuHBdl38","Traveling Eleph",3345],["Sl9k_EeM1KA","Julien In NYC",3081],["2TKTc85TfwI","STREETS & STORIES ",2593]],"night":[["FevY25xiP3E","Jamshidi Walks",1502],["cbtpO5a_aY4","Jean walks",1202],["5oDtbniATlc","Chill & Explore",2751]]},
+"madrid":{"n":"Madrid","c":"İspanya","day":[["AsuDyA2GZFc","HP Walking Tours",11170],["wIW_VbXa58E","Walking OZ",33992],["gm9cutcLojE","Walking OZ",13532],["6MOr8r37Taw","Madrid Unfolded",2975]],"night":[["QVQqvCPfpp0","Madrid byKingXMS",3555],["1Pfq6MOF4Sg","Relaxing Walks & Roads",2801],["HUHw5wpVFL8","Zen Walks",1760]]},
+"manila":{"n":"Manila","c":"Filipinler","day":[["TG1RR9PnPT0","Krypto Trekker",5144],["YvXSJ9Mvlwc","Krypto Trekker",3087],["WFGT3s5upGc","WelzPh Tripper",4619],["wYMwJtRWyUQ","PH Dot Net",3067]],"night":[["gRbSyBL7JXo","Travel with Dante",1314],["LJ6_xNGVzTg","PH Dot Net",2284],["424phq0svH0","Travel with Dante",2148]]},
+"marrakech":{"n":"Marakeş","c":"Fas","day":[["OvN1numZqqU","Luxury Travel Expert",2072],["cYEW3sjXZhY","LADmob",4845],["TbM_Brajqp8","Virtual Strolls",3429],["9Fl4VnISQfA","Walk In The Park",4220]],"night":[["CnIPKMhlAUM","Marrakech 4k",1521],["XJ4HevxsYeo","LADmob",2255],["2ZT6cERuyZk","Pro Walking Tours",2920]]},
+"melbourne":{"n":"Melbourne","c":"Avustralya","day":[["Prz2VJOdtEE","HP Walking Tours",12285],["-FOCCW-syqA","traveler_HIRO",12032],["SNTLyJSfJkI","Sniko Travel Walk",2080],["sYH1I4IwH-4","Walking Expedition",4139]],"night":[["cjq1CaLMygk","Travel Melbourne",5703],["XQX6oaBi0oQ","Walking Expedition",3805],["KY-7lVs9AkU","Melbourne Walker",2393]]},
+"mexico-city":{"n":"Mexico City","c":"Meksika","day":[["fVh9YNTzhak","HP Walking Tours",11414],["yynU6cjshcY","World Wanderings: 4K Walking Tours",12972],["xjR0q-yUsYY","World Walking Tours",5437],["UTjM8TO3ycM","4K Walking Travel",5493]],"night":[["fT04jmn57F4","Walking Expedition",4042],["vwdffp4vpA8","4K Walking Travel",3643],["Y81PNtTBWe4","World Wanderings: 4K Walking Tours",1802]]},
+"miami":{"n":"Miami","c":"ABD","day":[["7qz13Chz_84","HP Walking Tours",9403],["UBtMOEE7YwU","Florida 4K",1960],["InySzVmtt7Q","Sunshine Riding",5082],["PjJDBOsokUI","Mr Walker",5895]],"night":[["m7WcUw9hqs4","WALKING WiLD 4k",7544],["ooVj4IejK8g","305 Spot",1875],["E9-uGVv-csk","Urban Motion 4K",1927]]},
+"milan":{"n":"Milano","c":"İtalya","day":[["npbU7nex0HM","Prowalk Tours",13117],["8FCkb7NZ7SI","HP Walking Tours",8428],["nhYtdnrdKng","Duslin Travels",3521],["1ZY17KFMNEM","Walking OZ",8382]],"night":[["CDsnLqTS0fc","Duslin Travels",2715],["6fi0gR5CTEA","Milan Walkflow",2925],["eE65MVsnI4Y","Prowalk Tours",3744]]},
+"montreal":{"n":"Montreal","c":"Kanada","day":[["ILx5FXoAphQ","World Wanderings: 4K Walking Tours",9900],["Vo8sbc7H630","World Wanderings: 4K Walking Tours",9075],["aj4onwDy3r0","World Wanderings: 4K Walking Tours",4971],["lmtKFXmHZN4","Tingo Tango Walks",5897]],"night":[["AGCEEBwRUc0","MTLfree",2115],["TC-AaXMDIaw","Tingo Tango Walks",3178]]},
+"moscow":{"n":"Moskova","c":"Rusya","day":[["-9_glo38Qys","Born to Travel",8680],["4egq77o-3bE","Real Russia Uncovered 4K: Walks, Life, Girls",4985],["iFIpRUPPfTY","4K WORLD TOUR",4058],["A3AfbpaHV2w","Daria Kiseleva",5268]],"night":[["uPVK5ASP9hM","Edu Thomas",5462],["ylzHuZ-pnq8","Real Russia Uncovered 4K: Walks, Life, Girls",1458],["JjAdxpcgK7s","All Day Walker",1891]]},
+"mumbai":{"n":"Mumbai","c":"Hindistan","day":[["DFQO7Zn-KM4","LADmob",11454],["xdOUSlBvAE8","INDIA WALKING TOUR",3446],["-OBxM3WqiNs","LADmob",1947],["5GwI8sUcEp8","Walk In Progress 4K",6742]],"night":[["Z6eAFFhtVho","Life Ambience",3415],["DUeLRESh4i8","Wander World Unfold",1636],["qsduAL6Tbc0","Wander World Unfold",1575]]},
+"munich":{"n":"Münih","c":"Almanya","day":[["yyDVVh6Achg","Walking OZ",14340],["Y5ePfjdXHvs","Ambience Around The World",3889],["AWXmN8Q2u9A","Nexfocus Urban Walks",2665],["ZszuIyWTo-4","Walking OZ",2980]],"night":[["ZFhr1_snLTY","4K NIGHT TOUR",1998],["qzBoxR9vnHg","4K NIGHT TOUR",1813],["4Cp6pbSFzXc","URBAN ROAMER",3281]]},
+"naples":{"n":"Napoli","c":"İtalya","day":[["NON14NgRTC4","HP Walking Tours",10921],["i4KOQfEQSyQ","Duslin Travels",3529],["lBVf-hd4f8c","PixelPulse Travels",3329],["J4zPV_C6GWs","Duslin Travels",3601]],"night":[["kRRN3KaXccQ","WalkingTrails&TravelVibes",5758],["UYO3nLa2zU8","Prowalk Tours",4743],["Cv1zIRhxvHU","Prowalk Tours",8113]]},
+"nashville":{"n":"Nashville","c":"ABD","day":[["m8YbKay19Sk","Thru USA",1383],["pB-Cvn6CzjU","TravelUSA_withme",2906],["Sj2gWgnw9_c","Thru USA",1284],["BAm28l4DoRg","Unfiltered Walks",4143]],"night":[["d71o1WayeEg","Stella in the Wild",2511],["vq9xbVw334M","This is Walking | Carlos Gil",2317],["6BXJpoe0EQw","Unfiltered Walks",5328]]},
+"neworleans":{"n":"New Orleans","c":"ABD","day":[["8TXVYCIwE_I","New Orleans Tours by Foot and Andrew and Matthew in New Orleans",5393],["GDCLb5gy9fs","traveler_HIRO",6607],["grN4Oacu1fM","Nature Harmony TV",8567],["SIQ1xi6Ee6w","At Street Level | New Orleans",3785]],"night":[["4JQ2zBJrhUo","Your World on Foot 4K",1412],["tHKo0tSZl0g","Your World on Foot 4K",1484],["CX5x9roYgbU","Your World on Foot 4K",1658]]},
+"newyork":{"n":"New York","c":"ABD","day":[["dJm43N7E_pA","Walking OZ",13514],["kZzfP2UM9yQ","Walking OZ",14297],["s8uHuZpdcBM","THE WALKING NEW YORK",1872],["YTXzU757rnM","NYC Walking Tours",2505]],"night":[["6O4fbGgCqe0","WALKS and the CITY",42899],["6y5CqAHxGX0","WALKS and the CITY",42900],["jqukx9W-aA4","NYC Walking Tours",3643]]},
+"new-delhi":{"n":"Yeni Delhi","c":"Hindistan","day":[["5VWDzEMH7Nc","Your Walker",1641],["BecrXTBcDmU","LADmob",3468],["ifuzqF5u2C8","ASMR Walk Journey ",3008],["TpQgfmPAIjM","Walk India 4K",1968]],"night":[["tnGKJvTGoiw","traveler_HIRO",1809],["7LSWpTDb3E0","Walking in India",1758],["TKDy04BEpSg","Walking tour 4k India",901]]},
+"nice":{"n":"Nice","c":"Fransa","day":[["-F-agNdrY2Q","HP Walking Tours",7882],["l_yImWYGWZY","Walking Man - Sightseeing",3887],["wTvSp09MP9I","Tourister",13309],["PLul51_TPJ4","Travel & Adventures",7243]],"night":[["XgN2Zd721QY","Duslin Travels",3377],["BLeq1BaIlYA","Walking Man - Sightseeing",3618],["tkLMyE4azyI","Walking Alice",3708]]},
+"orlando":{"n":"Orlando","c":"ABD","day":[["RymYwenc3PI","Thru USA",2478],["A8T7WMKrN8E","Mr Walker",3043],["qB79EvO71mg","Urban Trails",1254],["4qCXd05AZV0","Ready to Rove",3406]],"night":[["17WQLsQmrCg","Walking Florida",1064],["S2S86FAUrxU","WDW WALK",2223],["Vsn7Aimzhk4","WDW WALK",3095]]},
+"osaka":{"n":"Osaka","c":"Japonya","day":[["axewALA2s_E","World Wanderings: 4K Walking Tours",9283],["kG8VECrip1o","HP Walking Tours",4450],["azCh9vn9mpU","THE JAPAN WALK",4476]],"night":[["J1c0hrrYhhc","VIRTUAL JAPAN",2694],["5U3oiNAlD-E","VIRTUAL JAPAN",4242],["xP-wJbQcMOc","World Wanderings: 4K Walking Tours",8155]]},
+"oslo":{"n":"Oslo","c":"Norveç","day":[["PuRHklMKmxE","Atmos Walks",8387],["nr3HUVWw0WI","Tourister",13102],["lNOjxsgsWjs","Walking OZ",3992],["egLhPQSip90","Walking OZ",6266]],"night":[["S_E-TfgrWeI","Tourister",3337],["5TcmbJX1i6Y","Tours with LB",1865],["SvRi2FRv0yg","Walking View",3917]]},
+"paris":{"n":"Paris","c":"Fransa","day":[["bCwUwTcvT2M","HP Walking Tours",9982],["Yz0JYNQDbko","City Walk Tours",5319],["oz1Mgu8e1N4","Prowalk Tours",20298],["11pucKY8B2U","UHD Walking Adventures",3772]],"night":[["6BPuGeS6O4w","HP Walking Tours",6299],["xA43Bh54LHo","A Walk in Paris",3049],["sodYKe8ifBU","TP Walking Tours",2401]]},
+"philadelphia":{"n":"Philadelphia","c":"ABD","day":[["OVz6rrSrApA","Nosy Camera",3050],["s8qHtAMz_JU","Fragile Rovers",3578],["jATTrTkIYMo","City Wander",3968],["93V6Lh91AHo","American Walks",3247]],"night":[["E9ihMWESGpw","Lesismore Adventures",1425],["4LVvdj-_-DE","Atmospheric Pirate Outdoors ",1269],["g8F7rvPL_c8","PleasureWalks",1041]]},
+"porto":{"n":"Porto","c":"Portekiz","day":[["8ozcWp5Bj4c","HP Walking Tours",9378],["BgQHAWcHXK8","Zen Walks",2858],["8MUicrWs_bI","World Wanderings: 4K Walking Tours",7598],["-fCevH8nL64","Walk The Tour",8223]],"night":[["VmqTYoF36ho","4K WORLD TOUR",4802],["SGnpi87HEMQ","World Watcher",13253],["iXTf9tFF0WI","Global Walks",4309]]},
+"prague":{"n":"Prag","c":"Çekya","day":[["VZrcZLJ0HUM","HP Walking Tours",13768],["fXdsgWUxHaU","Prowalk Tours",14378],["S3wMTfQ0JKY","Wind Walk Travel Videos ʬ",4082],["jGC1BLYQDeQ","Perception Philosophy",1472]],"night":[["BDg5qsl77Nw","Zen Walks",2353],["nkIJjY7okX0","Perception Philosophy",1651],["dA44IYPCmx4","4K WORLD TOUR",4271]]},
+"quebec":{"n":"Quebec","c":"Kanada","day":[["XXk6anD5gN4","Tingo Tango Walks",4447],["_eEtiUrPqEY","Tingo Tango Walks",5116],["_ulbRmkcdG0","Tingo Tango Walks",4912],["OqYUd8OuI5Q","Lvfree Adventures",4160]],"night":[["F44gansQ3cQ","Canadian Walker",2716],["0GkU7jVBPJw","Slow City Sukoon Walks 4K🌙",7364],["kFv_C3WpEb4","Tingo Tango Walks",2764]]},
+"rio":{"n":"Rio de Janeiro","c":"Brezilya","day":[["m4pT1j2-c-s","Prowalk Tours",12885],["8SOK2eg3bTU","Narramundos",2404],["pSIioH1wdDY","TravelFlow WalkingTour",2423],["sRBfvVxoQsI","TravelFlow WalkingTour",2190]],"night":[["Gw-G_dVxxvI","Narramundos",2732],["b_uFZXlPDOA","Narramundos",2494],["H2iARg4TIdw","Narramundos",2547]]},
+"rome":{"n":"Roma","c":"İtalya","day":[["cH1E97JIyUo","HP Walking Tours",13013],["uOJkVLwnCNI","Prowalk Tours",13843],["--v8TDp92Q0","Prowalk Tours",25794],["ktjJZxB_9bY","Tourister",14062]],"night":[["Gy6fDx9L-zk","Prowalk Tours",9474],["ZU22kZ9VZ7w","Roma Walks | Roma Walking Tours",3587],["5bNh3Z1gLhc","Walk&Explore",1302]]},
+"san-diego":{"n":"San Diego","c":"ABD","day":[["-fvwoh88vAI","HP Walking Tours",7369],["AjIxSGNvNl0","4K Walking Sights",3642],["G-qbwM9XrVQ","Action Walks",3329],["7ggk_kpAPDk","Funky Towns & Hoods",8248]],"night":[["gP-Rlw5JRyE","Traveling with Andrew",2040],["nJK_gHr3Ylo","Wind Walk Travel Videos ʬ",2402],["mHhTZ9wblFc","Eric Travels",1386]]},
+"sanfrancisco":{"n":"San Francisco","c":"ABD","day":[["kQy6UV5IflY","Walking OZ",6895],["0bHn4tRCnek","World Wanderings: 4K Walking Tours",9335],["DhUuy1sEd2k","World Traveler",10993],["iPmptxznctA","Prowalk Tours",16948]],"night":[["nF6go99h-wk","Quest City TV",6799],["9Y_V0lbea0E","Caliwalks",4985],["LYE0yLc6U5Q","World Wanderings: 4K Walking Tours",3643]]},
+"santiago":{"n":"Santiago","c":"Şili","day":[["LKxpqHnjKVc","Walking Expedition",4875],["H175wQJOrCY","Relaxing Walks & Roads",10725],["CXOV9S5VxZE","Relaxing Walks & Roads",5236],["uKtlzEYTSOY","Virtual Strolls",1424]],"night":[["oOjFuR7H9z8","Tingo Tango Walks",4926],["b8w5RMORNGo","World Watcher",3422]]},
+"sarajevo":{"n":"Saraybosna","c":"Bosna Hersek","day":[["yOaXY_Go2sA","Atilla Barbarossa",1572]],"night":[]},
+"seattle":{"n":"Seattle","c":"ABD","day":[["KsNxFH0B0BI","HP Walking Tours",3732],["18I2pbrirFM","Beyond The Skylines",2505],["n_SPgzwti8w","Chyfum",2434],["0qXk2vidcDU","Sound Wayz",1224]],"night":[["yafjyiusTzw","Sound Wayz",1430],["T_rtEmtJviI","Chyfum",1801],["H8X054-PTpU","Beyond The Skylines",3381]]},
+"seoul":{"n":"Seul","c":"Güney Kore","day":[["unY9hqu9bEk","Walking OZ",5688],["LJaIGjruqtE","Seoul Walker",4547],["hs0wFXe3o6o","Seoul Walk",3138],["xFpyR0fZziA","Seoul Walk",2551]],"night":[["sdGoa0Ol09A","Seoul Life",3685],["ca9uN3QyDmQ","World Wanderings: 4K Walking Tours",9112],["Vlu6g5bRKVM","Seoul Walker",3300]]},
+"seville":{"n":"Sevilla","c":"İspanya","day":[["___sbcjtmYc","Ambient Explorers",6432],["UPgPuvgZ-xA","European Walking Tours",5820],["cfVLpc-1K40","Ambient Explorers",6213],["GaE0HeiqR9g","Tourister",21994]],"night":[["gwjC0Wgd9gs","Walking Tours and Road Trips",8925],["3MiLFgUdNyQ","Teleport Walkers",2576],["3tdaIPn822g","World Watcher",17709]]},
+"shanghai":{"n":"Şanghay","c":"Çin","day":[["-3PbDOJSdi0","ZEROBIG WORLD WALKING TOUR",16450],["euvrgJKqrNc","World Wanderings: 4K Walking Tours",6211],["hY3a2h-ktnk","Walk East",14156],["yzBGMHgySks","World Wanderings: 4K Walking Tours",6658]],"night":[["JzqsCnefpWk","World Wanderings: 4K Walking Tours",6301],["Eyj9pPaSKR0","4K NIGHT TOUR",2249],["7oeO7K1iR9E","Walk. No Talk.",2194]]},
+"singapore":{"n":"Singapur","c":"Singapur","day":[["3MFlpVe93XU","HP Walking Tours",10873],["0XiEnht3keI","Walking OZ",6469],["sbPYCIXoD_Y","Luxury Travel Expert",3603],["zWRCVcwXs_8","WalkTalk",2368]],"night":[["rmxNPzpuFB4","HP Walking Tours",6517],["vMTDUra3nvc","Luciano Walks",2167],["hdwRcL_iKVU","Tour From Home TV",2649]]},
+"stockholm":{"n":"Stockholm","c":"İsveç","day":[["aFrbmw2I7fA","BookingHunterTV",6173],["Ehi1Mz6ZVDc","4K Sweden | Stockholm Walks with Rony",5129],["CKVjjcSfVVk","Silent Steps",1956],["znsmUhjhkeI","Digital Walk101",2699]],"night":[["qoQBlzDdEVI","World Nightlife Walk",3205],["dPRELFc6VWQ","4K Sweden | Stockholm Walks with Rony",3396]]},
+"sydney":{"n":"Sidney","c":"Avustralya","day":[["_9g4OLdUkvU","HP Walking Tours",11184],["dK3ih5op1F8","Prowalk Tours",19316],["MJQ6ZyBNtCk","traveler_HIRO",12696]],"night":[["prbCL6A8XfE","AfriAus Walks 4K",3635],["vvMisvTuGYk","Prowalk Tours",4088],["uasXLIPjiE8","Aussie Walker",1731]]},
+"taipei":{"n":"Taipei","c":"Tayvan","day":[["HzYW9k3qkSs","traveler_HIRO",10134],["K7ygUB_D4Sw","4K WORLD TOUR",12471],["1sN8mOiX-4E","Wander World 4K",3077],["xGZqjgkg1E4","Wayfarers_Our Step",4405]],"night":[["WyTrxh1ofrA","4K WORLD TOUR",3703],["wSmIEvDBhNQ","4K NIGHT TOUR",2241],["A32gfQlOZ-w","Paul Soundwalker",7390]]},
+"tbilisi":{"n":"Tiflis","c":"Gürcistan","day":[["-pAXbJVqbYA","World Wanderings: 4K Walking Tours",5716],["JgUDkn3wlbM","4K Walking Travel",7216],["a1oIsjYE4gQ","ivan walking tours",2511]],"night":[["KJ22HDO-Fx8","Unseen Territories",42897],["1NRzixQXXts","Unseen Territories",42251]]},
+"telaviv":{"n":"Tel Aviv","c":"İsrail","day":[["4bKCApzZO50","ExploreTheWorld",7626],["BfHaj_3gHiI","Walking in Love🤍",1870],["_9GjF5tFayY","Lina & Dani Walking",1937],["6JcXJ223NqM","4K WORLD TOUR",4861]],"night":[["u4oi5v7ffIM","Walking in Love🤍",2481],["YV1iQvqT9Ho","SABABA virtual walker",1092],["0ftk_vymy34","Lina & Dani Walking",1215]]},
+"tokyo":{"n":"Tokyo","c":"Japonya","day":[["Ze42hH2GzHc","HP Walking Tours",12779],["BbCOFlpC-MQ","Tokyo Walking",13771]],"night":[["0nTO4zSEpOs","VIRTUAL JAPAN",6481],["F1RNi5GYH5g","VIRTUAL JAPAN",4589],["7MFAQkkMSMY","THE JAPAN WALK",3669]]},
+"toronto":{"n":"Toronto","c":"Kanada","day":[["yNun-Rs-OU4","World Wanderings: 4K Walking Tours",10681],["UAv75DZP8ec","World Wanderings: 4K Walking Tours",13750],["VEzR7vOJH04","World Wanderings: 4K Walking Tours",10159],["TvO89rzzCCk","World Wanderings: 4K Walking Tours",6032]],"night":[["52MP1dCtr_Q","Gentle Journey",2041],["8JyUeMEo8Uk","Athir Canada",1187],["8WJstaoFdR8","Canadian Walker",4727]]},
+"vancouver":{"n":"Vancouver","c":"Kanada","day":[["SYzzp-khjiQ","HP Walking Tours",11255],["faUNhaRLpMc","Prowalk Tours",13932],["oqb6bgNytLo","World Wanderings: 4K Walking Tours",4502],["EoXa0pvsPKA","Canada Life",5143]],"night":[["4oBWkieX2pI","WALK WITH US",3611],["TB3AOg8reLo","VeeTravels",6324],["30oX9ZNj598","A walk around the world",3425]]},
+"venice":{"n":"Venedik","c":"İtalya","day":[["2BfHMnDOteA","Prowalk Tours",14187],["50z58XAVBgc","HP Walking Tours",13849],["F4p9iYb1tnI","PixelPulse Travels",2472],["8aQ-IGaus7k","Duslin Travels",3869]],"night":[["AK6dYrJpa-s","Prowalk Tours",6522],["-eD-JIsKJ50","Prowalk Tours",5904],["ipWeuk1TZUQ","Worn Boots 4K Walking Tours",4406]]},
+"vienna":{"n":"Viyana","c":"Avusturya","day":[["BajeD8jXv3Q","Lvfree Adventures",7692],["OCZnmT9y2Wc","Walking OZ",5021],["45tdQLveO1s","Walking OZ",14886],["ysI5cYlAls4","Walking OZ",14353]],"night":[["f161qGnfQtQ","Travel and Adventure Studios",2556],["AT_kaaVBDR4","URBNS1 Discover",3189],["U0dGOE6XFYg","Japan Potato",1959]]},
+"warsaw":{"n":"Varşova","c":"Polonya","day":[["74KdSxUen9E","Wonderful World | Warsaw Walking Tours 4K",1981],["htkLV_pB8to","Wonderful World | Warsaw Walking Tours 4K",1921],["2kSQyVJY2Yc","Wonderful World | Warsaw Walking Tours 4K",2011],["56RSdGovHrQ","Wonderful World | Warsaw Walking Tours 4K",1951]],"night":[["HBBJNgv6c-Y","Roman Walks",1896],["nbyBMUZniPY","You see Poland",3960],["pt1-JohvCAI","Europe Walks 4K",1551]]},
+"washington":{"n":"Washington","c":"ABD","day":[["MIDrDB7XLD0","City Wander",4197],["Es3Aey8wtfw","ExploreTheWorld",4855],["nsISRfyNByA","TravelUSA_withme",1637],["2qZo4O7YWWo","LOMAS POV",3076]],"night":[["rm7mJFTjL9I","City Stride 4K ",2467],["VI8WsXFwUxg","Walk & Relax",1126],["9fArIztcB-E","Time Travel Walk",1511]]},
+"zurich":{"n":"Zürih","c":"İsviçre","day":[["ggalXZvXQY4","HD Switzerland",6599],["fiCqCKz-KZU","Go4U",3840],["vvKfwLrxo94","Magic Walk 4K",3628]],"night":[["n0C6Q6SianU","Swiss Walker",4001],["BayqJ6ISK4M","Go4U",4745],["VdOSSEDWhWw","Walk World Trips",1022]]}};
+window.BEACHES=[["Venice Beach","Los Angeles","nKuvFUcqf7o","HP Walking Tours",2115],["Santa Monica","Los Angeles","wZKTsYW8BoU","HP Walking Tours",1908],["South Beach","Miami","NAGOsAMLeEw","Sunshine Riding",2297],["Waikiki","Honolulu","69ICkfywkrE","Wind Walk Travel Videos ʬ",4501],["Copacabana","Rio de Janeiro","XEddgnxDnmQ","World Walking Tours",4215],["Ipanema","Rio de Janeiro","Z4n3yeZsEeM","World Walking Tours",2343],["Barselona sahili","İspanya","2MPT0SMJ2hM","The 4K Walker",2258],["Bondi","Sidney","dc9cc4vwd0Q","Streets And Beaches Walks",1702],["Nice sahili","Fransa","ZTivrVJTPSk","IgNiceMan",1472],["Konyaaltı","Antalya","1MojBHcH0oQ","Walking With Atmosphere",2394],["Ölüdeniz","Fethiye","WNz2nCU-bj4","Travel Walk Tours",2313],["Santorini","Yunanistan","t8eHCy-YfSE","WalkingTrails&TravelVibes",4551],["Phuket","Tayland","2RjVnWLu7n0","Go Maria 4K",3062],["Bali sahili","Endonezya","EAdvsXYuOlQ","REAL BALI 4K",3835],["Cancun","Meksika","gyJznHBWP28","World Walking Tours",3090],["Maldivler","Maldivler","CY7d4O47-C8","World Travel Walking Tours",2087],["Clearwater","Florida","Hqpmo2oZylQ","Thru USA",1591],["La Jolla","San Diego","7CTsNARwR2g","Road Gomer",1337],["Cannes","Fransa","d1USwzoNohc","SHOEWALKER ",1575],["Dubai Marina sahili","Dubai","Wv1r4nFRocs","Walk In Progress 4K",3503]];
