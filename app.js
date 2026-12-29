@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),KEY='bosver';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('tr-TR');
 const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
-const ROOMS=[['amerika','Amerika'],['sozler','Sözler'],['hayaller','Hayaller'],['yazi','Yazı']],PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
+const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler'],['hayaller','Hayaller'],['yazi','Yazı']],PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 const QS=['Çocukken en sevdiğin yer neresiydi? Orayı kokusuyla anlat.','Bugün gördüğün en sıradan şeyi ilginçmiş gibi anlat.','Bir günlüğüne görünmez olsan nereye giderdin?','Şehrine hiç gelmemiş birine onu üç cümlede anlat.','Seni en son ne çok güldürdü?','Beş yıl sonraki sana kısa bir not bırak.','Otobüste yanında oturan yabancının hayatını uydur.','Kendi dükkânın olsa ne satardın, adı ne olurdu?','Unutamadığın bir yemeği anlat.','Bir ada senin olsa ilk üç kuralın ne olurdu?','Evindeki bir eşya konuşabilse senin hakkında ne derdi?','Kimsenin bilmediği küçük bir başarın ne?','Bir hikâye şöyle başlıyor: "Kapıyı açtığımda deniz oradaydı." Devam et.','Yağmur olmasa dünya nasıl olurdu?','Hangi yaşına bir günlüğüne dönmek isterdin, neden?','Son zamanlarda fikrini değiştirdiğin bir konu var mı?','Bir şarkıyı hiç duymamış birine sözcüklerle anlat.','Gece üçte şehirde kim uyanık, ne yapıyor?','Yarını güzel yapacak tek bir şey seç.','İki düşman bir asansörde kalıyor. İlk cümle ne?'];
 // [söz, kimin, zemin, yazı rengi]
 const QUOTES=[['En güzel deniz henüz gidilmemiş olandır.','Nâzım Hikmet','#2456ff','#ffffff'],
@@ -45,7 +45,7 @@ const card=(p,cls='')=>`<button class="card ${cls}" data-p="${p.id}"><img src="i
 $('strip').innerHTML=PLACES.map(p=>card(p)).join('');
 const webgl=Globe.init($('globe'),PLACES,fly);Globe.look(here());
 function fly(id){
-  const a=here(),b=PL[id];if(!b||Globe.flying())return;if(location.hash&&location.hash!=='#dunya'){goTo=id;return go('dunya')}
+  const a=here(),b=PL[id];if(!b||Globe.flying())return;if(location.hash!=='#dunya'){goTo=id;return go('dunya')}
   if(a===b)return go(id);scrollTo(0,0);const km=Globe.km(a,b);document.body.classList.add('fly');$('hud').hidden=false;$('hud').children[0].textContent=a.n+' → '+b.n;
   Globe.fly(a,b,t=>$('hud').children[1].textContent=num(km*t)+' / '+num(km)+' km',()=>{document.body.classList.remove('fly');$('hud').hidden=true;put(nid('v'),{k:'v',p:id,f:a.id,km,at:Date.now()});go(id)})}
 $('hud').lastChild.onclick=()=>Globe.end();
@@ -78,7 +78,7 @@ $('phs').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefi
 $('pv').onclick=()=>scene(shot-1);$('nt').onclick=()=>scene(shot+1);
 addEventListener('keydown',e=>{if($('r-yer').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')scene(shot+1);if(e.key==='ArrowLeft')scene(shot-1)});
 const info=()=>{if(place)$('pinfo').textContent=`${place.c}, orada saat ${hour(place.z)}`};setInterval(info,2e4);
-function open(p){place=p;$('pname').textContent=p.n;info();scene(0);wantState();air()}
+function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.wb='';draft();go('yuru')};info();scene(0);wantState();air()}
 let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0);[1,2].forEach(i=>$('a'+i).value=a?place[i===1?'w':'wi']*57:0)};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);air()};
 const wish=()=>place&&list('r').find(([,v])=>v.p===place.id),wantState=()=>{const w=!!wish();$('want').textContent=w?'Hayallerinde':'Bir gün gerçekten gideceğim';$('want').setAttribute('aria-pressed',w)};
@@ -182,17 +182,38 @@ function ses(i,v){if(!v&&!on[i])return;audio();
   on[i].gain.setTargetAtTime(v,ac.currentTime,.4)}
 
 
+/* yürüyüş: claude.ai çerçevesi dışarıdan video göstermez, orada YouTube bağlantısı verilir */
+const boxed=!!window.claude;let sound=false;
+const cur=()=>{const c=WALKS[W.wc]?W.wc:'newyork',C=WALKS[c],t=W.wt==='gece'?'gece':'gunduz',b=W.wb!==''&&W.wb!=null?C.sahil[W.wb]:null;return{c,C,t,v:b||C[t]||C.gunduz,b}};
+const cmd=f=>$('stage').querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:''}),'https://www.youtube-nocookie.com');
+function walk(){
+  const{c,C,t,v,b}=cur(),at=30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
+  if(boxed){$('stage').innerHTML=`<div class="closed">${PL[c]?`<img src="img/${c}-s.jpg" alt="">`:''}<div><p>claude.ai sayfasında video oynatılamıyor.</p><a class="go" href="${url}&t=${at}s">Yürüyüşü YouTube'da aç</a></div></div>`}
+  else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.t;
+    f.onload=()=>{if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f)}
+  $('wname').textContent=b?b.ad:C.n;$('wsub').textContent=b?C.n+', sahil yürüyüşü':C.c+(t==='gece'?', gece yürüyüşü':', gündüz yürüyüşü');
+  $('wby').textContent=`${v.by}: ${v.t}`;$('wby').href=url;
+  document.querySelectorAll('#dn button').forEach(x=>x.setAttribute('aria-pressed',!b&&x.dataset.t===t));
+  $('beach').setAttribute('aria-pressed',!!b);$('mute').hidden=boxed;$('mute').textContent=sound?'Sesi kapat':'Sesi aç';
+  $('cities').innerHTML=Object.entries(WALKS).filter(([,x])=>x.gunduz).map(([k,x])=>`<button data-c="${k}" aria-pressed="${k===c}">${x.n}</button>`).join('')}
+const pickWalk=o=>{Object.assign(W,o);draft();walk()},BEACH=Object.entries(WALKS).flatMap(([c,x])=>x.sahil.map((_,i)=>[c,i]));
+$('cities').onclick=e=>{const c=e.target.dataset.c;if(c){pickWalk({wc:c,wb:''});$('cities').querySelector('[aria-pressed=true]').focus()}};
+$('dn').onclick=e=>{const t=e.target.dataset.t;if(t)pickWalk({wt:t,wb:'',wc:WALKS[cur().c].gunduz?cur().c:'newyork'})};
+$('beach').onclick=()=>{const{c,b}=cur(),i=BEACH.findIndex(([k,n])=>b&&k===c&&n==W.wb),[k,n]=BEACH[(i+1)%BEACH.length];pickWalk({wc:k,wb:n})};
+$('wrand').onclick=()=>pickWalk({wc:pick(Object.keys(WALKS).filter(k=>WALKS[k].gunduz),cur().c),wb:''});
+$('mute').onclick=()=>{sound=!sound;cmd(sound?'unMute':'mute');$('mute').textContent=sound?'Sesi kapat':'Sesi aç'};
+
 /* sayfalar */
 function render(){pass();favState();usa();soz();dreams();made();wantState()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
-  const h=location.hash.slice(1),r=PL[h]?'yer':ROOMS.some(x=>x[0]===h)?h:'dunya';
+  const h=location.hash.slice(1),r=PL[h]?'yer':ROOMS.some(x=>x[0]===h)?h:'yuru';
   if(Globe.flying()&&r!=='dunya'){Globe.end();return}
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';
-  ink();$('toast').hidden=true;Globe.show(r==='dunya');if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
+  ink();$('toast').hidden=true;Globe.show(r==='dunya');if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
   $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0);
   if(r==='dunya'){Globe.look(here());if(goTo){const g=goTo;goTo=null;setTimeout(()=>fly(g),350)}}}
-$('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
+$('nav').innerHTML='<a href="#yuru">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
 
 function start(d){
   Object.assign(W,ls('w')||{},d?.W||{});if(!Array.isArray(W.st))W.st=+W.st||0;else W.st=0;if(!d&&!ls('w'))W.st=Math.floor(Date.parse(key())/864e5);
