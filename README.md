@@ -1,12 +1,12 @@
 # Boşver
 
-Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçireceğin tek sayfalık site. Ders yok, akış yok, bildirim yok. Kurulum da yok: `index.html` dosyasını tarayıcıda aç.
+Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçireceğin site. Kurulum yok: `index.html` dosyasını tarayıcıda aç.
 
-- **Müzik** (`#muzik`): kutulara basarak ritim ve melodi kur
-- **Çizim** (`#cizim`): aynalı çizim tahtası
-- **Yazı** (`#yazi`): her gün bir soru, kısa bir yazı
-- **Klavye** (`#klavye`): yazma hızı ve rekor
-- **Merak** (`#merak`): önce tahmin et, sonra öğren
-- Her odada çalışan yağmur, dalga, rüzgâr ve ateş sesleri
+- **Dünya**: gerçek uydu görüntülü, gerçek gece ve gündüzlü 3B dünya. 16 yere uçulur, her yer sabah, öğle, gün batımı ve gece gezilir. Pasaport ve kilometre birikir.
+- **Motivasyon**: gerçek hikâyeler ve 30 günlük söz
+- **Hayaller**: yapılacaklar ve ilk küçük adımları
+- **Müzik** ve **Yazı**
 
-Bitirilen her şey ormana bir ağaç diker. Kayıtlar claude.ai üzerinde kişiye özel veritabanında, başka yerde açılırsa o tarayıcıda (localStorage) tutulur.
+Dosyalar: `places.js` yerler ve çizimleri, `globe.js` dünya, `app.js` sayfalar ve kayıt. `lib/` içinde three.js 0.159 (MIT) ve three-globe paketinden (MIT) alınan NASA görüntüleri var.
+
+Kayıtlar claude.ai üzerinde kişiye özel veritabanında, başka yerde açılırsa o tarayıcıda (localStorage) tutulur.
