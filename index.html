@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Boşver</title>
+<meta name="claude:search" content="Boşver: can sıkıntısında sosyal medya ve oyun yerine vakit geçirilen Türkçe site. Kutularla müzik yapılır, aynalı çizim çizilir, günün sorusuna yazı yazılır, klavye hızı ölçülür, merak soruları tahmin edilir; arkada yağmur sesi çalar. Biten her iş ormana ağaç diker. Gün batımı tepeleri ve renkli odalar. Song Maker, Silk ve Monkeytype benzeri uğraş sitesi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#123f33;--deep:#0c2f27;--line:#2f6353;--ink:#f4f7e8;--soft:#bcd3bf;--night:#0f332b;--red:#d93a22;--sun:#ffd45e;--leaf:#8ccf5f;--sky:#6cc5d4;--pink:#f5a3b5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:800}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}.deep{background:var(--deep)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:9px 18px;border:2px solid var(--line);border-radius:12px;background:transparent;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--soft)}button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--night)}
+.go{background:var(--red);border-color:var(--red);color:#fff}.go:hover{background:#bd2e18;border-color:#bd2e18}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+textarea{width:100%;font-size:19px;line-height:1.6;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:var(--deep);resize:vertical}
+input[type=range]{accent-color:var(--sun);width:100%;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}.soft{color:var(--soft)}
+nav{background:var(--deep);padding:8px max(5vw,16px)}nav>div{max-width:1160px;margin:auto;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;min-height:44px;padding:9px 14px;border-radius:12px;text-decoration:none;font-weight:700}nav a:first-child{font-size:22px;font-weight:800;padding:6px 14px 6px 0}nav a[aria-current]{background:var(--ink);color:var(--night)}
+#where{font-size:15px;align-self:center;margin-left:auto;flex:none;color:var(--soft)}
+/* giriş */
+#home{position:relative;background:linear-gradient(#58b9c9,#f9dc92 60%);color:var(--night);padding:clamp(24px,5vh,52px) max(5vw,16px) clamp(150px,24vw,280px);overflow:hidden}
+#scene{position:absolute;inset:auto 0 0;width:100%;height:clamp(230px,40vw,470px);display:block}
+#home>div{position:relative;max-width:1160px;margin-inline:auto}
+#home h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:800}
+#home .top{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;margin-bottom:22px}
+#home .top p{font-size:19px;font-weight:500;margin-top:6px}
+#rooms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#rooms a{grid-column:span 2;border-radius:20px;padding:16px 18px;min-height:176px;text-decoration:none;color:var(--night);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 5px 0 #0f332b40}
+#rooms a:nth-child(-n+2){grid-column:span 3}#rooms a:hover{transform:translateY(-3px)}
+#rooms svg{height:76px;width:100%;display:block}#rooms b{font-size:25px;line-height:1.1;display:block}
+/* odalar */
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end;margin-bottom:20px}
+#grid{display:grid;grid-template-columns:68px repeat(16,minmax(32px,1fr));gap:4px;min-width:640px;padding:4px}
+#grid span{font-size:14px;align-self:center;color:var(--soft)}
+#grid button{min-height:36px;padding:0;border:0;border-radius:7px;background:#1b5141}#grid button.q{background:#24614f}#grid button.on{background:var(--c)}#grid button.now{box-shadow:inset 0 0 0 3px var(--ink)}
+#board{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+#cv{width:100%;aspect-ratio:1;max-height:76vh;object-fit:contain;background:#0a2620;border-radius:18px;touch-action:none;cursor:crosshair;display:block}
+#tools{display:grid;gap:16px}#cols button{width:44px;padding:0;border-radius:50%;background:var(--c)!important}#cols [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+#q{font-size:clamp(28px,4.4vw,46px);line-height:1.1;font-weight:800;margin-bottom:18px}
+#txt{font-size:clamp(23px,3vw,32px);line-height:1.5;font-weight:500;color:var(--soft);margin-bottom:18px}#txt .y{color:var(--ink)}#txt .n{background:var(--red);color:#fff;border-radius:4px}#txt .c{box-shadow:0 3px 0 var(--sun)}
+.big{font-size:clamp(40px,7vw,68px);line-height:1;font-weight:800;color:var(--sun)}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#opts button{min-height:76px;font-size:20px;text-align:left}#opts .t{background:var(--leaf);border-color:var(--leaf);color:var(--night)}#opts .f{background:var(--red);border-color:var(--red)}
+#why{font-size:20px;max-width:none;margin-block:20px}
+#amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px}#amb label{font-weight:700}
+#made{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:20px}
+#made article{background:var(--bg);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}#made canvas,#made svg{width:100%;height:120px;object-fit:contain;display:block;background:#0a2620;border-radius:10px}#made p{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:8px 10px 8px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);font-weight:500;min-height:60px}#toast button{border-color:var(--night)}
+@media(max-width:760px){#rooms a,#rooms a:nth-child(-n+2){grid-column:span 3;min-height:150px;padding:14px}#rooms a:last-child{grid-column:1/-1}#rooms b{font-size:21px}#rooms span{font-size:15px;line-height:1.3;display:block}#rooms svg{height:56px}#board{grid-template-columns:minmax(0,1fr)}#amb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<nav aria-label="Odalar"><div id="nav"></div></nav>
+<header id="home" class="room">
+<svg id="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Orman"></svg>
+<div><div class="top"><div><h1>Bugün ne yapalım?</h1><p id="sum"></p></div><button class="go" id="any">Sen seç</button></div><div id="rooms"></div></div>
+</header>
+<main>
+<section class="band room" id="r-muzik" hidden>
+<div class="head"><div><h2>Müzik yap</h2><p class="soft">Kutulara bas, çal. Hangi notayı seçersen seç birbirine uyar.</p></div><div class="row"><button class="go" id="play">Çal</button><button id="rnd">Karıştır</button><button id="mclr">Temizle</button><button id="msave">Kaydet</button></div></div>
+<div class="scroll"><div id="grid"></div></div>
+<label style="display:block;max-width:360px;margin-top:16px;margin-left:max(0px,calc((100% - 1160px)/2))">Hız: <span id="bpmv"></span><input type="range" id="bpm" min="60" max="180" step="2"></label>
+</section>
+<section class="band room" id="r-cizim" hidden>
+<div class="head"><div><h2>Çiz</h2><p class="soft">Bugünün konusu: <b id="topic"></b>. Ya da aklına ne gelirse.</p></div></div>
+<div id="board"><canvas id="cv" width="1000" height="1000" aria-label="Çizim tahtası"></canvas>
+<div id="tools"><div><p>Renk</p><div class="row" id="cols"></div></div><div><p>Ayna</p><div class="row" id="sym"></div></div><label>Kalınlık<input type="range" id="wid" min="2" max="40"></label><div class="row"><button id="und">Geri al</button><button id="dclr">Temizle</button><button class="go" id="dsave">Kaydet</button></div></div></div>
+</section>
+<section class="band room" id="r-yazi" hidden>
+<p id="q"></p>
+<textarea id="wr" rows="9" maxlength="20000" aria-label="Yazın" placeholder="Kimse okumayacak, düzgün olması gerekmiyor."></textarea>
+<div class="row" style="margin-top:14px"><button class="go" id="wsave">Kaydet</button><button id="wq">Başka soru</button><span class="soft" id="wc"></span></div>
+</section>
+<section class="band room" id="r-klavye" hidden>
+<div class="head"><div><h2>Ne kadar hızlı yazıyorsun?</h2><p class="soft" id="best"></p></div><button id="tnew">Başka metin</button></div>
+<p id="txt"></p>
+<textarea id="ty" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Metni buraya yaz" placeholder="Yazmaya başlayınca süre başlar"></textarea>
+<div id="tres" style="margin-top:18px" role="status"></div>
+</section>
+<section class="band room" id="r-merak" hidden>
+<div class="head"><p class="soft" id="mcount"></p></div>
+<p id="mq" class="big" style="font-size:clamp(28px,4.6vw,48px);line-height:1.1;color:var(--ink);margin-bottom:24px"></p>
+<div id="opts"></div><p id="why" role="status"></p><button class="go" id="mnext" style="margin-left:max(0px,calc((100% - 1160px)/2))">Sıradaki</button>
+</section>
+<section class="band" style="padding-block:28px"><h3>Arkada ne çalsın?</h3><div id="amb"></div></section>
+<section class="band deep" id="mades"><h2>Yaptıkların</h2><p class="soft" id="none" style="margin-top:10px">Henüz boş. Bir odaya gir, bitirdiğin ilk şey burada durur ve ormana bir ağaç diker.</p><div id="made"></div><button id="more" style="margin-top:18px;margin-left:max(0px,calc((100% - 1160px)/2))">Hepsini göster</button></section>
+</main>
+<div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='bosver';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
+const ROOMS=[['muzik','Müzik','Kutulara bas, melodi kur','#ffd45e','<g fill="#d93a22">'+[[0,40],[30,22],[60,4],[90,22],[120,40],[150,22],[180,4]].map(([x,y])=>`<rect x="${x}" y="${y}" width="24" height="16" rx="4"/>`).join('')+'</g><g fill="#0f332b">'+[0,60,120,180].map(x=>`<rect x="${x}" y="60" width="24" height="14" rx="4"/>`).join('')+'</g>'],
+['cizim','Çizim','Aynalı tahtada bir çizgi, sekiz desen','#f5a3b5','<g transform="translate(40 38)" fill="none" stroke="#8c1f3b" stroke-width="5" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0 0C6-14 18-16 14-34"/>`).join('')+'</g>'],
+['yazi','Yazı','Günün sorusuna iki satır','#f4f7e8','<g stroke="#2f6353" stroke-width="5" stroke-linecap="round"><path d="M4 16H150M4 38H176M4 60H92"/></g><path d="M112 66 158 20 170 32 124 78 108 80Z" fill="#d93a22"/>'],
+['klavye','Klavye','Hızını ölç, rekorunu kır','#6cc5d4','<g fill="#0f332b">'+[...Array(18)].map((_,i)=>`<rect x="${i%6*30+(i>5?8:0)+(i>11?8:0)}" y="${Math.floor(i/6)*26}" width="25" height="21" rx="5" ${i===8?'fill="#f4f7e8"':''}/>`).join('')+'</g>'],
+['merak','Merak','Önce tahmin et, sonra öğren','#8ccf5f','<g><path d="M20 74C2 60 4 6 44 6S86 60 68 74Z" fill="#8c3fa0"/><path d="M58 9C86 20 84 62 68 74H54C70 54 72 30 58 9Z" fill="#6b2b7d"/><circle cx="33" cy="38" r="8" fill="#fff"/><circle cx="54" cy="38" r="8" fill="#fff"/><circle cx="35" cy="39" r="4"/><circle cx="56" cy="39" r="4"/></g><text x="104" y="68" font-size="80" font-weight="800" fill="#0f332b">?</text>']];
+const QS=['Çocukken en sevdiğin yer neresiydi? Orayı kokusuyla anlat.','Bugün gördüğün en sıradan şeyi ilginçmiş gibi anlat.','Bir günlüğüne görünmez olsan nereye giderdin?','Şehrine hiç gelmemiş birine onu üç cümlede anlat.','Seni en son ne çok güldürdü?','Beş yıl sonraki sana kısa bir not bırak.','Otobüste yanında oturan yabancının hayatını uydur.','Kendi dükkânın olsa ne satardın, adı ne olurdu?','Unutamadığın bir yemeği anlat.','Bir ada senin olsa ilk üç kuralın ne olurdu?','Evindeki bir eşya konuşabilse senin hakkında ne derdi?','Kimsenin bilmediği küçük bir başarın ne?','Bir hikâye şöyle başlıyor: "Kapıyı açtığımda deniz oradaydı." Devam et.','Yağmur olmasa dünya nasıl olurdu?','Hangi yaşına bir günlüğüne dönmek isterdin, neden?','Son zamanlarda fikrini değiştirdiğin bir konu var mı?','Bir şarkıyı hiç duymamış birine sözcüklerle anlat.','Gece üçte şehirde kim uyanık, ne yapıyor?','Yarını güzel yapacak tek bir şey seç.','İki düşman bir asansörde kalıyor. İlk cümle ne?'];
+const TOPICS=['deniz feneri','dev bir kedi','uçan ev','gece ormanı','kendi gezegenin','yağmurda bir sokak','hiç var olmamış bir hayvan','çay bardağı','denizin dibi','robot bahçıvan','bir kar tanesi','eski bir gemi','kahvaltı masası','rüzgârın kendisi'];
+const TEXTS=['Damlaya damlaya göl olur derler ama kimse gölün ilk damlasını hatırlamaz.','Vapur iskeleden ayrılırken martılar simit için kavga ediyordu, çaycı ise hiç acele etmiyordu.','Sakla samanı, gelir zamanı. Yalnız önce samanı nereye koyduğunu bir yere yaz.','Eski saatçi dükkânında yüz saat vardı ve hiçbiri aynı zamanı göstermiyordu.','Gökyüzü o akşam turuncuydu, çocuklar eve çağrılana kadar top peşinde koştu.','Kedi masadaki bardağa baktı, sonra bana baktı, sonra bardağı yavaşça itti.','Uzun yolculukların en güzel yanı, camdan akıp giden küçük kasabaların ışıklarıdır.','Dedem her sabah bahçeye çıkar, domateslere günaydın der, sonra çayını demlerdi.','Bir işi yarın yapmak kolaydır, çünkü yarın hiçbir zaman bugün kadar yorgun görünmez.','Fırından yeni çıkmış ekmeğin ucunu eve varmadan yemeyen kimseye henüz rastlamadım.'];
+// [soru, seçenekler, doğru sıra, açıklama]
+const FACTS=[['Ahtapotun kaç kalbi var?',['1','2','3'],2,'İkisi kanı solungaçlara, biri vücudun geri kalanına pompalar.'],['Venüs\'te hangisi daha uzun?',['Bir gün','Bir yıl'],0,'Venüs kendi etrafında yaklaşık 243, Güneş etrafında yaklaşık 225 Dünya gününde döner.'],['Botaniğe göre hangisi gerçek bir üzümsü meyve?',['Çilek','Muz','Ahududu'],1,'Muz bu tanıma uyar. Çilek ve ahududu, adları öyle dursa da uymaz.'],['Kleopatra hangisine daha yakın bir zamanda yaşadı?',['Büyük Piramit\'in yapımına','Ay\'a inişe'],1,'Piramit ondan yaklaşık 2500 yıl önce yapıldı, Ay\'a iniş yaklaşık 2000 yıl sonra oldu.'],['Hangisi daha eski?',['Oxford Üniversitesi','Azteklerin başkenti'],0,'Oxford\'da 1096\'da ders veriliyordu. Tenochtitlan\'ın kuruluşu genelde 1325 kabul edilir.'],['Hangi hayvanın kakası küp şeklindedir?',['Koala','Vombat','Lama'],1,'Bağırsak duvarının esnekliği her yerde aynı olmadığı için küp çıkar.'],['En çok dil konuşulan ülke hangisi?',['Hindistan','Papua Yeni Gine','Brezilya'],1,'800\'den fazla dil var, nüfus ise İstanbul\'unkinden az.'],['Güneş ışığı bize kaç dakikada ulaşır?',['Yaklaşık 1','Yaklaşık 8','Yaklaşık 60'],1,'Yani Güneş\'i hep yaklaşık sekiz dakika önceki haliyle görürsün.'],['Göbeklitepe, Stonehenge\'den ne kadar eski?',['Yaklaşık 600 yıl','Yaklaşık 2000 yıl','Yaklaşık 6000 yıl'],2,'Göbeklitepe yaklaşık 11.500, Stonehenge yaklaşık 5000 yıl önce yapıldı.'],['Eyfel Kulesi yazın ne olur?',['Uzar','Kısalır','Hiç değişmez'],0,'Isınan demir genleşir. Fark 15 santimetreye kadar çıkabilir.'],['Hangisi yeryüzünde daha önce ortaya çıktı?',['Ağaçlar','Köpekbalıkları'],1,'Köpekbalıklarının ataları 400 milyon yıldan, ilk ağaçlar ise yaklaşık 385 milyon yıldan eskiye gider.'],['Zürafanın boynunda kaç omur var?',['7','14','25'],0,'Seninkiyle aynı sayıda. Sadece her biri çok daha uzun.'],['Vücudundaki en küçük kemik nerede?',['Burnunda','Kulağında','Ayak parmağında'],1,'Adı üzengi kemiği, boyu yaklaşık 3 milimetre.'],['Ses nerede daha hızlı yayılır?',['Havada','Suda'],1,'Suda havadakinden dört kattan fazla hızlıdır.'],['Mantarlar hangisine daha yakın akraba?',['Bitkilere','Hayvanlara'],1,'Mantarlarla hayvanların ortak atası, bitkilerden daha sonra ayrıldı.'],['Kutup ayısının derisi ne renk?',['Beyaz','Pembe','Siyah'],2,'Tüyleri de beyaz değil, saydamdır. Işığı saçtığı için beyaz görünür.'],['Dünyanın en büyük çölü hangisi?',['Sahra','Antarktika','Gobi'],1,'Çölü sıcaklık değil, yağışın azlığı belirler.'],['Tabandan zirveye en uzun dağ hangisi?',['Everest','Mauna Kea','Ağrı'],1,'Hawaii\'deki Mauna Kea\'nın büyük kısmı okyanusun altında. Toplamı 10 bin metreye yakın.'],['Yoğunluğu sudan az olan gezegen hangisi?',['Satürn','Mars','Merkür'],0,'Yeterince büyük bir küvet bulsan su yüzünde kalırdı.'],['Nintendo 1889\'da ne satarak başladı?',['Oyuncak tren','Oyun kâğıdı','Pirinç'],1,'El yapımı hanafuda kâğıtları satıyordu.'],['0,1 milimetrelik bir kâğıdı 42 kez katlayabilsen ne kadar kalın olur?',['Bir gökdelen kadar','Everest kadar','Ay\'a kadar'],2,'Her katta ikiye katlanır. 42 katta yaklaşık 440 bin kilometre eder.'],['Bir odada iki kişinin doğum gününün aynı olma ihtimali kaç kişide yarıyı geçer?',['23','75','183'],0,'Çünkü tek bir kişiyi değil, bütün çiftleri karşılaştırırsın. 23 kişide 253 çift var.'],['En çok saat dilimine sahip ülke hangisi?',['Rusya','ABD','Fransa'],2,'Denizaşırı topraklarıyla birlikte 12 saat dilimi var, Rusya\'nınki 11.'],['İyice karıştırılmış 52\'lik bir deste için hangisi doğru?',['Aynı diziliş sık çıkar','Bu diziliş büyük ihtimalle ilk kez oluştu'],1,'Olası diziliş sayısı 68 basamaklı. Dünya\'daki atomların sayısından bile fazla.']];
+
+/* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı */
+let items={},dirty={},W={text:'',q:'',wid:'',grid:{},bpm:110,sid:'',st:[],did:''},col=null,ready=!window.claude?.use;
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[KEY+k]||'null');localStorage[KEY+k]=JSON.stringify(v);return true}catch{return null}};
+items=ls('i')||{};dirty=ls('d')||{};
+const say=t=>$('where').textContent=t,draft=()=>ls('w',W);
+const flush={};
+async function send(id){
+  if(!col||flush[id])return;flush[id]=1;
+  while(id in dirty){const v=dirty[id];try{v?await col.doc(id).set(v):await col.doc(id).delete();if(dirty[id]===v){delete dirty[id];ls('d',dirty);say('')}}catch{say('Kaydedilemedi');setTimeout(()=>send(id),15e3);break}}
+  delete flush[id]}
+function put(id,v){if(v)items[id]=v;else delete items[id];dirty[id]=v;const a=ls('i',items),b=ls('d',dirty);if(!col&&ready&&!(a&&b))say('Bu tarayıcı kayıt tutmuyor');send(id);home()}
+const nid=k=>k+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let tt;function toast(t,undo){const e=$('toast');e.hidden=false;e.firstChild.textContent=t;e.lastChild.hidden=!undo;e.lastChild.onclick=()=>{undo();e.hidden=true};clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,7000)}
+
+/* orman */
+const top=x=>330-46*Math.sin(x/1200*Math.PI)+10*Math.sin(x/130);
+const hal=(i,b)=>{let r=0,q=1;while(i){q/=b;r+=q*(i%b);i=Math.floor(i/b)}return r};
+const hill=(fn,c)=>{let p='M0 500';for(let x=0;x<=1200;x+=20)p+=`L${x} ${fn(x).toFixed(1)}`;return `<path d="${p}L1200 500Z" fill="${c}"/>`};
+const TREE=['<path d="M-4 0V-20H4V0Z" fill="#5b3a26"/><path d="M0-92 28-46H17L36-14H-36L-17-46H-28Z" fill="#2c7a4c"/><path d="M0-92 28-46H17L36-14H6Z" fill="#1c5c3a"/>','<path d="M-4 0V-34H4V0Z" fill="#6b4329"/><circle cy="-54" r="31" fill="#7dbb4c"/><path d="M8-84A31 31 0 0 1-8-24 38 38 0 0 0 8-84Z" fill="#4f9440"/>','<path d="M-3 0V-20H3V0Z" fill="#5b3a26"/><path d="M0-104C22-74 20-14 0-14S-22-74 0-104Z" fill="#4c9c50"/><path d="M0-104C22-74 20-14 0-14 10-40 10-74 0-104Z" fill="#2f7a42"/>','<path d="M-4 0V-30H4V0Z" fill="#6b4329"/><path d="M-32-40C-34-66-12-84 4-76 28-80 38-50 24-34 8-20-26-20-32-40Z" fill="#f08a3c"/><path d="M4-76C28-80 38-50 24-34 14-26 0-24-10-26 14-34 18-58 4-76Z" fill="#cf6324"/>'];
+function scene(n){const t=[];for(let i=1;i<=Math.min(n,160);i++){const w=Math.min(1160,260+i*14),x=600+w*(hal(i,2)-.5),d=hal(i,3);t.push([top(x)+10+d*105,x,.55+d*.6,(i*7+(i>>2))%4])}
+  t.sort((a,b)=>a[0]-b[0]);
+  $('scene').innerHTML=hill(x=>205-60*Math.sin(x/210+1)-22*Math.sin(x/90),'#8fbfa0')+hill(x=>262-44*Math.sin(x/260+3.4)-12*Math.sin(x/75),'#4f9477')+hill(top,'#256b4c')+hill(x=>474+8*Math.sin(x/170),'#123f33')+t.map(([y,x,s,k])=>`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><ellipse cx="-16" cy="1" rx="34" ry="6" fill="#174f39"/>${TREE[k]}</g>`).join('');
+  $('scene').setAttribute('aria-label',`Ormanında ${n} ağaç var`)}
+let all=false;
+function home(){
+  const L=Object.entries(items).sort((a,b)=>b[1].at-a[1].at),days=new Set(L.map(([,v])=>key(v.at)));
+  scene(L.length);$('sum').textContent=!ready?'Kayıtların yükleniyor':L.length?`Ormanında ${L.length} ağaç var, ${days.size} gün uğradın.`:'Bitirdiğin her şey aşağıdaki tepeye bir ağaç diker.';
+  const G=L.filter(([,v])=>'scy'.includes(v.k)),show=all?G:G.slice(0,8);$('none').hidden=G.length>0||!ready;$('more').hidden=G.length<=8||all;
+  $('made').innerHTML=show.map(([id,v])=>{const d=new Date(v.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+    return `<article data-id="${esc(id)}">${v.k==='c'?'<canvas width="300" height="300"></canvas>':v.k==='s'?`<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">${Object.keys(v.g||{}).map(c=>{const[r,x]=c.split('-').map(Number);return `<rect x="${x*10+1}" y="${r*10+1}" width="8" height="8" rx="2" fill="${COLS[r]}"/>`}).join('')}</svg>`:`<p><b>${esc(v.q)}</b><br>${esc(v.t)}</p>`}<span class="soft">${v.k==='c'?'Çizim':v.k==='s'?'Müzik':'Yazı'}, ${d}</span><div class="row"><button data-a="open">Aç</button><button data-a="del">Sil</button></div></article>`}).join('');
+  $('made').querySelectorAll('canvas').forEach(c=>{const v=items[c.closest('article').dataset.id];paint(c.getContext('2d'),strokes(v),.3)});
+  const b=L.filter(([,v])=>v.k==='h').reduce((m,[,v])=>Math.max(m,+v.w||0),0);$('best').textContent=b?`Rekorun dakikada ${b} kelime.`:'Metni aynen yaz, bitince hızın çıkar.'}
+$('more').onclick=()=>{all=true;home()};
+$('made').onclick=e=>{const a=e.target.dataset?.a,id=e.target.closest('article')?.dataset.id,v=items[id];if(!v||!a)return;
+  if(a==='del'){put(id,null);return toast('Silindi.',()=>put(id,v))}
+  if(v.k==='c'){W.st=strokes(v);W.did=id;redraw();go('cizim')}if(v.k==='s'){W.grid={...v.g};W.bpm=v.b;W.sid=id;grid();go('muzik')}if(v.k==='y'){W.text=v.t;W.q=v.q;W.wid=id;write();go('yazi')}draft()};
+
+/* müzik */
+let ac;const audio=()=>{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();return ac};
+const NOTES=[['Do',523.25],['La',440],['Sol',392],['Mi',329.63],['Re',293.66],['Do',261.63],['La',220],['Sol',196],['Zil',0],['Davul',0]];
+const COLS=['#ff8a70','#f7a14f','#ffd45e','#b9dc5a','#8ccf5f','#5fcf9f','#6cc5d4','#8fb0f0','#f4f7e8','#f5a3b5'];
+let nb;const noise=()=>{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=ac.createBufferSource();s.buffer=nb;s.loop=true;return s};
+function hit(r,t){const g=ac.createGain();g.connect(ac.destination);
+  const env=(v,l)=>{g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l)};
+  if(r===8){const n=noise(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;n.connect(f).connect(g);env(.13,.06);n.start(t);n.stop(t+.07)}
+  else{const o=ac.createOscillator();o.connect(g);if(r===9){o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);env(.6,.28)}else{o.type='triangle';o.frequency.value=NOTES[r][1];env(.2,.55)}o.start(t);o.stop(t+.6)}}
+let cells=[];
+function grid(){$('grid').innerHTML=NOTES.map(([n],r)=>`<span>${n}</span>`+[...Array(16)].map((_,c)=>`<button data-c="${r}-${c}" class="${c%4?'':'q'} ${W.grid[r+'-'+c]?'on':''}" style="--c:${COLS[r]}" aria-label="${n}, vuruş ${c+1}" aria-pressed="${!!W.grid[r+'-'+c]}"></button>`).join('')).join('');cells=[...$('grid').querySelectorAll('button')];$('bpm').value=W.bpm;$('bpmv').textContent=W.bpm}
+$('grid').onclick=e=>{const c=e.target.dataset?.c;if(!c)return;W.grid[c]?delete W.grid[c]:W.grid[c]=1;e.target.classList.toggle('on',!!W.grid[c]);e.target.setAttribute('aria-pressed',!!W.grid[c]);draft();if(W.grid[c]&&!pt){audio();hit(+c.split('-')[0],ac.currentTime+.01)}};
+let pt=0,ps=0,pn=0;
+function stop(){clearInterval(pt);pt=0;$('play').textContent='Çal';cells.forEach(b=>b.classList.remove('now'))}
+$('play').onclick=()=>{if(pt)return stop();audio();ps=0;pn=ac.currentTime+.06;$('play').textContent='Durdur';
+  pt=setInterval(()=>{if(pn<ac.currentTime-.3)pn=ac.currentTime+.05;while(pn<ac.currentTime+.12){for(let r=0;r<10;r++)if(W.grid[r+'-'+ps])hit(r,pn);const c=ps;setTimeout(()=>{if(pt)cells.forEach((b,i)=>b.classList.toggle('now',i%16===c))},Math.max(0,(pn-ac.currentTime)*1000));ps=(ps+1)%16;pn+=15/W.bpm}},25)};
+const swap=(g,t)=>{const o=W.grid,s=W.sid;W.grid=g;W.sid='';grid();draft();toast(t,()=>{W.grid=o;W.sid=s;grid();draft()})};
+$('rnd').onclick=()=>{const g={};let r=4;for(let c=0;c<16;c++){if(Math.random()<.62){r=Math.max(0,Math.min(7,r+Math.floor(Math.random()*5)-2));g[r+'-'+c]=1}if(c%4===0)g['9-'+c]=1;if(c%4===2)g['8-'+c]=1}swap(g,'Yeni bir ezgi geldi.')};
+$('mclr').onclick=()=>swap({},'Temizlendi.');
+$('bpm').oninput=e=>{W.bpm=+e.target.value;$('bpmv').textContent=W.bpm;draft()};
+$('msave').onclick=()=>{if(!Object.keys(W.grid).length)return toast('Önce birkaç kutuya bas.');const n=!items[W.sid];if(n)W.sid=nid('s');put(W.sid,{k:'s',at:items[W.sid]?.at||Date.now(),g:{...W.grid},b:W.bpm});draft();toast(n?'Kaydedildi, bir ağaç dikildi.':'Değişiklik kaydedildi.')};
+
+/* çizim: noktalar 0-1000 arası, her çizgi {c,w,m,p:[x,y,...]} */
+const INK=['#ffd45e','#ff8a70','#f5a3b5','#8ccf5f','#6cc5d4','#f4f7e8'];let ink=INK[0],mir=8,cur=null;
+const strokes=v=>{try{return JSON.parse(v.d)}catch{return[]}};
+function line(g,s,from=0){g.strokeStyle=s.c;g.lineWidth=s.w;g.lineCap=g.lineJoin='round';const p=s.p,rot=s.m>2?s.m/2:1;
+  for(let a=0;a<rot;a++)for(const f of s.m>1?[1,-1]:[1]){g.save();g.translate(500,500);g.rotate(a*2*Math.PI/rot);g.scale(f,1);g.beginPath();g.moveTo(p[from]-500,p[from+1]-500);if(p.length<=from+2)g.lineTo(p[from]-499.9,p[from+1]-500);for(let i=from+2;i<p.length;i+=2)g.lineTo(p[i]-500,p[i+1]-500);g.stroke();g.restore()}}
+const paint=(g,st,k=1)=>{g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,1000,1000);st.forEach(s=>line(g,s))};
+const cv=$('cv'),cx=cv.getContext('2d'),redraw=()=>paint(cx,W.st);
+const pos=e=>{const r=cv.getBoundingClientRect(),z=Math.min(r.width,r.height);return[Math.round((e.clientX-r.left-(r.width-z)/2)/z*1000),Math.round((e.clientY-r.top-(r.height-z)/2)/z*1000)]};
+cv.onpointerdown=e=>{if(cur||e.button)return;cv.setPointerCapture(e.pointerId);cur={c:ink,w:+$('wid').value,m:mir,p:pos(e)};cur.id=e.pointerId;line(cx,cur)};
+cv.onpointermove=e=>{if(!cur||cur.id!==e.pointerId)return;const[x,y]=pos(e),p=cur.p,n=p.length;if(Math.hypot(x-p[n-2],y-p[n-1])<4)return;p.push(x,y);line(cx,cur,n-2)};
+cv.onpointerup=cv.onpointercancel=e=>{if(!cur||cur.id!==e.pointerId)return;delete cur.id;W.st.push(cur);cur=null;draft()};
+const radios=()=>{$('cols').innerHTML=INK.map((c,i)=>`<button style="--c:${c}" data-v="${c}" aria-label="${['Sarı','Mercan','Pembe','Yeşil','Mavi','Beyaz'][i]}" aria-pressed="${c===ink}"></button>`).join('');$('sym').innerHTML=[[1,'Yok'],[2,'2'],[6,'6'],[8,'8'],[12,'12']].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===mir}">${l}</button>`).join('')};
+$('cols').onclick=e=>{if(e.target.dataset.v){ink=e.target.dataset.v;radios()}};$('sym').onclick=e=>{if(e.target.dataset.v){mir=+e.target.dataset.v;radios()}};
+$('und').onclick=()=>{W.st.pop();redraw();draft()};
+$('dclr').onclick=()=>{const o=W.st,d=W.did;W.st=[];W.did='';redraw();draft();toast('Temizlendi.',()=>{W.st=o;W.did=d;redraw();draft()})};
+$('dsave').onclick=()=>{if(!W.st.length)return toast('Önce bir şey çiz.');const d=JSON.stringify(W.st);if(d.length>4e5)return toast('Çizim çok büyüdü. Birkaç çizgiyi geri alıp yeniden dene.');const n=!items[W.did];if(n)W.did=nid('c');put(W.did,{k:'c',at:items[W.did]?.at||Date.now(),d});draft();toast(n?'Kaydedildi, bir ağaç dikildi.':'Değişiklik kaydedildi.')};
+
+/* yazı */
+const wcount=()=>{const n=W.text.trim().split(/\s+/).filter(Boolean).length;$('wc').textContent=n?`${n} kelime`:''};
+function write(){W.q||=daily(QS);$('q').textContent=W.q;$('wr').value=W.text;wcount()}
+$('wr').oninput=e=>{W.text=e.target.value;wcount();draft()};
+$('wq').onclick=()=>{W.q=pick(QS,W.q);write();draft()};
+$('wsave').onclick=()=>{if(!W.text.trim())return toast('Önce bir şeyler yaz.');const id=items[W.wid]?W.wid:nid('y'),n=!items[id];put(id,{k:'y',at:items[id]?.at||Date.now(),q:W.q,t:W.text});W.text=W.wid='';W.q=pick(QS,W.q);write();draft();toast(n?'Kaydedildi, bir ağaç dikildi.':'Değişiklik kaydedildi.')};
+
+/* klavye */
+let T='',t0=0,err=0,len=0;
+function mark(){const v=$('ty').value;$('txt').innerHTML=[...T].map((c,i)=>`<span class="${i<v.length?(v[i]===c?'y':'n'):i===v.length?'c':''}">${esc(c)}</span>`).join('')}
+function text(){T=pick(TEXTS,T);t0=err=len=0;$('ty').value='';$('ty').disabled=false;mark()}
+$('ty').onpaste=e=>e.preventDefault();
+$('ty').oninput=e=>{const v=e.target.value;if(!v){t0=err=len=0;return mark()}if(!t0){t0=performance.now();$('tres').innerHTML=''}for(let i=len;i<v.length;i++)if(v[i]!==T[i])err++;len=v.length;mark();
+  if(v.length>=T.length){let ok=0;for(let i=0;i<T.length;i++)if(v[i]===T[i])ok++;const m=(performance.now()-t0)/6e4,w=Math.round(ok/5/m),a=Math.max(0,Math.round((1-err/T.length)*100)),old=Object.values(items).reduce((x,i)=>i.k==='h'?Math.max(x,+i.w||0):x,0);
+    e.target.disabled=true;const good=a>=80;$('tres').innerHTML=`<p class="big">${w} kelime</p><p>Dakikada, %${a} doğrulukla. ${!good?'Ağaç ve rekor için en az %80 doğruluk gerekiyor.':w>old&&old?'Yeni rekor.':'Bir ağaç dikildi.'}</p>`;if(good)put(nid('h'),{k:'h',at:Date.now(),w,a});$('tnew').focus()}};
+$('tnew').onclick=()=>{text();$('ty').focus()};
+
+/* merak */
+let mi=-1;const known=i=>items['m'+i];
+function ask(){const left=FACTS.map((_,i)=>i).filter(i=>!known(i)&&i!==mi);mi=pick(left.length?left:FACTS.map((_,i)=>i),mi);const[q,o]=FACTS[mi];$('mq').textContent=q;$('opts').innerHTML=o.map((x,i)=>`<button data-i="${i}">${esc(x)}</button>`).join('');$('why').textContent='';$('mnext').hidden=true;tally()}
+const tally=()=>{const a=FACTS.map((_,i)=>known(i)).filter(Boolean);$('mcount').textContent=`${FACTS.length} sorudan ${a.length} tanesini gördün, ${a.filter(x=>x.ok).length} tanesini ilk seferde bildin.`};
+$('opts').onclick=e=>{const i=e.target.dataset?.i;if(i===undefined||!$('mnext').hidden)return;const[,,r,w]=FACTS[mi];$('opts').children[r].classList.add('t');if(+i!==r)e.target.classList.add('f');[...$('opts').children].forEach(b=>b.setAttribute('aria-disabled','true'));$('why').textContent=(+i===r?'Bildin. ':'Değil. ')+w;$('mnext').hidden=false;if(!known(mi))put('m'+mi,{k:'m',at:Date.now(),ok:+i===r});tally();$('mnext').focus()};
+$('mnext').onclick=()=>{ask();$('opts').firstChild.focus()};
+
+/* arka plan sesleri */
+const AMB=[['Yağmur','highpass',1100,.16,0,0],['Dalga','lowpass',420,.55,.09,.42],['Rüzgâr','bandpass',480,.5,.13,.3],['Ateş','lowpass',170,.8,0,0]],on=[];
+$('amb').innerHTML=AMB.map(([n],i)=>`<label>${n}<input type="range" id="a${i}" min="0" max="100" value="0"></label>`).join('');
+$('amb').oninput=e=>{const i=+e.target.id.slice(1),v=e.target.value/100;audio();
+  if(!on[i]){const[,ty,fr,g,lf,dep]=AMB[i],n=noise(),f=ac.createBiquadFilter(),m=ac.createGain(),o=ac.createGain();f.type=ty;f.frequency.value=fr;m.gain.value=g;o.gain.value=0;n.connect(f).connect(m).connect(o).connect(ac.destination);n.start(0,Math.random()*2);
+    if(lf){const l=ac.createOscillator(),d=ac.createGain();l.frequency.value=lf;d.gain.value=dep;l.connect(d).connect(m.gain);l.start()}
+    if(i===3)setInterval(()=>{if(o.gain.value<.01||Math.random()>.45)return;const c=noise(),h=ac.createBiquadFilter(),q=ac.createGain(),t=ac.currentTime;h.type='bandpass';h.frequency.value=900+Math.random()*2500;q.gain.setValueAtTime(.5*Math.random(),t);q.gain.exponentialRampToValueAtTime(.001,t+.04);c.connect(h).connect(q).connect(o);c.start(t,Math.random()*2);c.stop(t+.05)},110);
+    on[i]=o}
+  on[i].gain.setTargetAtTime(v,ac.currentTime,.1)};
+
+/* odalar arası */
+function go(r){location.hash===('#'+r)?route():location.hash=r}
+function route(){const h=location.hash.slice(1),r=ROOMS.some(x=>x[0]===h)?h:'';document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!==(r?'r-'+r:'home'));if(r!=='muzik'&&pt)stop();$('mades').hidden=r==='klavye'||r==='merak';
+  $('nav').querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+(r||'giris')&&r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+$('nav').innerHTML='<a href="#giris">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';
+$('rooms').innerHTML=ROOMS.map(([h,n,d,c,s])=>`<a href="#${h}" style="background:${c}"><svg viewBox="0 0 210 82" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${s}</svg><div><b>${n}</b><span>${d}</span></div></a>`).join('');
+$('any').onclick=()=>go(pick(ROOMS)[0]);addEventListener('hashchange',route);
+
+function start(d){
+  Object.assign(W,ls('w')||{},d?.W||{});if(!Object.keys(W.grid).length&&!W.sid&&!ls('w'))W.grid=Object.fromEntries('5-0 3-2 2-4 3-6 1-8 2-10 3-12 4-14 9-0 9-4 9-8 9-12 8-2 8-6 8-10 8-14'.split(' ').map(c=>[c,1]));
+  $('wid').value=8;$('topic').textContent=daily(TOPICS);radios();grid();redraw();write();text();ask();home();route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({W}));hot?.ready?hot.ready(start):start(hot?.data);
+if(!ready)(async()=>{
+  const off=()=>{if(!ready){ready=true;say('Yalnızca bu tarayıcıda kayıtlı');home()}},tm=setTimeout(off,1e4);
+  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=user&&await user.id();if(!db||!id){clearTimeout(tm);return off()}
+    const c=db.collection('data/users/'+id);
+    c.onSnapshot(sn=>{if(sn.metadata?.fromCache)return;clearTimeout(tm);
+      const n={};sn.docs.forEach(d=>n[d.id]=d.data());for(const k in dirty)dirty[k]?n[k]=dirty[k]:delete n[k];
+      const first=!col,ch=JSON.stringify(n)!==JSON.stringify(items);items=n;ls('i',items);col=c;ready=true;if(first){say('');Object.keys(dirty).forEach(send)}if(first||ch){home();tally()}
+    },()=>{clearTimeout(tm);off()})
+  }catch{clearTimeout(tm);off()}})();
+}
+</script></body></html>
