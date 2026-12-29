@@ -2,7 +2,7 @@
 
 Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçireceğin site. Kurulum yok: `index.html` dosyasını tarayıcıda aç.
 
-- **Dünya** (ana sayfa): 164 şehirde gündüz ve gece yürüyüş videoları ve Amerikan mahallelerinde yürüyüş ve araba turları (`walks.js`). Site: https://talhagks.github.io/works/
+- **Dünya** (ana sayfa): 164 şehirde gündüz ve gece yürüyüş videoları ve Amerikan mahallelerinde yürüyüşler (`walks.js`). Site: https://talhagks.github.io/works/
 - **Amerika**: Amerika içinde uç, New York ve Los Angeles sokaklarını durak durak gez, yaşamak istediğin şehri seç, orada bir günü oku, yol haritanı işaretle
 - **Sözler**: son yıllardan İngilizce sözler, saklama ve 30 günlük kendi sözün
 
