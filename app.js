@@ -67,7 +67,7 @@ $('phs').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefi
 $('pv').onclick=()=>scene(shot-1);$('nt').onclick=()=>scene(shot+1);
 addEventListener('keydown',e=>{if($('r-yer').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')scene(shot+1);if(e.key==='ArrowLeft')scene(shot-1)});
 const info=()=>{if(place)$('pinfo').textContent=`${place.c}, orada saat ${hour(place.z)}`};setInterval(info,2e4);
-function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.bc=0;W.wi=0;draft();go('dunya')};info();scene(0);wantState();air()}
+function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.wi=0;draft();go('dunya')};info();scene(0);wantState();air()}
 let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0);[1,2].forEach(i=>$('a'+i).value=a?place[i===1?'w':'wi']*57:0)};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);air()};
 const wish=()=>place&&list('r').find(([,v])=>v.p===place.id),wantState=()=>{const w=!!wish();$('want').textContent=w?'Hayallerinde':'Bir gün gerçekten gideceğim';$('want').setAttribute('aria-pressed',w)};
@@ -176,7 +176,6 @@ const boxed=!!window.claude,SITE='https://talhagks.github.io/works/';let sound=f
 const CITIES=Object.entries(WALKS).sort((a,b)=>a[1].n.localeCompare(b[1].n,'tr'));
 function cur(){
   if(!WALKS[W.wc])W.wc=pick(CITIES.map(x=>x[0]));
-  if(W.bc){const i=((W.wi|0)%BEACHES.length+BEACHES.length)%BEACHES.length,[n,c,id,by,sec]=BEACHES[i];return{n,c,id,by,sec,i,len:BEACHES.length}}
   const C=WALKS[W.wc],L=(W.nt&&C.night.length)||!C.day.length?C.night:C.day,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec]=L[i];
   return{n:C.n,c:C.c,id,by,sec,i,len:L.length}}
 const cmd=(func,args='')=>$('stage').querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'https://www.youtube-nocookie.com');
@@ -186,21 +185,20 @@ function walk(){
   else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${v.id}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${at}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
     f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};$('stage').replaceChildren(f)}
   $('wname').textContent=`${v.n}, ${v.c}`;$('wtour').textContent=`Tur ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;
-  $('ts').checked=sound;$('tn').checked=!!W.nt&&!W.bc;$('tb').checked=!!W.bc;cities()}
+  $('ts').checked=sound;$('tn').checked=!!W.nt;cities()}
 function cities(){
-  const q=find.toLocaleLowerCase('tr'),L=W.bc?BEACHES.map(([n,c],i)=>[i,n,c,i===((W.wi|0)%BEACHES.length+BEACHES.length)%BEACHES.length]):CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(([k,x])=>[k,x.n,x.c,k===W.wc]);
+  const q=find.toLocaleLowerCase('tr'),L=CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(([k,x])=>[k,x.n,x.c,k===W.wc]);
   $('cities').innerHTML=L.filter(([,n,c])=>(n+' '+c).toLocaleLowerCase('tr').includes(q)).map(([k,n,c,on])=>`<button data-c="${k}" aria-pressed="${on}">${n}, ${c}</button>`).join('')||'<p class="soft">Böyle bir yer yok.</p>';
   const on=$('cities').querySelector('[aria-pressed=true]');if(on)$('cities').scrollTop=Math.max(0,on.offsetTop-$('cities').clientHeight/3)}
 const pickWalk=o=>{Object.assign(W,o);draft();walk()};
-$('cities').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;pickWalk(W.bc?{wi:+c}:{wc:c,wi:0});$('world').classList.remove('open')};
+$('cities').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;pickWalk({wc:c,wi:0});$('world').classList.remove('open')};
 $('wfind').oninput=e=>{find=e.target.value;cities()};
 $('wprev').onclick=()=>pickWalk({wi:(W.wi|0)-1});$('wnext').onclick=()=>pickWalk({wi:(W.wi|0)+1});
-$('wrand').onclick=$('wrand2').onclick=()=>W.bc?pickWalk({wi:Math.floor(Math.random()*BEACHES.length)}):pickWalk({wc:pick(CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(x=>x[0]),W.wc),wi:0});
-$('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,bc:0,wi:0});
-$('tb').onchange=e=>pickWalk({bc:e.target.checked?1:0,wi:0});
+$('wrand').onclick=$('wrand2').onclick=()=>pickWalk({wc:pick(CITIES.filter(([,x])=>(W.nt?x.night:x.day).length).map(x=>x[0]),W.wc),wi:0});
+$('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,wi:0});
 $('ts').onchange=e=>{sound=e.target.checked;cmd(sound?'unMute':'mute')};
 $('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open')};
-$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.bc?'s-'+v.i:'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
+$('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+'y-'+W.wc;try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
 addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{if(JSON.parse(e.data).event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(CITIES.map(x=>x[0]),W.wc),wi:0})}}catch{}});
 
 /* sayfalar */
@@ -208,7 +206,7 @@ function render(){favState();usa();soz();dreams();made();wantState()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
   let h=location.hash.slice(1);
-  const y=/^y-(.+)$/.exec(h),s=/^s-(\d+)$/.exec(h);if(y&&WALKS[y[1]])Object.assign(W,{wc:y[1],bc:0,wi:0});if(s)Object.assign(W,{bc:1,wi:+s[1]});
+  const y=/^y-(.+)$/.exec(h);if(y&&WALKS[y[1]])Object.assign(W,{wc:y[1],wi:0});
   const r=PL[h]?'yer':ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';document.body.classList.toggle('walking',r==='yuru');
   ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
