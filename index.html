@@ -43,6 +43,7 @@ aside button{min-height:38px;padding:6px 12px;border-radius:10px;font-size:14px;
 .sw input{appearance:none;width:34px;height:20px;border-radius:99px;background:#fff;position:relative;margin:0;cursor:pointer}.sw input::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#9aa3ac;top:3px;left:3px;transition:left .2s}.sw input:checked{background:#1fbf94}.sw input:checked::after{left:17px;background:#fff}
 aside input[type=text]{min-height:40px;font-size:16px;background:#2b2f36;border-color:#5b616b;flex:none}
 #cities{flex:1;min-height:150px;overflow-y:auto;position:relative;border-block:2px solid #fff}#cities button{display:block;width:100%;text-align:left;border:0;background:none;min-height:32px;padding:4px 10px 4px 24px;font-weight:450;font-size:15px;border-radius:8px}
+#cities h3{position:sticky;top:0;z-index:1;background:#3f3f3f;padding:8px 0 6px;font-size:14px;color:#c9fff0}aside select{font:inherit;font-size:16px;font-weight:650;color:inherit;width:100%;min-height:40px;padding:6px 12px;border:1.5px solid #5b616b;border-radius:14px;background:#2b2f36;flex:none;cursor:pointer}
 #cities button[aria-pressed=true]{background:#c9fff0;color:#0d3b30;font-weight:750}#cities button[aria-pressed=true]::before{content:"▶";font-size:10px;margin-left:-16px;margin-right:6px}
 .fact{background:#2d3237;border-radius:12px;padding:10px 14px;font-size:14px}
 #wshow,#mbar{display:none}#world.hide aside{display:none}#world.hide #wshow{display:block;position:absolute;top:12px;right:12px;background:#22272f}
@@ -76,6 +77,7 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 <div class="row between"><h1 id="wname"></h1><span class="tour"><button id="wprev" aria-label="Önceki tur">‹</button><span id="wtour"></span><button id="wnext" aria-label="Sonraki tur">›</button></span></div>
 <div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bu yürüyüşü paylaş</button></div>
 <div><label class="sw"><input type="checkbox" id="ts">Şehir sesleri</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label></div>
+<select id="wkt" aria-label="Kıta seç"></select>
 <input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara">
 <div id="cities" aria-label="Şehirler"></div>
 <div class="fact"><b>Kısa bilgi</b><p>Tokyo'da gece yürüyüşüne çık, sonra New York sokaklarına geç. Hepsi ücretsiz, üyelik yok.</p></div>
@@ -100,4 +102,4 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 </main>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
 <script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=34eec155"></script>
-<script src="app.js?v=9baeb2bd"></script></body></html>
+<script src="app.js?v=76d24c3e"></script></body></html>
