@@ -9,3 +9,5 @@ Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçirec
 Dosyalar: `walks.js` videolar, `places.js` yerler, `photos.js` fotoğraf metinleri ve kaynakları, `img/` fotoğraflar (Unsplash lisansı; Paskalya Adası: Aurbina, kamu malı), `app.js` sayfalar ve kayıt.
 
 Kayıtlar claude.ai üzerinde kişiye özel veritabanında, başka yerde açılırsa o tarayıcıda (localStorage) tutulur.
+
+JavaScript dosyalarından biri değişince yayından önce `./surum.sh` çalıştır.
