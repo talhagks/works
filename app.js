@@ -3,8 +3,7 @@ const $=i=>document.getElementById(i),KEY='bosver';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('tr-TR');
 const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
-const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler'],['hayaller','Hayaller'],['yazi','Yazı']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
-const QS=['Çocukken en sevdiğin yer neresiydi? Orayı kokusuyla anlat.','Bugün gördüğün en sıradan şeyi ilginçmiş gibi anlat.','Bir günlüğüne görünmez olsan nereye giderdin?','Şehrine hiç gelmemiş birine onu üç cümlede anlat.','Seni en son ne çok güldürdü?','Beş yıl sonraki sana kısa bir not bırak.','Otobüste yanında oturan yabancının hayatını uydur.','Kendi dükkânın olsa ne satardın, adı ne olurdu?','Unutamadığın bir yemeği anlat.','Bir ada senin olsa ilk üç kuralın ne olurdu?','Evindeki bir eşya konuşabilse senin hakkında ne derdi?','Kimsenin bilmediği küçük bir başarın ne?','Bir hikâye şöyle başlıyor: "Kapıyı açtığımda deniz oradaydı." Devam et.','Yağmur olmasa dünya nasıl olurdu?','Hangi yaşına bir günlüğüne dönmek isterdin, neden?','Son zamanlarda fikrini değiştirdiğin bir konu var mı?','Bir şarkıyı hiç duymamış birine sözcüklerle anlat.','Gece üçte şehirde kim uyanık, ne yapıyor?','Yarını güzel yapacak tek bir şey seç.','İki düşman bir asansörde kalıyor. İlk cümle ne?'];
+const ROOMS=[['dunya','Dünya'],['amerika','Amerika'],['sozler','Sözler']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 // [söz, kimin, zemin, yazı rengi]
 const QUOTES=[["Zamanın sınırlı, onu başkasının hayatını yaşayarak harcama.","Steve Jobs, 2005","#2456ff","#ffffff"],
 ["Kolay görünmesi için çok çalışmam gerekti.","Roger Federer, 2024","#ffcf33","#1b1400"],
@@ -21,12 +20,27 @@ const QUOTES=[["Zamanın sınırlı, onu başkasının hayatını yaşayarak har
 ["Attığın her adım, olmak istediğin kişiye verilmiş bir oydur.","James Clear, 2018","#7bc043","#0b1f05"],
 ["Gerçekten çok çalışır ve nazik olursan harika şeyler olur.","Conan O'Brien, 2010","#5b2bd9","#ffffff"],
 ["Beklediğimiz kişiler biziz. Aradığımız değişim biziz.","Barack Obama, 2008","#0b6e8f","#ffffff"],
-["Bir öğretmen, bir kitap, bir kalem dünyayı değiştirebilir.","Malala Yousafzai, 2013","#f2a7a0","#3a0d0a"]];
-const DREAMS=['Bir enstrümanda tek bir şarkıyı baştan sona çal','Gece çadırda yıldızların altında uyu','Tek başına başka bir şehre git','Bir dağın zirvesine çık','Kendi paramla bir yolculuk yap','Yabancı bir dilde sohbet et'],SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
+["Bir öğretmen, bir kitap, bir kalem dünyayı değiştirebilir.","Malala Yousafzai, 2013","#f2a7a0","#3a0d0a"],
+["Mesele kaç kez reddedildiğin değil, kaç kez ayağa kalkıp devam ettiğin.","Lady Gaga, 2019","#ffcf33","#1b1400"],
+["Hayaller inanman gereken şeylerdir. Ben kendiminkinden neredeyse vazgeçiyordum.","Ke Huy Quan, 2023","#2456ff","#ffffff"],
+["Kimsenin sana en iyi çağının geçtiğini söylemesine izin verme.","Michelle Yeoh, 2023","#f7b5d0","#3d0a22"],
+["Elimize gelen kartları değiştiremeyiz, sadece nasıl oynayacağımızı seçeriz.","Randy Pausch, 2007","#0f7a5a","#ffffff"],
+["Hayaller sırf kurdun diye gerçek olmaz. İşleri yürüten çok çalışmaktır.","Shonda Rhimes, 2014","#e5202e","#ffffff"],
+["Dünyayı değiştirmek istiyorsan yatağını toplayarak başla.","William McRaven, 2014","#bfe4ff","#06223a"],
+["Hiçbir insanın sınırı yok.","Eliud Kipchoge, 2019","#16181d","#f3e9d8"],
+["Hiçbir şey verilmez. Her şey kazanılır.","LeBron James, 2014","#7bc043","#0b1f05"],
+["Başarısızlık diye bir şey yoktur. O sadece hayatın bizi başka bir yöne çevirmeye çalışmasıdır.","Oprah Winfrey, 2013","#5b2bd9","#ffffff"],
+["En büyük risk, hiç risk almamaktır.","Mark Zuckerberg, 2011","#f4f1ea","#c2101f"],
+["Sonunda hepimiz seçimlerimizden ibaretiz. Kendine harika bir hikâye kur.","Jeff Bezos, 2010","#0a2540","#8fd3ff"],
+["Şampiyonu kazandıkları değil, düştüğünde nasıl toparlandığı belirler.","Serena Williams, 2012","#ff7a1a","#200b00"],
+["Fark yaratmak için asla çok küçük değilsin.","Greta Thunberg, 2018","#0b6e8f","#ffffff"],
+["Azim, hayatı kısa bir koşu gibi değil, maraton gibi yaşamaktır.","Angela Duckworth, 2013","#cdd6e0","#10141f"],
+["Mesele ne kadar sert vurduğun değil, ne kadar sert darbe alıp yürümeye devam edebildiğin.","Rocky Balboa filmi, 2006","#b81414","#ffffff"]];
+const SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
 
 /* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı.
-   f favori söz, y yazı, v uçuş, r hayal, j 30 günlük söz, u Amerika planı (s, c, h, m eski sürümlerden kalan kayıtlar) */
-let items={},dirty={},W={text:'',q:'',wid:'',nr:'',nj:'',st:0},col=null,ready=!window.claude?.use;
+   f favori söz, j 30 günlük söz, u Amerika planı. Diğer türler kaldırılan bölümlerden kalan kayıtlardır, silinmez */
+let items={},dirty={},W={nj:'',st:0},col=null,ready=!window.claude?.use;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[KEY+k]||'null');localStorage[KEY+k]=JSON.stringify(v);return true}catch{return null}};
 items=ls('i')||{};dirty=ls('d')||{};
 const say=t=>$('where').textContent=t,draft=()=>ls('w',W);
@@ -67,12 +81,9 @@ $('phs').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefi
 $('pv').onclick=()=>scene(shot-1);$('nt').onclick=()=>scene(shot+1);
 addEventListener('keydown',e=>{if($('r-yer').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')scene(shot+1);if(e.key==='ArrowLeft')scene(shot-1)});
 const info=()=>{if(place)$('pinfo').textContent=`${place.c}, orada saat ${hour(place.z)}`};setInterval(info,2e4);
-function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.wi=0;draft();go('dunya')};info();scene(0);wantState();air()}
-let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0);[1,2].forEach(i=>$('a'+i).value=a?place[i===1?'w':'wi']*57:0)};
+function open(p){place=p;$('pname').textContent=p.n;$('gowalk').hidden=!WALKS[p.id];$('gowalk').onclick=()=>{W.wc=p.id;W.wi=0;draft();go('dunya')};info();scene(0);air()}
+let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0)};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);air()};
-const wish=()=>place&&list('r').find(([,v])=>v.p===place.id),wantState=()=>{const w=!!wish();$('want').textContent=w?'Hayallerinde':'Bir gün gerçekten gideceğim';$('want').setAttribute('aria-pressed',w)};
-$('want').onclick=()=>{const w=wish();if(w){put(w[0],null);toast('Hayallerinden çıkarıldı.',()=>put(w[0],w[1]))}else{put(nid('r'),{k:'r',at:Date.now(),t:place.n+' yolculuğu',p:place.id,s:'',ok:0});toast('Hayallerine eklendi.')}wantState()};
-$('card').onclick=()=>{if(W.text.trim()&&!W.q.startsWith(place.n))toast('Yarım kalan yazın duruyor, kartpostal onun yerine başlamadı.');else{W.q=place.n+' kartpostalı: kime yazıyorsun, ne görüyorsun?';write();draft()}go('yazi')};
 
 /* Amerika: seçilen şehir ve yol haritası tek belgede ('amerika') */
 const CITY={
@@ -105,13 +116,15 @@ $('newU').oninput=e=>{W.nu=e.target.value;draft()};
 $('ufly').onclick=e=>{const p=e.target.closest('.card')?.dataset.p;if(p)fly(p)};
 $('uw').innerHTML=WAYS.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
 
-/* motivasyon */
+/* sözler */
 let nk='';const ink=()=>document.querySelector('nav').style.color=$('r-sozler').hidden?'':nk;
 function story(){const s=QUOTES[W.st=((W.st|0)%QUOTES.length+QUOTES.length)%QUOTES.length],e=$('story');e.style.setProperty('--c',s[2]);e.style.setProperty('--k',s[3]);nk=s[3];ink();$('quote').textContent=s[0];$('who').textContent=s[1];favState()}
 const favId=()=>list('f').find(([,v])=>v.t===QUOTES[W.st|0][0])?.[0],favState=()=>{const on=!!favId();$('fav').textContent=on?'Kaydedildi':'Bunu sakla';$('fav').setAttribute('aria-pressed',on);
   $('favs').innerHTML=list('f').map(([,v])=>`<li>${esc(v.t)} <span>${esc(v.w)}</span></li>`).join('');$('favbox').hidden=!list('f').length};
 $('fav').onclick=()=>{const s=QUOTES[W.st|0];const f=favId();put(f||nid('f'),f?null:{k:'f',at:Date.now(),t:s[0],w:s[1]});favState()};
 $('sn').onclick=()=>{W.st++;story();draft()};$('sp').onclick=()=>{W.st--;story();draft()};
+$('wall').innerHTML=QUOTES.map(([q,w,c,k],i)=>`<button data-i="${i}" style="--c:${c};--k:${k}"><b>${q}</b><span>${w}</span></button>`).join('');
+$('wall').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i){W.st=+i;story();draft();scrollTo({top:0,behavior:'smooth'})}};
 function soz(){
   if(document.activeElement?.id==='newJ'&&$('jx').contains(document.activeElement))return;
   const j=list('j').find(([,v])=>!v.end);
@@ -122,47 +135,12 @@ function soz(){
   if($('jd'))$('jd').onclick=()=>put(id,{...v,d:{...v.d,[key()]:1}});if($('ju'))$('ju').onclick=()=>{const d={...v.d};delete d[t];put(id,{...v,d})};
   $('jn').onclick=()=>{put(id,{...v,end:1});if(c<30)toast('Söz kapatıldı.',()=>put(id,v))}}
 
-/* hayaller */
-function dreams(){
-  if($('rl').contains(document.activeElement)&&document.activeElement.type==='text')return;
-  const L=list('r').sort((a,b)=>(a[1].ok||0)-(b[1].ok||0)),h=new Set(L.map(([,v])=>v.t));
-  $('rs').innerHTML=DREAMS.filter(d=>!h.has(d)).map(d=>`<button data-s="${d}">${d}</button>`).join('');
-  $('rl').innerHTML=L.map(([id,v])=>`<div class="dream ${v.ok?'ok':''}" data-id="${esc(id)}"><input type="checkbox" aria-label="Yaptım: ${esc(v.t)}" ${v.ok?'checked':''}><b>${esc(v.t)}</b><input type="text" maxlength="160" aria-label="İlk adım: ${esc(v.t)}" placeholder="İlk küçük adım" value="${esc(v.s||'')}"><button data-a="del">Sil</button></div>`).join('')}
-const dream=t=>put(nid('r'),{k:'r',at:Date.now(),t,s:'',ok:0});
-$('newR').oninput=e=>{W.nr=e.target.value;draft()};$('addR').onsubmit=e=>{e.preventDefault();const t=$('newR').value.trim();if(t)dream(t);$('newR').value=W.nr='';draft()};
-$('rs').onclick=e=>{if(e.target.dataset.s)dream(e.target.dataset.s)};
-$('rl').onchange=e=>{const id=e.target.closest('.dream').dataset.id,v=items[id];if(!v)return;if(e.target.type==='checkbox'){put(id,{...v,ok:e.target.checked?1:0});if(e.target.checked)toast('Bir hayal gerçek oldu.')}else put(id,{...v,s:e.target.value})};
-$('rl').onclick=e=>{if(e.target.dataset?.a!=='del')return;const id=e.target.closest('.dream').dataset.id,v=items[id];put(id,null);toast('Silindi.',()=>put(id,v))};
-
-/* yapılanlar: yazı, kartpostal ve eski sürümden çizimler */
-const strokes=v=>{try{return JSON.parse(v.d)}catch{return[]}};
-function line(g,s,from=0){g.strokeStyle=s.c;g.lineWidth=s.w;g.lineCap=g.lineJoin='round';const p=s.p,rot=s.m>2?s.m/2:1;
-  for(let a=0;a<rot;a++)for(const f of s.m>1?[1,-1]:[1]){g.save();g.translate(500,500);g.rotate(a*2*Math.PI/rot);g.scale(f,1);g.beginPath();g.moveTo(p[from]-500,p[from+1]-500);if(p.length<=from+2)g.lineTo(p[from]-499.9,p[from+1]-500);for(let i=from+2;i<p.length;i+=2)g.lineTo(p[i]-500,p[i+1]-500);g.stroke();g.restore()}}
-const paint=(g,st,k=1)=>{g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,1000,1000);st.forEach(s=>line(g,s))};
-
-function made(){
-  const L=Object.entries(items).filter(([,v])=>'cy'.includes(v.k)).sort((a,b)=>b[1].at-a[1].at);$('none').hidden=L.length>0;
-  $('made').innerHTML=L.map(([id,v])=>`<article data-id="${esc(id)}">${v.k==='c'?'<canvas width="300" height="300"></canvas>':`<p><b>${esc(v.q)}</b><br>${esc(v.t)}</p>`}<span class="soft">${v.k==='c'?'Çizim':'Yazı'}, ${new Date(v.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</span><div class="row">${v.k==='c'?'':'<button data-a="open">Aç</button>'}<button data-a="del">Sil</button></div></article>`).join('');
-  $('made').querySelectorAll('canvas').forEach(c=>paint(c.getContext('2d'),strokes(items[c.closest('article').dataset.id]),.3))}
-$('made').onclick=e=>{const a=e.target.dataset?.a,id=e.target.closest('article')?.dataset.id,v=items[id];if(!v||!a)return;
-  if(a==='del'){put(id,null);return toast('Silindi.',()=>put(id,v))}
-  if(v.k==='y'){W.text=v.t;W.q=v.q;W.wid=id;write();go('yazi')}draft();scrollTo(0,0)};
-
 /* ses */
 let ac;const audio=()=>{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();return ac};
 let nb;const noise=()=>{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=ac.createBufferSource();s.buffer=nb;s.loop=true;return s};
 
-/* yazı */
-const wcount=()=>{const n=W.text.trim().split(/\s+/).filter(Boolean).length;$('wc').textContent=n?`${n} kelime`:''};
-function write(){W.q||=daily(QS);$('q').textContent=W.q;$('wr').value=W.text;wcount()}
-$('wr').oninput=e=>{W.text=e.target.value;wcount();draft()};
-$('wq').onclick=()=>{W.q=pick(QS,W.q);write();draft()};
-$('wsave').onclick=()=>{if(!W.text.trim())return toast('Önce bir şeyler yaz.');const id=items[W.wid]?W.wid:nid('y'),n=!items[id];put(id,{k:'y',at:items[id]?.at||Date.now(),q:W.q,t:W.text});W.text=W.wid='';W.q=pick(QS,W.q);write();draft();toast(n?'Kaydedildi.':'Değişiklik kaydedildi.')};
-
 /* arka plan sesleri */
 const AMB=[['Yağmur','highpass',1100,.16,0,0],['Dalga','lowpass',420,.55,.09,.42],['Rüzgâr','bandpass',480,.5,.13,.3],['Ateş','lowpass',170,.8,0,0]],on=[];
-$('amb').innerHTML=AMB.map(([n],i)=>`<label>${n}<input type="range" id="a${i}" min="0" max="100" value="0"></label>`).join('');
-$('amb').oninput=e=>ses(+e.target.id.slice(1),e.target.value/100);
 function ses(i,v){if(!v&&!on[i])return;audio();
   if(!on[i]){const[,ty,fr,g,lf,dep]=AMB[i],n=noise(),f=ac.createBiquadFilter(),m=ac.createGain(),o=ac.createGain();f.type=ty;f.frequency.value=fr;m.gain.value=g;o.gain.value=0;n.connect(f).connect(m).connect(o).connect(ac.destination);n.start(0,Math.random()*2);
     if(lf){const l=ac.createOscillator(),d=ac.createGain();l.frequency.value=lf;d.gain.value=dep;l.connect(d).connect(m.gain);l.start()}
@@ -202,20 +180,20 @@ $('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+'y-'+W.wc;try{if(navigato
 addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{if(JSON.parse(e.data).event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(CITIES.map(x=>x[0]),W.wc),wi:0})}}catch{}});
 
 /* sayfalar */
-function render(){favState();usa();soz();dreams();made();wantState()}
+function render(){favState();usa();soz()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
   let h=location.hash.slice(1);
   const y=/^y-(.+)$/.exec(h);if(y&&WALKS[y[1]])Object.assign(W,{wc:y[1],wi:0});
   const r=PL[h]?'yer':ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
-  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';document.body.classList.toggle('walking',r==='yuru');
+  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');
   ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
   $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
 $('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
 
 function start(d){
   Object.assign(W,ls('w')||{},d?.W||{});if(!Array.isArray(W.st))W.st=+W.st||0;else W.st=0;if(!d&&!ls('w'))W.st=Math.floor(Date.parse(key())/864e5);
-  $('newR').value=W.nr||'';$('newU').value=W.nu||'';story();write();render();route()}
+  $('newU').value=W.nu||'';story();render();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({W}));hot?.ready?hot.ready(start):start(hot?.data);
 if(!ready)(async()=>{
   const off=()=>{if(!ready){ready=true;say('Yalnızca bu tarayıcıda kayıtlı');render()}},tm=setTimeout(off,1e4);

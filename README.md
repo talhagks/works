@@ -5,8 +5,6 @@ Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçirec
 - **Dünya** (ana sayfa): 164 şehirde gündüz ve gece yürüyüş videoları (`walks.js`). Site: https://talhagks.github.io/works/
 - **Amerika**: Amerika içinde uç, New York ve Los Angeles sokaklarını durak durak gez, yaşamak istediğin şehri seç, orada bir günü oku, yol haritanı işaretle
 - **Sözler**: son yıllardan ünlü sözler, saklama ve 30 günlük kendi sözün
-- **Hayaller**: yapılacaklar ve ilk küçük adımları
-- **Yazı**: günün sorusu ve kartpostallar
 
 Dosyalar: `walks.js` videolar, `places.js` yerler, `photos.js` fotoğraf metinleri ve kaynakları, `img/` fotoğraflar (Unsplash lisansı; Paskalya Adası: Aurbina, kamu malı), `app.js` sayfalar ve kayıt.
 
