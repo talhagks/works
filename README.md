@@ -3,7 +3,7 @@
 Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçireceğin site. Kurulum yok: `index.html` dosyasını tarayıcıda aç.
 
 - **Dünya** (ana sayfa): 164 şehirde gündüz ve gece yürüyüş videoları ve Amerikan mahallelerinde yürüyüşler (`walks.js`). Site: https://talhagks.github.io/works/
-- Videolarda durdurma, ses, tam ekran ve kaydetme var. Klavye: oklar, boşluk, M, F. Telefonda ana ekrana eklenebilir (`manifest.json`).
+- Videolarda durdurma, ses, tam ekran ve kaydetme var. Bilgisayarda video üstünde düğme yok, klavye kullanılır: F, M, boşluk, oklar. Telefonda düğmeler görünür. Telefonda ana ekrana eklenebilir (`manifest.json`).
 - Harita: `harita.js` (Natural Earth, kamu malı), şehir konumları `walks.js` içinde `KONUM`. Hava bilgisi Open-Meteo'dan gelir (ücretsiz, anahtarsız). Yeni şehir eklerken `KONUM`a da ekle.
 - **Pencere**, **Tren**, **Canlı**: pencere manzaraları, makinist koltuğundan tren yolculukları ve canlı kameralar (`walks.js`, `KANAL`). Canlı yayınlar kapanabilir, o zaman kimliği değiştirilir.
 - **Amerika**: Amerika içinde uç, New York ve Los Angeles sokaklarını durak durak gez, yaşamak istediğin şehri seç, orada bir günü oku, yol haritanı işaretle

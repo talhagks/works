@@ -50,10 +50,8 @@ aside input[type=text]{min-height:40px;font-size:16px;background:#2b2f36;border-
 .tour{flex:none}.tour button{flex:none}#wtour{white-space:nowrap;overflow:visible}#wname{min-width:0;overflow-wrap:anywhere}
 #cities h3{position:sticky;top:0;z-index:1;background:#3f3f3f;padding:8px 0 6px;font-size:14px;color:#c9fff0}aside select{font:inherit;font-size:16px;font-weight:650;color:inherit;width:100%;min-height:40px;padding:6px 12px;border:1.5px solid #5b616b;border-radius:14px;background:#2b2f36;flex:none;cursor:pointer}
 #cities button[aria-pressed=true]{background:#c9fff0;color:#0d3b30;font-weight:750}#cities button[aria-pressed=true]::before{content:"▶";font-size:10px;margin-left:-16px;margin-right:6px}
-.fact{background:#2d3237;border-radius:12px;padding:10px 14px;font-size:14px}
 #wshow,#mbar{display:none}#world.hide aside{display:none}#world.hide #wshow{display:block;position:absolute;top:12px;right:12px;background:#22272f}
 @media(max-width:820px){#world{flex-direction:column}#mbar{display:flex;gap:10px;justify-content:center;padding:10px;background:#3f3f3f}#world aside{display:none;position:absolute;inset:0;width:auto;z-index:3}#world.open aside{display:flex}#world.hide #wshow{display:none}}
-@media(max-height:860px),(max-width:820px){.fact{display:none}}
 /* amerika */
 #uhero{position:relative;height:min(82svh,860px);min-height:440px;margin-top:-60px;overflow:hidden;display:flex;align-items:end}#uhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#uhero::after{content:"";position:absolute;inset:0;background:linear-gradient(#05070d90,transparent 22%,transparent 45%,#05070de8)}#uhero>div{position:relative;z-index:1;width:100%;padding:0 max(4vw,16px,calc((100% - 1240px)/2)) 28px}#uhero h1{font-size:clamp(42px,8vw,108px)}#uhero p{font-size:clamp(17px,1.8vw,21px);margin:12px 0 10px}.cr{font-size:13px;color:#dfe4ef}
 #ucity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin-top:26px}#ucity .card{width:100%;height:clamp(130px,19vw,240px)}#ucity .card b{font-size:22px;color:var(--ink)}#ucity .card[aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}#ucity p{margin:12px 0 6px;font-size:16px}#ucity a{color:var(--soft);font-size:15px;display:inline-block;padding:8px 0}
@@ -74,6 +72,10 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:8px 10px 8px 20px;border-radius:99px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);font-weight:600;min-height:60px;box-shadow:0 8px 30px #0008}#toast span{padding-right:10px}#toast button{background:none;border-color:var(--night)}
 @media(max-width:820px){#ucity{grid-template-columns:repeat(2,minmax(0,1fr))}#ucity .card b{font-size:17px}#uday ol,#uday dl,.two{grid-template-columns:minmax(0,1fr)}#uday ol{gap:16px}#plc>div{grid-template-columns:minmax(0,1fr)}#ptext{min-height:0}#shot{height:56svh;min-height:330px}.card{width:138px;height:98px}.th{width:76px;height:54px}nav a{padding:10px 6px;font-size:14px}nav a:first-child{font-size:17px}nav a:not(:first-child){font-size:13px;padding:10px 5px}#days{gap:5px}}
 #vbar{position:absolute;z-index:2;top:12px;left:12px;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;gap:8px}#vbar button{background:#22272fe0;color:var(--ink);border-color:#ffffff40;font-size:15px;padding:8px 15px;white-space:nowrap}#vbar .ft,#vbar .dar{display:none}body.full #vbar .ft,body.full #vbar .dar{display:block}#mrow{display:flex;align-items:center;gap:10px;flex:1 0 100%}#mrow b{flex:1;text-align:center;line-height:1.2;overflow-wrap:anywhere}#mrow button{width:44px;padding:0;font-size:22px;flex:none}
+@media(min-width:821px) and (hover:hover) and (pointer:fine){#vbar{display:none}}
+@media(max-width:820px),(hover:none){#fact{display:none}}
+.ara{display:flex;gap:8px}.ara>#wkt,.ara>#wfind{flex:1 1 0;min-width:0;width:0;padding-inline:12px}.ara:not(:has(>:not([hidden]))){display:none}
+#fact{font-size:13px;color:#d5dae2;line-height:1.4}
 #whava{font-size:13px;color:#d5dae2}
 #wsaat{font-size:14px;color:#d5dae2}#wsaat:empty,#msaat:empty{display:none}#mrow small{display:block;font-size:13px;font-weight:450;color:#d5dae2;margin-top:2px}
 #hrt{position:absolute;inset:0;z-index:4;background:#060a14;display:flex;flex-direction:column}#hust{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px}#hbilgi{font-weight:650;font-size:15px;line-height:1.35;height:2.7em;overflow:hidden;display:flex;align-items:center}#hkapat{flex:none}#hsvg{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#hkita{padding:12px 16px;justify-content:center}#hkita button{font-size:15px;padding:8px 14px}
@@ -86,20 +88,20 @@ body.full nav,body.full #world aside,body.full #mbar,body.full #world.hide #wsho
 </style></head><body>
 <nav aria-label="Bölümler"><div id="nav"></div></nav>
 <main>
-<div class="room" id="r-yuru"><div id="world"><div id="stage"></div><div id="vbar"><button id="wfull" aria-pressed="false">Tam ekran</button><button id="vp" class="ft" aria-label="Önceki video">‹</button><button id="vn" class="ft" aria-label="Sonraki video">›</button><button id="vd">Durdur</button><button id="vs" class="dar">Sesi aç</button><button id="vh" aria-label="Hız 1x">1x</button><button id="vk">Kaydet</button></div>
+<div class="room" id="r-yuru"><div id="world"><div id="stage"></div><div id="vbar"><button id="wfull" aria-pressed="false">Tam ekran</button><button id="vp" class="ft" aria-label="Önceki video">‹</button><button id="vn" class="ft" aria-label="Sonraki video">›</button><button id="vd">Durdur</button><button id="vs" class="dar">Sesi aç</button><button id="vk">Kaydet</button></div>
 <div id="mbar"><div id="mrow"><button id="mp" aria-label="Önceki video">‹</button><b><span id="mname"></span><small id="msaat"></small></b><button id="mn" aria-label="Sonraki video">›</button></div><button id="wshow2">Menü</button><button id="mmap">Harita</button><button class="go" id="wrand2">Rastgele şehir</button></div><button id="wshow">Menü</button>
 <div id="hrt" role="dialog" aria-label="Haritadan şehir seç" hidden><div id="hust"><p id="hbilgi" aria-live="polite"></p><button id="hkapat" aria-label="Haritayı kapat">Kapat</button></div><svg id="hsvg" role="img" aria-label="Dünya haritası. Şehirler menüdeki listede de var."></svg><div id="hkita" class="row"></div></div>
 <aside>
 <div class="row between"><p><b id="mad">Dünya</b><span id="malt"></span></p><button id="whide">Menüyü gizle</button></div>
 <div class="row between"><h1 id="wname"></h1><span class="tour"><button id="wprev" aria-label="Önceki tur">‹</button><span id="wtour"></span><button id="wnext" aria-label="Sonraki tur">›</button></span></div>
 <p id="wsaat"></p>
+<p id="fact">F tam ekran, M ses, boşluk durdur</p>
 <div class="two2"><button id="wrand">Rastgele şehir</button><button id="wshare">Bunu paylaş</button></div>
 <div><label class="sw"><input type="checkbox" id="ts">Ses</label><label class="sw"><input type="checkbox" id="tn">Gündüz / Gece</label><label class="sw"><input type="checkbox" id="te">Amerikan mahalleleri</label></div>
-<div class="two2"><button id="wmap">Harita</button><button id="wkl" aria-pressed="false">Kaydettiklerin</button></div>
-<select id="wkt" aria-label="Kıta seç"></select>
-<input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara">
+<div class="two2"><button id="wmap">Harita</button><button id="wk2" aria-pressed="false">Kaydet</button></div><button id="wkl" aria-pressed="false">Kaydettiklerin</button>
+<div class="ara"><select id="wkt" aria-label="Kıta seç"></select>
+<input type="text" id="wfind" placeholder="Şehir ara" aria-label="Şehir ara"></div>
 <div id="cities" aria-label="Şehirler"></div>
-<div class="fact" id="fact"><b>Klavye</b><p>Oklar sıradaki video, boşluk durdur, M ses, F tam ekran.</p></div>
 <p><a id="wby"></a><br><a id="whava" href="https://open-meteo.com/" target="_blank" rel="noopener" hidden>Hava: Open-Meteo</a><span id="wq"></span></p>
 </aside></div></div>
 <div class="room" id="r-yer" hidden><div id="shot"><div class="pics"></div><button id="pv" aria-label="Önceki fotoğraf">Önceki</button><button id="nt" aria-label="Sonraki fotoğraf">Sonraki</button></div>
@@ -122,4 +124,4 @@ body.full nav,body.full #world aside,body.full #mbar,body.full #world.hide #wsho
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
 <script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=894567f8"></script>
 <script defer src="harita.js?v=504621f6"></script>
-<script src="app.js?v=415cc244"></script></body></html>
+<script src="app.js?v=1d917896"></script></body></html>

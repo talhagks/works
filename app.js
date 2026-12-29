@@ -175,7 +175,7 @@ let kl=false;const YER={};
 for(const [k,x] of CITIES)for(const nt of [0,1])(nt?x.night:x.day).forEach(([id],wi)=>YER[id]??=[x.n,{ev:0,wc:k,nt,wi,kt:''}]);
 for(const m in MOD)for(const k in MOD[m].v)MOD[m].v[k].v.forEach(([id,,,y],wi)=>YER[id]??=[(m==='mah'?'Mahalle: ':'')+[MOD[m].v[k].n,y].filter(Boolean).join(', '),{ev:m,ek:k,wi}]);
 const kayit=()=>list('v').filter(([,v])=>YER[v.v]);
-const kayitDur=()=>{const on=list('v').some(([,v])=>v.v===cur().id);$('vk').textContent=on?'Kaydedildi':'Kaydet';$('vk').setAttribute('aria-pressed',on);const n=kayit().length;$('wkl').textContent=kl?'Bütün listeye dön':`Kaydettiklerin (${n})`;$('wkl').setAttribute('aria-pressed',kl)};
+const kayitDur=()=>{const on=list('v').some(([,v])=>v.v===cur().id);for(const i of ['vk','wk2']){$(i).textContent=on?'Kaydedildi':'Kaydet';$(i).setAttribute('aria-pressed',on)}const n=kayit().length;$('wkl').textContent=kl?'Bütün listeye dön':`Kaydettiklerin (${n})`;$('wkl').setAttribute('aria-pressed',kl)};
 function cur(){
   if(W.ev){if(!MOD[W.ev])W.ev='mah';const M=MOD[W.ev].v;if(!M[W.ek])W.ek=Object.keys(M)[0];const E=M[W.ek],L=E.v,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec,c]=L[i];return{n:E.n,c:c||(W.ev==='mah'?'ABD':''),id,by,sec,i,len:L.length}}
   if(!WALKS[W.wc])W.wc=pick(CITIES.map(x=>x[0]));
@@ -192,14 +192,13 @@ function saatYaz(){const K=!W.ev&&KONUM[W.wc],h=K&&hava[W.wc],t=K?'Orada saat '+
 async function havaAl(){const k=W.wc,K=!W.ev&&KONUM[k];saatYaz();if(!K||boxed||Date.now()-(hava[k]?.at||0)<9e5)return;hava[k]={...hava[k],at:Date.now()};
   try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${K[0]}&longitude=${K[1]}&current=temperature_2m,weather_code`)).json(),t=Math.round(j.current.temperature_2m);if(Number.isFinite(t)){hava[k]={at:Date.now(),t,d:HAVA(j.current.weather_code)};saatYaz()}}catch{}}
 setInterval(()=>{if(!$('r-yuru').hidden)havaAl()},2e4);
-const HIZ=[1,1.5,2,.5];let hiz=1;const hizYaz=()=>{const t=String(hiz).replace('.',',')+'x';$('vh').textContent=t;$('vh').setAttribute('aria-label','Hız '+t)};
 let oyn=true;const oynat=o=>{oyn=o;$('vd').textContent=o?'Durdur':'Oynat'},sesYaz=()=>{$('ts').checked=sound;$('vs').textContent=sound?'Sesi kapat':'Sesi aç'};
 function walk(){
   const v=cur(),at=W.ev&&W.ev!=='tren'?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
   if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu videoyu YouTube'da aç</a></p></div></div>`;
   else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0${v.sec?`&loop=1&playlist=${v.id}`:''}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1${at?'&start='+at:''}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
-    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(hiz!==1&&v.sec)setTimeout(()=>cmd('setPlaybackRate',[hiz]),900);if(sound)setTimeout(()=>cmd('unMute'),900)};const y=document.createElement('p');y.id='yuk';y.textContent=v.n+' açılıyor…';$('stage').replaceChildren(y,f);fit()}
-  oynat(true);sesYaz();hizYaz();havaAl();$('vh').hidden=boxed||!v.sec;$('mname').textContent=[v.n,v.c].filter(Boolean).join(', ');document.title=$('mname').textContent+' · Boşver';
+    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};const y=document.createElement('p');y.id='yuk';y.textContent=v.n+' açılıyor…';$('stage').replaceChildren(y,f);fit()}
+  oynat(true);sesYaz();havaAl();$('mname').textContent=[v.n,v.c].filter(Boolean).join(', ');document.title=$('mname').textContent+' · Boşver';
   $('wname').textContent=[v.n,v.c].filter(Boolean).join(', ');$('wtour').textContent=`${v.sec?'Tur':'Kamera'} ${v.i+1} / ${v.len}`;$('wby').textContent='Video kaynağı: '+v.by;$('wby').href=url;$('wq').textContent='';
   $('ts').checked=sound;$('tn').checked=!!W.nt&&!W.ev;$('te').checked=W.ev==='mah';
   const M=MOD[W.ev],s=!M||W.ev==='mah';$('mad').textContent=M?M.ad:'Dünya';$('malt').textContent=M?M.alt:CITIES.length+' şehirde yürü';$('wrand').textContent=$('wrand2').textContent=M?M.ras:'Rastgele şehir';
@@ -212,7 +211,7 @@ function cities(){
   pool().filter(([,x])=>`${x.n} ${x.c} ${kita(x.c)}`.toLocaleLowerCase('tr').includes(q)).forEach(([k,x])=>(g[kita(x.c)]??=[]).push(`<button data-c="${k}" aria-pressed="${k===W.wc}">${x.n}, ${x.c}</button>`));
   $('cities').innerHTML=[...Object.keys(KITA),'Diğer'].filter(k=>g[k]).map(k=>`<h3>${k}</h3>${g[k].join('')}`).join('')||'<p class="soft">Böyle bir yer yok.</p>';
   const on=$('cities').querySelector('[aria-pressed=true]');if(on)$('cities').scrollTop=Math.max(0,on.offsetTop-$('cities').clientHeight/3)}
-$('vk').onclick=()=>{const v=cur(),f=list('v').find(([,x])=>x.v===v.id);if(f){put(f[0],null);toast('Kayıttan çıktı.',()=>{put(f[0],f[1]);cities()})}else{put(nid('v'),{k:'v',at:Date.now(),v:v.id});toast('Kaydedildi. Menüde "Kaydettiklerin" altında.')}cities()};
+$('vk').onclick=$('wk2').onclick=()=>{const v=cur(),f=list('v').find(([,x])=>x.v===v.id);if(f){put(f[0],null);toast('Kayıttan çıktı.',()=>{put(f[0],f[1]);cities()})}else{put(nid('v'),{k:'v',at:Date.now(),v:v.id});toast('Kaydedildi. Menüde "Kaydettiklerin" altında.')}cities()};
 $('wkl').onclick=()=>{kl=!kl;cities()};
 const pickWalk=o=>{Object.assign(W,o);draft();walk()};
 $('cities').onclick=e=>{const f=e.target.dataset.f;if(f){Object.assign(W,YER[f][1]);draft();$('world').classList.remove('open');return go(KANAL[W.ev]?W.ev:'dunya')}const c=e.target.dataset.c;if(c===undefined)return;pickWalk(W.ev?{ek:c,wi:0}:{wc:c,wi:0});$('world').classList.remove('open')};
@@ -225,8 +224,9 @@ $('wrand').onclick=$('wrand2').onclick=()=>pickWalk(W.ev?evRast():{wc:pick(pool(
 $('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,ev:0,wi:0});
 $('te').onchange=e=>pickWalk({ev:e.target.checked?'mah':0,kt:'',wi:0});
 const sesTog=()=>{sound=!sound;cmd(sound?'unMute':'mute');sesYaz()};$('ts').onchange=$('vs').onclick=sesTog;
-$('vh').onclick=()=>{hiz=HIZ[(HIZ.indexOf(hiz)+1)%HIZ.length];cmd('setPlaybackRate',[hiz]);hizYaz()};
 $('vd').onclick=()=>{cmd(oyn?'pauseVideo':'playVideo');oynat(!oyn)};
+/* videoya tıklayınca klavye YouTube'a geçmesin, F ve M çalışmaya devam etsin */
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName==='IFRAME'){f.blur();window.focus()}},250));
 $('mp').onclick=$('vp').onclick=()=>$('wprev').click();$('mn').onclick=$('vn').onclick=()=>$('wnext').click();
 $('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open');cities()};
 /* harita: 1000 birim genişlik, 78. enlem üst kenar. V görünen alan [x,y,genişlik] */
