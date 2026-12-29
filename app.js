@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),KEY='bosver';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('tr-TR');
 const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
-const ROOMS=[['guc','Motivasyon'],['hayaller','Hayaller'],['muzik','Müzik'],['yazi','Yazı']],PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
+const ROOMS=[['amerika','Amerika'],['guc','Motivasyon'],['hayaller','Hayaller'],['yazi','Yazı']],PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 const QS=['Çocukken en sevdiğin yer neresiydi? Orayı kokusuyla anlat.','Bugün gördüğün en sıradan şeyi ilginçmiş gibi anlat.','Bir günlüğüne görünmez olsan nereye giderdin?','Şehrine hiç gelmemiş birine onu üç cümlede anlat.','Seni en son ne çok güldürdü?','Beş yıl sonraki sana kısa bir not bırak.','Otobüste yanında oturan yabancının hayatını uydur.','Kendi dükkânın olsa ne satardın, adı ne olurdu?','Unutamadığın bir yemeği anlat.','Bir ada senin olsa ilk üç kuralın ne olurdu?','Evindeki bir eşya konuşabilse senin hakkında ne derdi?','Kimsenin bilmediği küçük bir başarın ne?','Bir hikâye şöyle başlıyor: "Kapıyı açtığımda deniz oradaydı." Devam et.','Yağmur olmasa dünya nasıl olurdu?','Hangi yaşına bir günlüğüne dönmek isterdin, neden?','Son zamanlarda fikrini değiştirdiğin bir konu var mı?','Bir şarkıyı hiç duymamış birine sözcüklerle anlat.','Gece üçte şehirde kim uyanık, ne yapıyor?','Yarını güzel yapacak tek bir şey seç.','İki düşman bir asansörde kalıyor. İlk cümle ne?'];
 // [büyük yazı, başlık, hikâye, zemin, yazı rengi]
 const STORY=[
@@ -20,8 +20,8 @@ const STORY=[
 const DREAMS=['Bir enstrümanda tek bir şarkıyı baştan sona çal','Gece çadırda yıldızların altında uyu','Tek başına başka bir şehre git','Bir dağın zirvesine çık','Kendi paramla bir yolculuk yap','Yabancı bir dilde sohbet et'],SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
 
 /* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı.
-   k: s müzik, y yazı, v uçuş, r hayal, j 30 günlük söz (c, h, m eski sürümden kalan kayıtlar) */
-let items={},dirty={},W={text:'',q:'',wid:'',grid:{},bpm:110,sid:'',nr:'',nj:'',st:0},col=null,ready=!window.claude?.use;
+   k: y yazı, v uçuş, r hayal, j 30 günlük söz, u Amerika planı (s, c, h, m eski sürümlerden kalan kayıtlar) */
+let items={},dirty={},W={text:'',q:'',wid:'',nr:'',nj:'',st:0},col=null,ready=!window.claude?.use;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[KEY+k]||'null');localStorage[KEY+k]=JSON.stringify(v);return true}catch{return null}};
 items=ls('i')||{};dirty=ls('d')||{};
 const say=t=>$('where').textContent=t,draft=()=>ls('w',W);
@@ -37,9 +37,9 @@ let tt;function toast(t,undo){const e=$('toast');e.hidden=false;e.firstChild.tex
 const list=k=>Object.entries(items).filter(([,v])=>v.k===k).sort((a,b)=>b[1].at-a[1].at);
 
 /* dünya */
-let place=null,phase='o',goTo=null,n=0;
-const seen=()=>new Set(list('v').map(([,v])=>v.p)),here=()=>PL[list('v')[0]?.[1].p]||PL.istanbul;
-const card=(p,cls='')=>`<button class="card ${cls}" data-p="${p.id}">${draw(p.id,p.th,'c'+n++)}<b>${p.n}</b></button>`;
+let place=null,shot=0,goTo=null;
+const seen=()=>new Set(list('v').map(([,v])=>v.p).filter(p=>PL[p])),here=()=>PL[list('v')[0]?.[1].p]||PL.istanbul;
+const card=(p,cls='')=>`<button class="card ${cls}" data-p="${p.id}"><img src="img/${p.id}-s.jpg" alt="" loading="lazy"><b>${p.n}</b></button>`;
 $('strip').innerHTML=PLACES.map(p=>card(p)).join('');
 const webgl=Globe.init($('globe'),PLACES,fly);Globe.look(here());
 function fly(id){
@@ -58,17 +58,49 @@ function pass(){
   const k=[...s].sort().join()+'|';if(k!==passKey){passKey=k;$('pass').innerHTML=PLACES.map(p=>card(p,s.has(p.id)?'':'no')).join('')}}
 
 /* yer */
-const PHN=[['s','Sabah'],['o','Öğle'],['b','Gün batımı'],['n','Gece']];
 const hour=z=>{try{return new Date().toLocaleTimeString('tr-TR',{timeZone:z,hour:'2-digit',minute:'2-digit'})}catch{return''}};
-function scene(ph){phase=ph;$('shot').innerHTML=draw(place.id,ph,'s'+n++);$('ptext').textContent=place.t[PHN.findIndex(x=>x[0]===ph)];$('phs').innerHTML=PHN.map(([k,l])=>`<button data-v="${k}" aria-pressed="${k===ph}">${l}</button>`).join('')}
-$('phs').onclick=e=>{const v=e.target.dataset.v;if(v){scene(v);$('phs').querySelector('[aria-pressed=true]').focus()}};
+const pics=()=>PHOTOS[place.id];
+function scene(i){const L=pics();shot=(i+L.length)%L.length;const f=L[shot],im=new Image();im.alt=f.t;im.src='img/'+f.f;$('shot').querySelector('.pics').replaceChildren(im);$('ptext').textContent=f.t;$('cred').textContent=`Fotoğraf: ${f.a}, ${f.l}`;$('cred').href=f.u;
+  $('phs').hidden=$('pv').hidden=$('nt').hidden=L.length<2;$('phs').innerHTML=L.map((x,k)=>`<button class="th" data-v="${k}" aria-label="${k+1}. fotoğraf" aria-pressed="${k===shot}"><img src="img/${x.f}" alt=""></button>`).join('');new Image().src='img/'+L[(shot+1)%L.length].f}
+$('phs').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!==undefined){scene(+v);$('phs').querySelector('[aria-pressed=true]').focus()}};
+$('pv').onclick=()=>scene(shot-1);$('nt').onclick=()=>scene(shot+1);
+addEventListener('keydown',e=>{if($('r-yer').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')scene(shot+1);if(e.key==='ArrowLeft')scene(shot-1)});
 const info=()=>{if(place)$('pinfo').textContent=`${place.c}, orada saat ${hour(place.z)}`};setInterval(info,2e4);
-function open(p){place=p;const h=parseInt(hour(p.z))||12;$('pname').textContent=p.n;info();scene(h<5||h>=20?'n':h<10?'s':h<17?'o':'b');wantState();air()}
+function open(p){place=p;$('pname').textContent=p.n;info();scene(0);wantState();air()}
 let snd=false;const air=()=>{const a=snd&&place&&!$('r-yer').hidden;ses(1,a?place.w*.55:0);ses(2,a?place.wi*.6:0);[1,2].forEach(i=>$('a'+i).value=a?place[i===1?'w':'wi']*57:0)};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);air()};
 const wish=()=>place&&list('r').find(([,v])=>v.p===place.id),wantState=()=>{const w=!!wish();$('want').textContent=w?'Hayallerinde':'Bir gün gerçekten gideceğim';$('want').setAttribute('aria-pressed',w)};
 $('want').onclick=()=>{const w=wish();if(w){put(w[0],null);toast('Hayallerinden çıkarıldı.',()=>put(w[0],w[1]))}else{put(nid('r'),{k:'r',at:Date.now(),t:place.n+' yolculuğu',p:place.id,s:'',ok:0});toast('Hayallerine eklendi.')}wantState()};
 $('card').onclick=()=>{if(W.text.trim()&&!W.q.startsWith(place.n))toast('Yarım kalan yazın duruyor, kartpostal onun yerine başlamadı.');else{W.q=place.n+' kartpostalı: kime yazıyorsun, ne görüyorsun?';write();draft()}go('yazi')};
+
+/* Amerika: seçilen şehir ve yol haritası tek belgede ('amerika') */
+const CITY={
+newyork:['Hiç uyumayan, her dilin konuşulduğu şehir. Araban olmadan yaşayabilirsin.',['Köşedeki dükkândan peynirli yumurtalı bagel alıyorsun, metroya iniyorsun.','Bryant Park\'ta öğle yemeği. Yan masada dört ayrı dil konuşuluyor.','Brooklyn\'e yürüyerek dönüyorsun, köprüden şehir tek tek yanıyor.','Gece on birde canın pizza çekiyor. Açık yer bulmak iki dakika sürüyor.']],
+losangeles:['Yıl boyu güneş, okyanus ve dağ aynı gün içinde. Araba şart.',['Kapıyı açıyorsun, aralık ayında tişört havası.','Taco kamyonunun önünde sıradasın, gölge ararken palmiyeye yaslanıyorsun.','Santa Monica\'da güneş okyanusa iniyor, iskelede dönme dolap yanıyor.','Griffith tepesinden bakıyorsun, ışıklar ufka kadar gidiyor.']],
+sanfrancisco:['Teknoloji şirketleri, sis ve dik yokuşlar. Çok güzel, çok pahalı.',['Sis Golden Gate\'i yutmuş, sadece kulelerin ucu görünüyor.','Kampüste laptoplar açık, birileri dünyayı değiştirecek uygulamayı anlatıyor.','Dolores Park\'ta çimdesin, şehir ayağının altında.','Yazın bile akşam mont giyiyorsun. Buraya alışmanın ilk işareti bu.']],
+miami:['Sıcak deniz, renkli binalar, her yerde İspanyolca.',['İşten önce yüzüyorsun. Su ılık.','Little Havana\'da ayaküstü bir Küba kahvesi içiyorsun.','Beş dakikalık yağmur bitti, gökyüzü pembe.','Ocean Drive\'da neonlar yandı, müzik sokağa taşıyor.']],
+chicago:['Dev gökdelenler, deniz gibi bir göl, sert kış. New York\'tan daha ucuz.',['Göl kıyısında koşuyorsun, karşı kıyı görünmüyor.','Trenler binaların arasından, başının üstünden geçiyor.','Nehir kenarında gökdelenler altın rengine dönüyor.','Derin tavada pişmiş pizzayı çatalla yiyorsun. Buna pizza denir mi, tartışma bitmiyor.']],
+seattle:['Orman, dağ ve kahve. Kışın sık sık ince ince yağar.',['Kahven elinde Pike Place\'e giriyorsun, balıkçılar balık fırlatıyor.','Bulut açıldı, ufukta bir anda Rainier Dağı.','Feribotla adaya geçiyorsun, şehir arkanda küçülüyor.','Yağmur camda. Küçük bir kulüpte tanımadığın bir grup çalıyor.']]};
+const WAYS=[['Okul','Bir üniversite ya da dil okulu seni kabul eder, öğrenci vizesine (F-1) başvurursun.'],['İş','Amerika\'daki bir işveren senin için başvuru yapar. En bilinen çalışma vizesi H-1B.'],['Yaz işi','Üniversite öğrencisiysen Work and Travel ile yazın çalışıp gezebilirsin (J-1). Denemek için iyi bir yol.'],['Green Card çekilişi','Açıldığı yıllarda resmi başvurusu internetten yapılır, çok az kişi kazanır. O yıl açık mı, resmi siteden bak.']];
+const STEPS=['Şehrini seç','Nasıl gideceğine karar ver','Pasaportunu çıkar ya da yenile','İlk ay için gereken parayı hesapla','Orada yaşayan biriyle konuş','Filmleri Türkçe altyazısız izlemeye başla','Bir kez gezmeye git, yerinde gör'];
+const plan=()=>items.amerika||{k:'u',at:0,city:'',done:{},own:[]};
+const setPlan=o=>put('amerika',{...plan(),at:Date.now(),...o});
+function usa(){
+  const p=plan(),c=CITY[p.city]?p.city:'',x=PL[c||'newyork'],km=Globe.km(PL.istanbul,x);
+  $('uh').textContent=c?`${x.n}, orada saat ${hour(x.z)}. İstanbul'dan ${num(km)} km uzakta.`:'Önce şehrini seç. Fikrini istediğin zaman değiştirebilirsin.';
+  const im=$('ui');if(im.dataset.c!==x.id){im.dataset.c=x.id;im.src='img/'+PHOTOS[x.id][0].f;const f=PHOTOS[x.id][0];$('uc').textContent=`Fotoğraf: ${f.a}, ${f.l}`;$('uc').href=f.u}
+  $('ut').textContent=c?`Bir gün ${x.n}`:'Amerika\'da yaşamak';
+  $('ucity').innerHTML=Object.keys(CITY).map(k=>`<article><button class="card" data-c="${k}" aria-pressed="${k===c}"><img src="img/${k}-s.jpg" alt="" loading="lazy"><b>${PL[k].n}</b></button><p>${CITY[k][0]}</p><a href="#${k}">Fotoğraflarına bak</a></article>`).join('');
+  $('uday').hidden=!c;if(c)$('uday').innerHTML=`<h2>${x.n} şehrinde sıradan bir gün</h2><ol>${CITY[c][1].map((t,i)=>`<li><b>${['Sabah','Öğle','Akşam','Gece'][i]}</b><p>${t}</p></li>`).join('')}</ol>`;
+  const all=[...STEPS,...(p.own||[])],dn=p.done||{},k=all.filter(t=>dn[t]||(t===STEPS[0]&&c)).length;
+  $('uk').textContent=`${all.length} adımdan ${k} tanesi tamam.`;$('ub').style.width=k/all.length*100+'%';
+  if(!($('ul').contains(document.activeElement)&&document.activeElement.type==='text'))$('ul').innerHTML=all.map((t,i)=>`<li><label><input type="checkbox" data-t="${esc(t)}" ${dn[t]||(i===0&&c)?'checked':''} ${i===0?'disabled':''}><span>${esc(t)}</span></label>${i>=STEPS.length?`<button data-x="${esc(t)}">Sil</button>`:''}</li>`).join('')}
+$('ucity').onclick=e=>{const c=e.target.closest('.card')?.dataset.c;if(c){setPlan({city:c});$('ucity').querySelector('[aria-pressed=true]').focus()}};
+$('ul').onchange=e=>{const t=e.target.dataset.t,d={...plan().done};e.target.checked?d[t]=1:delete d[t];setPlan({done:d})};
+$('ul').onclick=e=>{const t=e.target.dataset?.x;if(t){const o=plan();setPlan({own:o.own.filter(y=>y!==t)});toast('Silindi.',()=>put('amerika',o))}};
+$('addU').onsubmit=e=>{e.preventDefault();const t=$('newU').value.trim(),o=plan();if(t&&![...STEPS,...(o.own||[])].includes(t))setPlan({own:[...(o.own||[]),t]});$('newU').value=W.nu='';draft()};
+$('newU').oninput=e=>{W.nu=e.target.value;draft()};
+$('uw').innerHTML=WAYS.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
 
 /* motivasyon */
 let nk='';const ink=()=>document.querySelector('nav').style.color=$('r-guc').hidden?'':nk;
@@ -96,41 +128,23 @@ $('rs').onclick=e=>{if(e.target.dataset.s)dream(e.target.dataset.s)};
 $('rl').onchange=e=>{const id=e.target.closest('.dream').dataset.id,v=items[id];if(!v)return;if(e.target.type==='checkbox'){put(id,{...v,ok:e.target.checked?1:0});if(e.target.checked)toast('Bir hayal gerçek oldu.')}else put(id,{...v,s:e.target.value})};
 $('rl').onclick=e=>{if(e.target.dataset?.a!=='del')return;const id=e.target.closest('.dream').dataset.id,v=items[id];put(id,null);toast('Silindi.',()=>put(id,v))};
 
-/* yapılanlar: müzik, yazı ve eski sürümden çizimler */
+/* yapılanlar: yazı, kartpostal ve eski sürümden çizimler */
 const strokes=v=>{try{return JSON.parse(v.d)}catch{return[]}};
 function line(g,s,from=0){g.strokeStyle=s.c;g.lineWidth=s.w;g.lineCap=g.lineJoin='round';const p=s.p,rot=s.m>2?s.m/2:1;
   for(let a=0;a<rot;a++)for(const f of s.m>1?[1,-1]:[1]){g.save();g.translate(500,500);g.rotate(a*2*Math.PI/rot);g.scale(f,1);g.beginPath();g.moveTo(p[from]-500,p[from+1]-500);if(p.length<=from+2)g.lineTo(p[from]-499.9,p[from+1]-500);for(let i=from+2;i<p.length;i+=2)g.lineTo(p[i]-500,p[i+1]-500);g.stroke();g.restore()}}
 const paint=(g,st,k=1)=>{g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,1000,1000);st.forEach(s=>line(g,s))};
 
 function made(){
-  const L=Object.entries(items).filter(([,v])=>'scy'.includes(v.k)).sort((a,b)=>b[1].at-a[1].at);$('none').hidden=L.length>0;
-  $('made').innerHTML=L.map(([id,v])=>`<article data-id="${esc(id)}">${v.k==='c'?'<canvas width="300" height="300"></canvas>':v.k==='s'?`<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">${Object.keys(v.g||{}).map(c=>{const[r,x]=c.split('-').map(Number);return `<rect x="${x*10+1}" y="${r*10+1}" width="8" height="8" rx="2" fill="${COLS[r]}"/>`}).join('')}</svg>`:`<p><b>${esc(v.q)}</b><br>${esc(v.t)}</p>`}<span class="soft">${v.k==='c'?'Çizim':v.k==='s'?'Müzik':'Yazı'}, ${new Date(v.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</span><div class="row">${v.k==='c'?'':'<button data-a="open">Aç</button>'}<button data-a="del">Sil</button></div></article>`).join('');
+  const L=Object.entries(items).filter(([,v])=>'cy'.includes(v.k)).sort((a,b)=>b[1].at-a[1].at);$('none').hidden=L.length>0;
+  $('made').innerHTML=L.map(([id,v])=>`<article data-id="${esc(id)}">${v.k==='c'?'<canvas width="300" height="300"></canvas>':`<p><b>${esc(v.q)}</b><br>${esc(v.t)}</p>`}<span class="soft">${v.k==='c'?'Çizim':'Yazı'}, ${new Date(v.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</span><div class="row">${v.k==='c'?'':'<button data-a="open">Aç</button>'}<button data-a="del">Sil</button></div></article>`).join('');
   $('made').querySelectorAll('canvas').forEach(c=>paint(c.getContext('2d'),strokes(items[c.closest('article').dataset.id]),.3))}
 $('made').onclick=e=>{const a=e.target.dataset?.a,id=e.target.closest('article')?.dataset.id,v=items[id];if(!v||!a)return;
   if(a==='del'){put(id,null);return toast('Silindi.',()=>put(id,v))}
-  if(v.k==='s'){W.grid={...v.g};W.bpm=v.b;W.sid=id;grid();go('muzik')}if(v.k==='y'){W.text=v.t;W.q=v.q;W.wid=id;write();go('yazi')}draft();scrollTo(0,0)};
+  if(v.k==='y'){W.text=v.t;W.q=v.q;W.wid=id;write();go('yazi')}draft();scrollTo(0,0)};
 
-/* müzik */
+/* ses */
 let ac;const audio=()=>{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();return ac};
-const NOTES=[['Do',523.25],['La',440],['Sol',392],['Mi',329.63],['Re',293.66],['Do',261.63],['La',220],['Sol',196],['Zil',0],['Davul',0]];
-const COLS=['#ff8a70','#f7a14f','#ffd45e','#b9dc5a','#8ccf5f','#5fcf9f','#6cc5d4','#8fb0f0','#f4f7e8','#f5a3b5'];
 let nb;const noise=()=>{if(!nb){nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=ac.createBufferSource();s.buffer=nb;s.loop=true;return s};
-function hit(r,t){const g=ac.createGain();g.connect(ac.destination);
-  const env=(v,l)=>{g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l)};
-  if(r===8){const n=noise(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;n.connect(f).connect(g);env(.13,.06);n.start(t);n.stop(t+.07)}
-  else{const o=ac.createOscillator();o.connect(g);if(r===9){o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);env(.6,.28)}else{o.type='triangle';o.frequency.value=NOTES[r][1];env(.2,.55)}o.start(t);o.stop(t+.6)}}
-let cells=[];
-function grid(){$('grid').innerHTML=NOTES.map(([n],r)=>`<span>${n}</span>`+[...Array(16)].map((_,c)=>`<button data-c="${r}-${c}" class="${c%4?'':'q'} ${W.grid[r+'-'+c]?'on':''}" style="--c:${COLS[r]}" aria-label="${n}, vuruş ${c+1}" aria-pressed="${!!W.grid[r+'-'+c]}"></button>`).join('')).join('');cells=[...$('grid').querySelectorAll('button')];$('bpm').value=W.bpm;$('bpmv').textContent=W.bpm}
-$('grid').onclick=e=>{const c=e.target.dataset?.c;if(!c)return;W.grid[c]?delete W.grid[c]:W.grid[c]=1;e.target.classList.toggle('on',!!W.grid[c]);e.target.setAttribute('aria-pressed',!!W.grid[c]);draft();if(W.grid[c]&&!pt){audio();hit(+c.split('-')[0],ac.currentTime+.01)}};
-let pt=0,ps=0,pn=0;
-function stop(){clearInterval(pt);pt=0;$('play').textContent='Çal';cells.forEach(b=>b.classList.remove('now'))}
-$('play').onclick=()=>{if(pt)return stop();audio();ps=0;pn=ac.currentTime+.06;$('play').textContent='Durdur';
-  pt=setInterval(()=>{if(pn<ac.currentTime-.3)pn=ac.currentTime+.05;while(pn<ac.currentTime+.12){for(let r=0;r<10;r++)if(W.grid[r+'-'+ps])hit(r,pn);const c=ps;setTimeout(()=>{if(pt)cells.forEach((b,i)=>b.classList.toggle('now',i%16===c))},Math.max(0,(pn-ac.currentTime)*1000));ps=(ps+1)%16;pn+=15/W.bpm}},25)};
-const swap=(g,t)=>{const o=W.grid,s=W.sid;W.grid=g;W.sid='';grid();draft();toast(t,()=>{W.grid=o;W.sid=s;grid();draft()})};
-$('rnd').onclick=()=>{const g={};let r=4;for(let c=0;c<16;c++){if(Math.random()<.62){r=Math.max(0,Math.min(7,r+Math.floor(Math.random()*5)-2));g[r+'-'+c]=1}if(c%4===0)g['9-'+c]=1;if(c%4===2)g['8-'+c]=1}swap(g,'Yeni bir ezgi geldi.')};
-$('mclr').onclick=()=>swap({},'Temizlendi.');
-$('bpm').oninput=e=>{W.bpm=+e.target.value;$('bpmv').textContent=W.bpm;draft()};
-$('msave').onclick=()=>{if(!Object.keys(W.grid).length)return toast('Önce birkaç kutuya bas.');const n=!items[W.sid];if(n)W.sid=nid('s');put(W.sid,{k:'s',at:items[W.sid]?.at||Date.now(),g:{...W.grid},b:W.bpm});draft();toast(n?'Kaydedildi.':'Değişiklik kaydedildi.')};
 
 /* yazı */
 const wcount=()=>{const n=W.text.trim().split(/\s+/).filter(Boolean).length;$('wc').textContent=n?`${n} kelime`:''};
@@ -152,21 +166,20 @@ function ses(i,v){if(!v&&!on[i])return;audio();
 
 
 /* sayfalar */
-function render(){pass();soz();dreams();made();wantState()}
+function render(){pass();usa();soz();dreams();made();wantState()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
   const h=location.hash.slice(1),r=PL[h]?'yer':ROOMS.some(x=>x[0]===h)?h:'dunya';
   if(Globe.flying()&&r!=='dunya'){Globe.end();return}
-  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=!(r==='muzik'||r==='yazi');$('mades').hidden=!(r==='muzik'||r==='yazi');
-  ink();$('toast').hidden=true;Globe.show(r==='dunya');if(r!=='muzik'&&pt)stop();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
+  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);$('snds').hidden=$('mades').hidden=r!=='yazi';
+  ink();$('toast').hidden=true;Globe.show(r==='dunya');if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
   $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'?'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0);
   if(r==='dunya'){Globe.look(here());if(goTo){const g=goTo;goTo=null;setTimeout(()=>fly(g),350)}}}
 $('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
 
 function start(d){
   Object.assign(W,ls('w')||{},d?.W||{});if(!Array.isArray(W.st))W.st=+W.st||0;else W.st=0;if(!d&&!ls('w'))W.st=Math.floor(Date.parse(key())/864e5);
-  if(!Object.keys(W.grid).length&&!W.sid)W.grid=Object.fromEntries('5-0 3-2 2-4 3-6 1-8 2-10 3-12 4-14 9-0 9-4 9-8 9-12 8-2 8-6 8-10 8-14'.split(' ').map(c=>[c,1]));
-  $('newR').value=W.nr||'';if(!webgl)$('say').children[0].textContent='Nereye gidelim?';story();grid();write();render();route()}
+  $('newR').value=W.nr||'';$('newU').value=W.nu||'';if(!webgl)$('say').children[0].textContent='Nereye gidelim?';story();write();render();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({W}));hot?.ready?hot.ready(start):start(hot?.data);
 if(!ready)(async()=>{
   const off=()=>{if(!ready){ready=true;say('Yalnızca bu tarayıcıda kayıtlı');render()}},tm=setTimeout(off,1e4);
