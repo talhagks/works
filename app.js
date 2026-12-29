@@ -198,6 +198,12 @@ $('tn').onchange=e=>pickWalk({nt:e.target.checked?1:0,ev:0,wi:0});
 $('te').onchange=e=>pickWalk({ev:e.target.checked?'mah':0,kt:'',wi:0});
 $('ts').onchange=e=>{sound=e.target.checked;cmd(sound?'unMute':'mute')};
 $('whide').onclick=()=>{$('world').classList.add('hide');$('world').classList.remove('open')};$('wshow').onclick=$('wshow2').onclick=()=>{$('world').classList.remove('hide');$('world').classList.add('open');cities()};
+/* tam ekran: iPhone sayfa öğesini tam ekran yapamaz, orada video bütün sayfayı kaplar */
+const full=on=>{document.body.classList.toggle('full',on);$('wfull').textContent=on?'Küçült':'Tam ekran';$('wfull').setAttribute('aria-pressed',on)};
+const fullTog=()=>{const on=!document.body.classList.contains('full');full(on);if(on)$('world').requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()};
+$('wfull').hidden=boxed;$('wfull').onclick=fullTog;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('walking')||boxed||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='f')fullTog();else if(e.key==='Escape'&&document.body.classList.contains('full')&&!document.fullscreenElement)full(false)});
 $('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.ev==='mah'?'e-'+W.ek:W.ev||'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
 addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
 
@@ -213,7 +219,7 @@ function route(){
   const y=/^([ye])-(.+)$/.exec(h);if(y&&y[1]==='e')Object.assign(W,{ev:'mah',ek:y[2],wi:0});else if(y&&WALKS[y[2]])Object.assign(W,{wc:y[2],ev:0,kt:'',wi:0});
   const ka=KANAL[h]?h:'';if(ka){if(W.ev!==ka)Object.assign(W,evRast(ka))}else if(KANAL[W.ev]&&!PL[h]&&h!=='amerika'&&h!=='sozler')Object.assign(W,{ev:0,wi:0});
   const r=PL[h]?'yer':!ka&&ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
-  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');
+  document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');if(r!=='yuru'&&document.body.classList.contains('full'))fullTog();
   ink();$('toast').hidden=true;if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
   $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?ka||'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
 $('nav').innerHTML='<a href="#dunya">Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);

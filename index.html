@@ -68,12 +68,13 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.chips{margin-block:14px 0}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:8px 10px 8px 20px;border-radius:99px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);font-weight:600;min-height:60px;box-shadow:0 8px 30px #0008}#toast span{padding-right:10px}#toast button{background:none;border-color:var(--night)}
 @media(max-width:820px){#ucity{grid-template-columns:repeat(2,minmax(0,1fr))}#ucity .card b{font-size:17px}#uday ol,.two{grid-template-columns:minmax(0,1fr)}#uday ol{gap:16px}#plc>div{grid-template-columns:minmax(0,1fr)}#ptext{min-height:0}#shot{height:56svh;min-height:330px}.card{width:138px;height:98px}.th{width:76px;height:54px}nav a{padding:10px 6px;font-size:14px}nav a:first-child{font-size:17px}nav a:not(:first-child){font-size:13px;padding:10px 5px}#days{gap:5px}}
+#wfull{position:absolute;z-index:2;top:12px;left:12px;background:#22272fd9;color:var(--ink);border-color:#ffffff40}body.full nav,body.full #world aside,body.full #mbar,body.full #world.hide #wshow{display:none}body.full #world{inset:0}body.full #wfull{opacity:.35}body.full #wfull:is(:hover,:focus-visible){opacity:1}
 @media(max-width:480px){#nav a:first-child{display:none}#nav{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){#shot img{animation:none}.card img{transition:none}}
 </style></head><body>
 <nav aria-label="Bölümler"><div id="nav"></div></nav>
 <main>
-<div class="room" id="r-yuru"><div id="world"><div id="stage"></div>
+<div class="room" id="r-yuru"><div id="world"><div id="stage"></div><button id="wfull" aria-pressed="false">Tam ekran</button>
 <div id="mbar"><button id="wshow2">Menü</button><button class="go" id="wrand2">Rastgele şehir</button></div><button id="wshow">Menü</button>
 <aside>
 <div class="row between"><p><b id="mad">Dünya</b><span id="malt"></span></p><button id="whide">Menüyü gizle</button></div>
@@ -106,4 +107,4 @@ figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-
 </main>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
 <script src="places.js?v=f5a9f0cc"></script><script src="photos.js?v=134e6cb7"></script><script src="walks.js?v=8d6c782a"></script>
-<script src="app.js?v=c2274898"></script></body></html>
+<script src="app.js?v=315ba69c"></script></body></html>
