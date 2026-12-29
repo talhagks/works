@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Boşver</title>
-<meta name="claude:search" content="Boşver: sosyal medya ve oyun yerine açılan Türkçe site. Gerçek uydu görüntülü dönen dünyada şehirden şehre uçulur, 24 yer gerçek fotoğraflarla gezilir, pasaport dolar. Amerika'da yaşama planı, Gerçek başarı hikâyeleri, 30 günlük söz, hayal listesi, yazı bölümü var. Koyu uzay zemini, büyük fotoğraflar. Sanal dünya turu ve motivasyon sitesi.">
+<meta name="claude:search" content="Boşver: sosyal medya ve oyun yerine açılan Türkçe site. Gerçek uydu görüntülü dönen dünyada şehirden şehre uçulur, 24 yer gerçek fotoğraflarla gezilir, pasaport dolar. Amerika'da yaşama planı, Gerçek başarı hikâyeleri, 30 günlük söz, hayal listesi, sözler ve yazı bölümleri var. Koyu uzay zemini, büyük fotoğraflar. Sanal dünya turu ve motivasyon sitesi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
@@ -47,10 +47,13 @@ nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-w
 #ucity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin-top:26px}#ucity .card{width:100%;height:clamp(130px,19vw,240px)}#ucity .card b{font-size:22px;color:var(--ink)}#ucity .card[aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}#ucity p{margin:12px 0 6px;font-size:16px}#ucity a{color:var(--soft);font-size:15px;display:inline-block;padding:8px 0}
 #uday ol{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#uday li{border-top:3px solid var(--red);padding-top:14px}#uday p{margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}#ul{list-style:none;padding:0;margin:18px 0}#ul li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1.5px solid var(--line)}#ul label{display:flex;gap:14px;align-items:center;min-height:56px;font-size:18px;cursor:pointer;overflow-wrap:anywhere}#uw>div{border-top:1.5px solid var(--line);padding:16px 0}#uw>div:first-child{margin-top:26px}#uw p{margin-top:4px;color:var(--soft)}
+#stops,#ufly{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:8px}#stops .card,#ufly .card{width:100%;height:130px}#stops .card b,#ufly .card b{color:var(--ink)}#stops [aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}#ufly{margin-top:22px}#ufly small{font-weight:400;font-size:13px}
+@media(max-width:500px){#stops,#ufly{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* güç */
-#story{min-height:min(720px,calc(100svh - 60px));margin-top:-60px;padding-top:90px;background:var(--c);color:var(--k);display:flex;flex-direction:column;transition:background .4s}#story>*{width:100%}
-#story .n{font-size:clamp(110px,30vw,400px);font-weight:900;font-stretch:125%;line-height:.8;letter-spacing:-.05em;margin-block:auto;white-space:nowrap}
-#story h2{margin-top:26px}#story p{font-size:clamp(18px,1.8vw,22px);max-width:62ch;margin:12px 0 22px max(0px,calc((100% - 1240px)/2))}#story button{border-color:var(--k);background:transparent}#story .fill{background:var(--k);color:var(--c)}#story :focus-visible{outline-color:var(--k)}
+#story{min-height:min(720px,calc(100svh - 60px));margin-top:-60px;padding-top:90px;background:var(--c);color:var(--k);display:flex;flex-direction:column;justify-content:center;gap:26px;transition:background .4s}#story>*{width:100%}
+figure{margin-block:0}blockquote{margin:0;font-size:clamp(38px,6.6vw,92px);font-weight:850;font-stretch:112%;line-height:1.08;text-wrap:balance}figcaption{font-size:clamp(19px,2vw,26px);margin-top:20px;font-weight:600}
+#story button{border-color:var(--k);background:transparent}#story .fill,#story [aria-pressed=true]{background:var(--k);color:var(--c)}#story :focus-visible{outline-color:var(--k)}
+#favs{list-style:none;padding:0;margin-top:18px}#favs li{border-top:1.5px solid var(--line);padding:16px 0;font-size:22px;font-weight:600}#favs span{display:block;font-size:15px;color:var(--soft);font-weight:400}
 #days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:20px auto 22px}#days i{aspect-ratio:1;border-radius:22%;background:#ffffff14;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--soft)}#days .y{background:var(--red);color:#1a0602}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.chips{margin-block:14px 0}
 .dream{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:18px 0;border-top:1.5px solid var(--line)}.dream b{font-size:clamp(20px,2.4vw,28px);line-height:1.15;overflow-wrap:anywhere}.dream.ok b{text-decoration:line-through;color:var(--soft)}
@@ -59,7 +62,7 @@ nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-w
 #amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:12px}#amb label{font-weight:650}
 #made{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:22px}#made article{background:var(--bg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}#made canvas,#made svg{width:100%;height:110px;object-fit:contain;display:block}#made p{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:8px 10px 8px 20px;border-radius:99px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);font-weight:600;min-height:60px;box-shadow:0 8px 30px #0008}#toast span{padding-right:10px}#toast button{background:none;border-color:var(--night)}
-@media(max-width:820px){#ucity{grid-template-columns:repeat(2,minmax(0,1fr))}#ucity .card b{font-size:17px}#uday ol,.two{grid-template-columns:minmax(0,1fr)}#uday ol{gap:16px}#plc>div{grid-template-columns:minmax(0,1fr)}#ptext{min-height:0}#shot{height:56svh;min-height:330px}#amb{grid-template-columns:repeat(2,minmax(0,1fr))}.dream{grid-template-columns:auto minmax(0,1fr) auto}.dream input[type=text]{grid-column:1/-1;grid-row:2}#say{padding-top:10px}#say p{margin:8px 0 14px;font-size:16px}#say h1{font-size:40px}#say .go{min-height:48px;font-size:17px;padding:9px 22px}.card{width:138px;height:98px}.th{width:76px;height:54px}nav a{padding:10px 6px;font-size:14px}nav a:first-child{font-size:17px}#story .n{font-size:35vw;margin-block:auto 0}#days{gap:5px}}
+@media(max-width:820px){#ucity{grid-template-columns:repeat(2,minmax(0,1fr))}#ucity .card b{font-size:17px}#uday ol,.two{grid-template-columns:minmax(0,1fr)}#uday ol{gap:16px}#plc>div{grid-template-columns:minmax(0,1fr)}#ptext{min-height:0}#shot{height:56svh;min-height:330px}#amb{grid-template-columns:repeat(2,minmax(0,1fr))}.dream{grid-template-columns:auto minmax(0,1fr) auto}.dream input[type=text]{grid-column:1/-1;grid-row:2}#say{padding-top:10px}#say p{margin:8px 0 14px;font-size:16px}#say h1{font-size:40px}#say .go{min-height:48px;font-size:17px;padding:9px 22px}.card{width:138px;height:98px}.th{width:76px;height:54px}nav a{padding:10px 6px;font-size:14px}nav a:first-child{font-size:17px}#days{gap:5px}}
 @media(prefers-reduced-motion:reduce){#shot img{animation:none}.card img{transition:none}}
 </style></head><body>
 <nav aria-label="Bölümler"><div id="nav"></div></nav>
@@ -73,15 +76,18 @@ nav a{flex:none;padding:10px 13px;border-radius:99px;text-decoration:none;font-w
 </div>
 <div class="room" id="r-yer" hidden><div id="shot"><div class="pics"></div><button id="pv" aria-label="Önceki fotoğraf">Önceki</button><button id="nt" aria-label="Sonraki fotoğraf">Sonraki</button></div>
 <section class="band" id="plc"><div><div><h1 id="pname"></h1><p class="soft" id="pinfo" style="font-size:19px;margin-top:10px"></p></div>
-<div><div class="row" id="phs"></div><p id="ptext" aria-live="polite"></p><p style="margin:-8px 0 18px;font-size:14px" class="soft"><a id="cred"></a></p><div class="row"><button class="go" id="nx">Sonraki durak</button><button id="want">Bir gün gerçekten gideceğim</button><button id="card">Kartpostal yaz</button><button id="snd" aria-pressed="false">Ortam sesi</button></div></div></div></section></div>
+<div><div class="row" id="phs"></div><p id="ptext" aria-live="polite"></p><p style="margin:-8px 0 18px;font-size:14px" class="soft"><a id="cred"></a></p><div class="row"><button class="go" id="nx">Başka yere uç</button><button id="want">Bir gün gerçekten gideceğim</button><button id="card">Kartpostal yaz</button><button id="snd" aria-pressed="false">Ortam sesi</button></div></div></div></section><section class="band up" id="tour" hidden><div class="head"><div><h2 id="th"></h2><p class="soft" id="tn"></p></div><button class="go" id="ns"></button></div><div id="stops"></div></section>
+</div>
 <div class="room" id="r-amerika" hidden>
 <section id="uhero"><img id="ui" alt=""><div><h1 id="ut"></h1><p id="uh"></p><a id="uc" class="cr"></a></div></section>
+<section class="band up"><h2>Amerika içinde gez</h2><p class="soft" style="margin-top:8px">Bir yere bas, uçak bulunduğun yerden oraya uçsun.</p><div id="ufly"></div></section>
 <section class="band"><h2>Hangi şehirde yaşardın?</h2><div id="ucity"></div></section>
 <section class="band up" id="uday" hidden></section>
 <section class="band"><div class="two"><div><h2>Yol haritan</h2><p class="soft" id="uk" style="margin-top:8px"></p><div class="bar"><i id="ub"></i></div><ul id="ul"></ul><form class="add" id="addU"><input type="text" id="newU" maxlength="120" aria-label="Kendi adımın" placeholder="Kendi adımını ekle" required><button>Ekle</button></form></div>
 <div><h2>Nasıl gidilir?</h2><div id="uw"></div><p class="soft" style="margin-top:16px">Kurallar sık değişir. Başvurmadan önce resmi siteye bak: <a href="https://travel.state.gov">travel.state.gov</a></p></div></div></section></div>
-<div class="room" id="r-guc" hidden>
-<section class="band" id="story" aria-live="polite"><div class="n"></div><h2></h2><p></p><div class="row"><button class="fill" id="sn">Bir tane daha</button><button id="sp">Önceki</button></div></section>
+<div class="room" id="r-sozler" hidden>
+<section class="band" id="story"><figure aria-live="polite"><blockquote id="quote"></blockquote><figcaption id="who"></figcaption></figure><div class="row"><button class="fill" id="sn">Bir tane daha</button><button id="sp">Önceki</button><button id="fav">Bunu sakla</button></div></section>
+<section class="band up" id="favbox" hidden><h2>Sakladığın sözler</h2><ul id="favs"></ul></section>
 <section class="band"><div id="jx"></div></section></div>
 <section class="band room" id="r-hayaller" hidden><div class="head"><div><h2>Hayatta yapacaklarım</h2><p class="soft">Yaz, yanına da atabileceğin ilk küçük adımı ekle.</p></div></div>
 <form class="add" id="addR"><input type="text" id="newR" maxlength="120" aria-label="Yeni hayal" placeholder="Örneğin: kendi motosikletimle Karadeniz turu" required><button class="go">Ekle</button></form><div class="row chips" id="rs"></div><div id="rl" style="margin-top:30px"></div></section>

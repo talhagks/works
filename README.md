@@ -3,8 +3,8 @@
 Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçireceğin site. Kurulum yok: `index.html` dosyasını tarayıcıda aç.
 
 - **Dünya**: gerçek uydu görüntülü, gerçek gece ve gündüzlü 3B dünya. 24 yere uçulur ve gerçek fotoğraflarla gezilir. Pasaport ve kilometre birikir.
-- **Amerika**: yaşamak istediğin şehri seç, orada bir günü oku, yol haritanı işaretle
-- **Motivasyon**: gerçek hikâyeler ve 30 günlük söz
+- **Amerika**: Amerika içinde uç, New York ve Los Angeles sokaklarını durak durak gez, yaşamak istediğin şehri seç, orada bir günü oku, yol haritanı işaretle
+- **Sözler**: ünlü sözler, saklama ve 30 günlük kendi sözün
 - **Hayaller**: yapılacaklar ve ilk küçük adımları
 - **Yazı**: günün sorusu ve kartpostallar
 
