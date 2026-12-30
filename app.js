@@ -7,7 +7,7 @@ const ROOMS=[['dunya','Dünya'],['pencere','Pencere'],['tren','Tren'],['canli','
 const SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
 
 /* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı.
-   f favori söz, v kaydedilen video, j 30 günlük söz, u Amerika planı. Diğer türler kaldırılan bölümlerden kalan kayıtlardır, silinmez */
+   f favori söz, v kaydedilen video, iv saklanan motivasyon videosu, gun sosyal medyasız gün sayacı, j 30 günlük söz, u Amerika planı. Diğer türler kaldırılan bölümlerden kalan kayıtlardır, silinmez */
 let items={},dirty={},W={nj:''},col=null,ready=!window.claude?.use;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[KEY+k]||'null');localStorage[KEY+k]=JSON.stringify(v);return true}catch{return null}};
 items=ls('i')||{};dirty=ls('d')||{};
@@ -279,7 +279,14 @@ $('evler').innerHTML=Object.entries(EVLER).map(([k,x])=>`<a href="#e-${k}">${x.n
 $('evr').onclick=()=>{Object.assign(W,evRast('mah'));draft();go('dunya')};
 
 /* sayfalar */
-function render(){favState();kayitDur();usa();soz()}
+/* sosyal medyasız gün sayacı: tek belge, {at: başlangıç, r: rekor} */
+const HED=[1,3,7,14,30,60,90,180,365],gunFark=at=>Math.max(0,Math.round((Date.parse(key())-Date.parse(key(at)))/864e5));
+function gunYaz(){const v=items.gunsay,n=v?gunFark(v.at):0,rek=v?Math.max(v.r||0,n):0,h=HED.find(x=>x>n)||(Math.floor(n/365)+1)*365;
+  if(!v){$('gun').innerHTML='<h2>Sosyal medyasız kaç gün?</h2><p class="soft" style="margin:10px 0 20px">Başlat, günleri site saysın. Girersen sıfırlarsın, rekorun kalır.</p><button class="go" id="gb">Bugün başlıyorum</button>';$('gb').onclick=()=>put('gunsay',{k:'gun',at:Date.now(),r:0});return}
+  $('gun').innerHTML=`<h2>Sosyal medyasız</h2><p id="gs"><b>${num(n)}</b> gün</p><div class="bar"><i style="width:${Math.max(2,Math.min(100,n/h*100))}%"></i></div><p class="soft" style="margin:12px 0 20px">Sıradaki hedef ${h} gün, ${h-n} gün kaldı.${rek?` Rekorun ${num(rek)} gün.`:''}</p><button id="gr">Bugün girdim, sıfırla</button>`;
+  $('gr').onclick=()=>{put('gunsay',{k:'gun',at:Date.now(),r:rek});toast('Olur öyle. Yeniden başladın.',()=>put('gunsay',v))}}
+let gunK=key();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gunK!==key()){gunK=key();render()}});
+function render(){favState();kayitDur();usa();soz();gunYaz();vSakYaz()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
   let h=location.hash.slice(1);if(h==='sozler')h='ilham';
@@ -297,7 +304,7 @@ const vK='https://www.youtube-nocookie.com',vF=()=>$('ivs').querySelector('ifram
 const vDk=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),vAlt=()=>{vCmd('setOption',['captions','track',{}]);vCmd('unloadModule',['captions']);vCmd('unloadModule',['cc'])};
 const vFit=()=>{const s=$('ivs'),f=vF();if(!f||!s.clientWidth)return;const w=Math.max(s.clientWidth,1280),k=s.clientWidth/w;f.style.width=w+'px';f.style.height=s.clientHeight/k+'px';f.style.transform=`scale(${k})`};new ResizeObserver(vFit).observe($('ivs'));
 const vYaz=()=>{iw('ivo',vOyn?'durdur':'oynat',vOyn?'Durdur':'Oynat');if(!vSuruk)$('ivr').value=vSur?vT/vSur*1000:0;$('ivz').textContent=vDk(vT)+' / '+vDk(vSur)};
-function vHaz(v){vS=v;W.il=v[0];vSur=v[3];vT=kal[v[0]]>20&&kal[v[0]]<v[3]-20?kal[v[0]]:0;vOyn=false;$('ivn').textContent=v[1];$('ivk').textContent=v[2];
+function vHaz(v){vS=v;W.il=v[0];vSur=v[3];vT=kal[v[0]]>20&&kal[v[0]]<v[3]-20?kal[v[0]]:0;vOyn=false;$('ivn').textContent=v[1];$('ivk').textContent=v[2];vSakYaz();
   const im=new Image();im.alt='';im.onload=()=>{if(im.naturalWidth<=120&&!im.dataset.y){im.dataset.y=1;im.src=`https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`}};im.onerror=()=>im.dataset.y?im.remove():(im.dataset.y=1,im.src=`https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg`);im.src=`https://i.ytimg.com/vi/${v[0]}/maxresdefault.jpg`;
   const b=document.createElement(boxed?'a':'button');b.className='go';b.id='ivb';if(boxed){b.href='https://www.youtube.com/watch?v='+v[0];b.target='_blank';b.rel='noopener';b.textContent="YouTube'da aç"}else{b.innerHTML=ikon('oynat')+(vT?'Kaldığın yerden izle':'İzle');b.onclick=()=>vOynat(v)}
   $('ivs').replaceChildren(im,b);vYaz();document.querySelectorAll('#ivl button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v[0]))}
@@ -305,8 +312,11 @@ function vOynat(v){if(boxed)return vHaz(v);if(vS!==v||!vF())vHaz(v);const f=docu
   f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}',vK);vCmd('addEventListener',['onError']);vCmd('addEventListener',['onApiChange']);vCs=0;vC.forEach(clearTimeout);vC=[0,700,1500,3000,6000].map(t=>setTimeout(vAlt,t))};$('ivs').replaceChildren(f);vFit();vOyn=true;vYaz();draft()}
 const vSira=()=>vOynat(ILVID[(ILVID.indexOf(vS)+1)%ILVID.length]),vGit=t=>{vT=Math.max(0,Math.min(vSur-1,t));vCmd('seekTo',[vT,true]);vYaz()};
 function vTam(o=!$('iv').classList.contains('tam')){$('iv').classList.toggle('tam',o);document.body.classList.toggle('kilit',o);if(o)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen?.();iw('ivt',o?'kucult':'tam',o?'Küçült':'Tam ekran')}
-function vAc(){if(!$('ivl').innerHTML)$('ivl').innerHTML=ILVG.map((g,i)=>`<h3>${g}</h3><div class="ivg">${ILVID.filter(v=>v[4]===i).map(v=>`<button data-v="${v[0]}"><span class="kp">${boxed?'':`<img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" onerror="this.remove()">`}<i>${vDk(v[3])}</i></span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></button>`).join('')}</div>`).join('');
-  $('iv').hidden=$('ivl').hidden=false;if(!vF())vHaz(vS||ILVID.find(v=>v[0]===W.il)||daily(ILVID))}
+const vSak=id=>list('iv').find(([,x])=>x.v===id),vKart=v=>`<button data-v="${v[0]}" aria-pressed="${vS===v}"><span class="kp">${boxed?'':`<img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180" onerror="this.remove()">`}<i>${vDk(v[3])}</i></span><b>${esc(v[1])}</b><small>${esc(v[2])}</small></button>`;
+function vSakYaz(){if(vS){const s=!!vSak(vS[0]);iw('ivf','kaydet',s?'Saklandı':'Sakla',s)}const L=list('iv').map(([,x])=>ILVID.find(v=>v[0]===x.v)).filter(Boolean),e=$('ivsak');if(e)e.innerHTML=L.length?`<h3>Sakladıkların</h3><div class="ivg">${L.map(vKart).join('')}</div>`:''}
+$('ivf').onclick=()=>{const f=vSak(vS[0]);put(f?f[0]:nid('iv'),f?null:{k:'iv',at:Date.now(),v:vS[0]})};
+function vAc(){if(!$('ivl').innerHTML)$('ivl').innerHTML='<div id="ivsak"></div>'+ILVG.map((g,i)=>`<h3>${g}</h3><div class="ivg">${ILVID.filter(v=>v[4]===i).map(vKart).join('')}</div>`).join('');
+  $('iv').hidden=$('ivl').hidden=false;if(!vF())vHaz(vS||ILVID.find(v=>v[0]===W.il)||daily(ILVID));vSakYaz()}
 function vKapat(){if($('iv').classList.contains('tam'))vTam(false);vC.forEach(clearTimeout);$('ivs').replaceChildren();$('iv').hidden=$('ivl').hidden=true;vOyn=false}
 $('ivl').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vOynat(ILVID.find(v=>v[0]===b.dataset.v));$('story').scrollIntoView({behavior:'smooth'})};
 $('ivo').onclick=()=>{if(!vF())return vOynat(vS);vCmd(vOyn?'pauseVideo':'playVideo');vOyn=!vOyn;vYaz()};$('ivx').onclick=vSira;$('ivy').onclick=()=>vOynat(pick(ILVID,vS));$('ivt').onclick=()=>vTam();
