@@ -3,43 +3,12 @@ const $=i=>document.getElementById(i),KEY='bosver';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('tr-TR');
 const key=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]},daily=a=>a[Math.floor(Date.parse(key())/864e5)%a.length];
-const ROOMS=[['dunya','Dünya'],['pencere','Pencere'],['tren','Tren'],['canli','Canlı'],['amerika','Amerika'],['sozler','Sözler']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
-// [söz, kimin, zemin, yazı rengi]
-const QUOTES=[["Your time is limited, so don't waste it living someone else's life.","Steve Jobs, 2005","#2456ff","#ffffff"],
-["The truth is I had to work very hard to make it look easy.","Roger Federer, 2024","#ffcf33","#1b1400"],
-["Never be ashamed of trying. Effortlessness is a myth.","Taylor Swift, 2022","#0f7a5a","#ffffff"],
-["There's no failure in sports. There are good days, bad days.","Giannis Antetokounmpo, 2023","#16181d","#f3e9d8"],
-["You can fail at what you don't want, so you might as well take a chance on doing what you love.","Jim Carrey, 2014","#e5202e","#ffffff"],
-["You do not rise to the level of your goals. You fall to the level of your systems.","James Clear, 2018","#b81414","#ffffff"],
-["Rock bottom became the solid foundation on which I rebuilt my life.","J.K. Rowling, 2008","#bfe4ff","#06223a"],
-["I'm not the next Usain Bolt or Michael Phelps. I'm the first Simone Biles.","Simone Biles, 2016","#f4f1ea","#c2101f"],
-["The job's not finished. Is the job finished? I don't think so.","Kobe Bryant, 2009","#0a2540","#8fd3ff"],
-["If something's important enough, you should try. Even if the probable outcome is failure.","Elon Musk, 2014","#f7b5d0","#3d0a22"],
-["Remember to look up at the stars and not down at your feet.","Stephen Hawking, 2012","#ff7a1a","#200b00"],
-["Every action you take is a vote for the type of person you wish to become.","James Clear, 2018","#7bc043","#0b1f05"],
-["If you work really hard and you're kind, amazing things will happen.","Conan O'Brien, 2010","#5b2bd9","#ffffff"],
-["We are the ones we've been waiting for. We are the change that we seek.","Barack Obama, 2008","#0b6e8f","#ffffff"],
-["One child, one teacher, one book and one pen can change the world.","Malala Yousafzai, 2013","#f2a7a0","#3a0d0a"],
-["It's about how many times you stand up and are brave and you keep on going.","Lady Gaga, 2019","#ffcf33","#1b1400"],
-["Dreams are something you have to believe in. I almost gave up on mine.","Ke Huy Quan, 2023","#2456ff","#ffffff"],
-["Don't let anybody tell you you are ever past your prime.","Michelle Yeoh, 2023","#f7b5d0","#3d0a22"],
-["We cannot change the cards we are dealt, just how we play the hand.","Randy Pausch, 2007","#0f7a5a","#ffffff"],
-["Dreams do not come true just because you dream them. It's hard work that makes things happen.","Shonda Rhimes, 2014","#e5202e","#ffffff"],
-["If you want to change the world, start off by making your bed.","William McRaven, 2014","#bfe4ff","#06223a"],
-["No human is limited.","Eliud Kipchoge, 2019","#16181d","#f3e9d8"],
-["Nothing is given. Everything is earned.","LeBron James, 2014","#7bc043","#0b1f05"],
-["There is no such thing as failure. Failure is just life trying to move us in another direction.","Oprah Winfrey, 2013","#5b2bd9","#ffffff"],
-["The biggest risk is not taking any risk.","Mark Zuckerberg, 2011","#f4f1ea","#c2101f"],
-["In the end, we are our choices. Build yourself a great story.","Jeff Bezos, 2010","#0a2540","#8fd3ff"],
-["I really think a champion is defined not by their wins but by how they can recover when they fall.","Serena Williams, 2012","#ff7a1a","#200b00"],
-["You are never too small to make a difference.","Greta Thunberg, 2018","#0b6e8f","#ffffff"],
-["Grit is living life like it's a marathon, not a sprint.","Angela Duckworth, 2013","#cdd6e0","#10141f"],
-["It ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.","Rocky Balboa, 2006","#b81414","#ffffff"]];
+const ROOMS=[['dunya','Dünya'],['pencere','Pencere'],['tren','Tren'],['canli','Canlı'],['amerika','Amerika'],['ilham','İlham']],HOME={la:41.01,lo:28.98},PL=Object.fromEntries(PLACES.map(p=>[p.id,p]));
 const SOZ=['Her gün 20 dakika yürüyeceğim','Her gün 10 şınav çekeceğim','Yatakta telefona bakmayacağım','Her gün birine iyilik yapacağım'];
 
 /* kayıt: her iş ayrı belge; önce tarayıcı, varsa kişiye özel veritabanı.
    f favori söz, v kaydedilen video, j 30 günlük söz, u Amerika planı. Diğer türler kaldırılan bölümlerden kalan kayıtlardır, silinmez */
-let items={},dirty={},W={nj:'',st:0},col=null,ready=!window.claude?.use;
+let items={},dirty={},W={nj:''},col=null,ready=!window.claude?.use;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[KEY+k]||'null');localStorage[KEY+k]=JSON.stringify(v);return true}catch{return null}};
 items=ls('i')||{};dirty=ls('d')||{};
 const say=t=>$('where').textContent=t,draft=()=>ls('w',W);
@@ -127,13 +96,30 @@ $('newU').oninput=e=>{W.nu=e.target.value;draft()};
 $('ufly').onclick=e=>{const p=e.target.closest('.card')?.dataset.p;if(p)fly(p)};
 $('uw').innerHTML=WAYS.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
 
-/* sözler */
-let nk='';const ink=()=>document.querySelector('nav').style.color=$('r-sozler').hidden?'':nk;
-function story(){const s=QUOTES[W.st=((W.st|0)%QUOTES.length+QUOTES.length)%QUOTES.length],e=$('story');e.style.setProperty('--c',s[2]);e.style.setProperty('--k',s[3]);nk=s[3];ink();$('quote').textContent=s[0];$('who').textContent=s[1];favState()}
-const favId=()=>list('f').find(([,v])=>v.t===QUOTES[W.st|0][0])?.[0],favState=()=>{const on=!!favId();$('fav').textContent=on?'Kaydedildi':'Bunu sakla';$('fav').setAttribute('aria-pressed',on);
+/* ilham: konu başına karışık deste. Deste bitmeden söz tekrar etmez, bitince yeniden karılır */
+const KONU=['Başla','Pes etme','Cesaret','Hedef','Disiplin','Kendine inan'],FON=['newyork','chicago','sanfrancisco','seattle','fuji','yosemite','grandcanyon','tromso','paris','lasvegas'].flatMap(k=>(PHOTOS[k]||[]).map(f=>[k,f])).filter(([,f])=>f.f);
+let deste=[],desteAd='';
+function karis(a,s){a=[...a];for(let i=a.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function soyle(d=0){
+  W.is??=Math.floor(Math.random()*1e9);W.ii=(W.ii|0)+d;W.ik??=-1;
+  const L=ILHAM.filter(q=>W.ik<0||q[2]>>W.ik&1);if(W.ii<0)W.ii=0;const tur=Math.floor(W.ii/L.length),ad=W.ik+'/'+W.is+'/'+tur;if(ad!==desteAd){desteAd=ad;deste=karis(L,W.is+tur*7919)}
+  return deste[W.ii%L.length]}
+let simdi=null;
+function story(d=0){
+  const s=simdi=soyle(d);$('quote').textContent=s[0];$('quote').className=s[0].length>75?'uz':'';$('who').textContent=s[1];$('sp').disabled=!W.ii;
+  $('konu').innerHTML=['Hepsi',...KONU].map((k,i)=>`<button data-k="${i-1}" aria-pressed="${i-1===W.ik}">${k}</button>`).join('');
+  const f=FON[(W.ii+W.is)%FON.length][1],e=$('sfon');if(e.dataset.f!==f.f){e.dataset.f=f.f;const im=new Image();im.alt='';im.src='img/'+f.f;e.append(im);while(e.children.length>2)e.firstChild.remove();$('scr').textContent=`Fotoğraf: ${f.a}, ${f.l}`;$('scr').href=f.u}
+  favState()}
+const favId=()=>simdi&&list('f').find(([,v])=>v.t===simdi[0])?.[0],favState=()=>{const on=!!favId();$('fav').textContent=on?'Saklandı':'Sakla';$('fav').setAttribute('aria-pressed',on);
   $('favs').innerHTML=list('f').map(([,v])=>`<li>${esc(v.t)} <span>${esc(v.w)}</span></li>`).join('');$('favbox').hidden=!list('f').length};
-$('fav').onclick=()=>{const s=QUOTES[W.st|0];const f=favId();put(f||nid('f'),f?null:{k:'f',at:Date.now(),t:s[0],w:s[1]});favState()};
-$('sn').onclick=()=>{W.st++;story();draft()};$('sp').onclick=()=>{W.st--;story();draft()};
+$('fav').onclick=()=>{const f=favId();put(f||nid('f'),f?null:{k:'f',at:Date.now(),t:simdi[0],w:simdi[1]})};
+const soyGec=d=>{story(d);draft();if(oto)otoKur()};$('sn').onclick=()=>soyGec(1);$('sp').onclick=()=>soyGec(-1);
+$('konu').onclick=e=>{const k=e.target.dataset.k;if(k===undefined)return;W.ik=+k;W.ii=0;soyGec(0);$('konu').children[+k+1].scrollIntoView?.({block:'nearest',inline:'center'})};
+let oto=0;const otoKur=()=>{clearTimeout(oto);oto=setTimeout(()=>{if($('r-ilham').hidden)return otoDur();soyGec(1)},Math.max(7000,simdi[0].length*110))},otoDur=()=>{clearTimeout(oto);oto=0;$('soto').setAttribute('aria-pressed',false)};
+$('soto').onclick=()=>{if(oto)otoDur();else{otoKur();$('soto').setAttribute('aria-pressed',true)}};
+$('spay').onclick=async()=>{const t=`"${simdi[0]}" ${simdi[1]}`;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Söz kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(t)}};
+{let x=0,y=0;$('story').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});$('story').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(!e.target.closest('#konu')&&Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(t.clientY-y))soyGec(dx<0?1:-1)},{passive:true})}
+addEventListener('keydown',e=>{if($('r-ilham').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' '&&e.target===document.body){e.preventDefault();soyGec(1)}else if(e.key==='ArrowLeft')soyGec(-1)});
 function soz(){
   if(document.activeElement?.id==='newJ'&&$('jx').contains(document.activeElement))return;
   const j=list('j').find(([,v])=>!v.end);
@@ -171,7 +157,7 @@ const turlar=x=>W.nt?x.night:x.day;
 const pool=all=>CITIES.filter(([,x])=>turlar(x).length&&(all||!W.kt||kita(x.c)===W.kt));
 const kitalar=()=>{const n={};pool(1).forEach(([,x])=>n[kita(x.c)]=(n[kita(x.c)]||0)+1);$('wkt').innerHTML='<option value="">Her yer</option>'+[...Object.keys(KITA),'Diğer'].filter(k=>n[k]).map(k=>`<option value="${k}">${k} (${n[k]})</option>`).join('');$('wkt').value=n[W.kt]?W.kt:W.kt=''};
 /* simgeler: 24 birimlik çizgiler */
-const IK={dunya:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18c-4-4-4-14 0-18"/>',pencere:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/>',tren:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 14h.01M15 14h.01M9 17l-2 4M15 17l2 4"/>',canli:'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.500a5 5 0 0 1 0 7M5.5 5.500a9.2 9.2 0 0 0 0 13M18.5 5.500a9.2 9.2 0 0 1 0 13"/>',amerika:'<path d="M5 21V4h14l-3.5 4.500L19 13H5"/>',sozler:'<path d="M4 5h16v11h-9l-5 4v-4H4z"/>',
+const IK={dunya:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18c-4-4-4-14 0-18"/>',pencere:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/>',tren:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 14h.01M15 14h.01M9 17l-2 4M15 17l2 4"/>',canli:'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.500a5 5 0 0 1 0 7M5.5 5.500a9.2 9.2 0 0 0 0 13M18.5 5.500a9.2 9.2 0 0 1 0 13"/>',amerika:'<path d="M5 21V4h14l-3.5 4.500L19 13H5"/>',ilham:'<path d="M13 2L5 13.5h6L10 22l9-12h-6.5z"/>',ay:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
 ses:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4.2 4.2 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>',sessiz:'<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>',harita:'<path d="M12 21c5-5.5 7-8 7-11a7 7 0 0 0-14 0c0 3 2 5.5 7 11z"/><circle cx="12" cy="10" r="2.5"/>',kaydet:'<path d="M6 3h12v18l-6-4.500L6 21z"/>',paylas:'<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>',durdur:'<path d="M8 5v14M16 5v14"/>',oynat:'<path d="M7 4l12 8-12 8z"/>',tam:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',kucult:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',rast:'<path d="M3 7h4l9 10h5M3 17h4l2.5-2.800M13.5 9.800L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/>',geri:'<path d="M15 5l-7 7 7 7"/>',ileri:'<path d="M9 5l7 7-7 7"/>',kapa:'<path d="M5 5l6 7-6 7M13 5l6 7-6 7"/>',ac:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
 const ikon=k=>`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg>`,iw=(ids,k,t,on)=>ids.split(' ').forEach(i=>{const b=$(i);if(b.dataset.s!==k+t){b.dataset.s=k+t;b.innerHTML=ikon(k)+`<span>${t}</span>`;b.title=t}if(on!==undefined)b.setAttribute('aria-pressed',on)});
 iw('wprev vp','geri','Önceki video');iw('wnext vn','ileri','Sonraki video');iw('whide','kapa','Menüyü gizle');iw('wshow','ac','Menü');iw('wmap','harita','Harita');iw('wshare','paylas','Paylaş');
@@ -180,7 +166,7 @@ let kl=false;const YER={};
 for(const [k,x] of CITIES)for(const nt of [0,1])(nt?x.night:x.day).forEach(([id],wi)=>YER[id]??=[x.n,{ev:0,wc:k,nt,wi,kt:''}]);
 for(const m in MOD)for(const k in MOD[m].v)MOD[m].v[k].v.forEach(([id,,,y],wi)=>YER[id]??=[(m==='mah'?'Mahalle: ':'')+[MOD[m].v[k].n,y].filter(Boolean).join(', '),{ev:m,ek:k,wi}]);
 const kayit=()=>list('v').filter(([,v])=>YER[v.v]);
-const kayitDur=()=>{const on=list('v').some(([,v])=>v.v===cur().id);iw('wk2','kaydet',on?'Kaydedildi':'Kaydet',on);$('wkl').textContent=`Kaydettiklerin (${kayit().length})`;$('wkl').setAttribute('aria-pressed',kl);$('wlis').textContent=MOD[W.ev]?.bas||'Şehirler';$('wlis').setAttribute('aria-pressed',!kl)};
+const kayitDur=()=>{const on=list('v').some(([,v])=>v.v===cur().id);iw('wk2','kaydet',on?'Kayıtlı':'Kaydet',on);$('wkl').textContent=`Kaydettiklerin (${kayit().length})`;$('wkl').setAttribute('aria-pressed',kl);$('wlis').textContent=MOD[W.ev]?.bas||'Şehirler';$('wlis').setAttribute('aria-pressed',!kl)};
 function cur(){
   if(W.ev){if(!MOD[W.ev])W.ev='mah';const M=MOD[W.ev].v;if(!M[W.ek])W.ek=Object.keys(M)[0];const E=M[W.ek],L=E.v,i=((W.wi|0)%L.length+L.length)%L.length,[id,by,sec,c]=L[i];return{n:E.n,c:c||(W.ev==='mah'?'ABD':''),id,by,sec,i,len:L.length}}
   if(!WALKS[W.wc])W.wc=pick(CITIES.map(x=>x[0]));
@@ -199,13 +185,19 @@ async function havaAl(){const k=W.wc,K=!W.ev&&KONUM[k];saatYaz();if(!K||boxed||D
 setInterval(()=>{if(!$('r-yuru').hidden)havaAl()},2e4);
 /* altyazı hiç çıkmasın: YouTube'da kapatan ayar yok, altyazı parçası her yüklendiğinde boşaltılır */
 let altN=0,altO,altT=[];const altYok=()=>{cmd('setOption',['captions','track',{}]);cmd('unloadModule',['captions']);cmd('unloadModule',['cc'])},altTek=()=>{altT.forEach(clearTimeout);altT=[0,700,1500,3000,6000,12000].map(t=>setTimeout(altYok,t))};
+/* kaldığın yer: video başına saniye, son 200 video */
+let kal=ls('kal')||{},kalAt=0;const kalYaz=t=>{const v=cur();if(!v.sec||!(t>0))return;delete kal[v.id];kal[v.id]=Math.floor(t);if(Date.now()-kalAt>5000){kalAt=Date.now();const k=Object.keys(kal);k.slice(0,-200).forEach(x=>delete kal[x]);ls('kal',kal)}};
+/* gezdiğin şehirler: bir dakika kalınca sayılır */
+let gezT;const gezKur=()=>{clearTimeout(gezT);const k=W.wc;if(!W.ev&&!W.gz?.[k])gezT=setTimeout(()=>{if(oyn&&!document.hidden&&!W.ev&&W.wc===k&&!$('r-yuru').hidden){W.gz={...W.gz,[k]:1};draft();cities()}else gezKur()},6e4)},gezSay=()=>CITIES.filter(([k])=>W.gz?.[k]).length;
+/* uyku: süre dolunca video durur */
+let uyT,uy=0;const UY=[0,15,30,60],uyYaz=()=>iw('wuy','ay',uy?uy+' dk':'Uyku',!!uy);
 let oyn=true;const oynat=o=>{oyn=o;iw('vd pd',o?'durdur':'oynat',o?'Durdur':'Oynat')},sesYaz=()=>iw('ts vs',sound?'ses':'sessiz','Ses',sound);
 function walk(){
-  const v=cur(),at=W.ev&&W.ev!=='tren'?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
+  const v=cur(),at=v.sec&&kal[v.id]>30&&kal[v.id]<v.sec-60?kal[v.id]:W.ev&&W.ev!=='tren'?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
   if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu videoyu YouTube'da aç</a></p></div></div>`;
   else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0${v.sec?`&loop=1&playlist=${v.id}`:''}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1${at?'&start='+at:''}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
     f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);cmd('addEventListener',['onApiChange']);altN=0;altTek();if(sound)setTimeout(()=>cmd('unMute'),900)};const y=document.createElement('p');y.id='yuk';y.textContent=v.n+' açılıyor…';$('stage').replaceChildren(y,f);fit()}
-  oynat(true);sesYaz();havaAl();document.title=[v.n,v.c].filter(Boolean).join(', ')+' · Boşver';
+  oynat(true);sesYaz();havaAl();gezKur();document.title=[v.n,v.c].filter(Boolean).join(', ')+' · Boşver';
   $('wname').textContent=v.n;$('wtour').textContent=`${v.sec?'Video':'Kamera'} ${v.i+1} / ${v.len}`;$('wby').textContent='Çeken: '+v.by;$('wby').href=url;$('wq').textContent='';
   const M=MOD[W.ev],s=!M||W.ev==='mah';iw('wrand','rast',M?M.ras:'Rastgele şehir');
   $('wmap').hidden=$('seg').hidden=!s;$('seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===(W.ev==='mah'?'m':W.nt?'1':'0')));cities()}
@@ -213,8 +205,8 @@ function cities(){
   kayitDur();$('wkt').hidden=$('wfind').hidden=!!W.ev||kl;
   if(kl){const id=cur().id;$('cities').innerHTML=(kayit().map(([,v])=>`<button data-f="${v.v}" aria-pressed="${v.v===id}">${YER[v.v][0]}</button>`).join('')||'<p class="soft">Henüz yok. Beğendiğin videoda "Kaydet" düğmesine bas.</p>');return}
   if(W.ev){$('cities').innerHTML=Object.entries(MOD[W.ev].v).map(([k,x])=>`<button data-c="${k}" aria-pressed="${k===W.ek}">${x.n}<small>${x.v.length} video</small></button>`).join('');return}
-  kitalar();const q=find.toLocaleLowerCase('tr'),g={};
-  pool().filter(([,x])=>`${x.n} ${x.c} ${kita(x.c)}`.toLocaleLowerCase('tr').includes(q)).forEach(([k,x])=>(g[kita(x.c)]??=[]).push(`<button data-c="${k}" aria-pressed="${k===W.wc}">${x.n}<small>${x.c}</small></button>`));
+  kitalar();$('wlis').textContent=gezSay()?`Şehirler (${gezSay()} / ${CITIES.length} gezdin)`:'Şehirler';const q=find.toLocaleLowerCase('tr'),g={};
+  pool().filter(([,x])=>`${x.n} ${x.c} ${kita(x.c)}`.toLocaleLowerCase('tr').includes(q)).forEach(([k,x])=>(g[kita(x.c)]??=[]).push(`<button data-c="${k}" aria-pressed="${k===W.wc}">${x.n}<small>${W.gz?.[k]?'<i>gezdin</i> ':''}${x.c}</small></button>`));
   $('cities').innerHTML=[...Object.keys(KITA),'Diğer'].filter(k=>g[k]).map(k=>`<h3>${k}</h3>${g[k].join('')}`).join('')||'<p class="soft">Böyle bir yer yok.</p>';
   const on=$('cities').querySelector('[aria-pressed=true]');if(on)$('cities').scrollTop=Math.max(0,on.offsetTop-$('cities').clientHeight/3)}
 $('wk2').onclick=()=>{const v=cur(),f=list('v').find(([,x])=>x.v===v.id);if(f){put(f[0],null);toast('Kayıttan çıktı.',()=>{put(f[0],f[1]);cities()})}else{put(nid('v'),{k:'v',at:Date.now(),v:v.id});toast('Kaydedildi.')}cities()};
@@ -229,6 +221,7 @@ const evRast=(m=W.ev)=>{const L=Object.entries(MOD[m].v).flatMap(([k,x])=>x.v.ma
 $('wrand').onclick=()=>pickWalk(W.ev?evRast():{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0});
 $('seg').onclick=e=>{const g=e.target.dataset.g;if(g)pickWalk(g==='m'?{ev:'mah',kt:'',wi:0}:{nt:+g,ev:0,wi:0})};
 const sesTog=()=>{sound=!sound;cmd(sound?'unMute':'mute');altTek();sesYaz()};$('ts').onclick=$('vs').onclick=sesTog;
+$('wuy').onclick=()=>{uy=UY[(UY.indexOf(uy)+1)%UY.length];clearTimeout(uyT);uyYaz();if(uy){uyT=setTimeout(()=>{uy=0;uyYaz();cmd('pauseVideo');oynat(false)},uy*6e4);toast(uy+' dakika sonra video duracak.')}else toast('Uyku kapatıldı.')};uyYaz();
 $('vd').onclick=$('pd').onclick=()=>{cmd(oyn?'pauseVideo':'playVideo');oynat(!oyn)};
 /* videoya tıklayınca klavye YouTube'a geçmesin, F ve M çalışmaya devam etsin */
 addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName==='IFRAME'){f.blur();window.focus()}},250));
@@ -254,11 +247,11 @@ function hAc(){
   if(!window.HARITA){toast('Harita daha yüklenmedi, birazdan tekrar dene.');return}
   $('hrt').hidden=false;const s=$('hsvg'),G=gece(),N='http://www.w3.org/2000/svg';
   s.innerHTML=`<path class="k" d="${HARITA.kara}"/><path class="s" d="${HARITA.sinir}"/><path class="g" d="${G.yol}"/>`;
-  HS=CITIES.filter(([k])=>KONUM[k]).map(([k,x])=>{const [la,lo]=KONUM[k],p={k,n:x.n,u:x.c,q:kita(x.c),x:HX(lo),y:HY(la),c:document.createElementNS(N,'circle'),t:document.createElementNS(N,'text')};p.c.setAttribute('cx',p.x);p.c.setAttribute('cy',p.y);if(G.mi(la,lo))p.c.classList.add('n');p.t.textContent=x.n;return p});
+  HS=CITIES.filter(([k])=>KONUM[k]).map(([k,x])=>{const [la,lo]=KONUM[k],p={k,n:x.n,u:x.c,q:kita(x.c),x:HX(lo),y:HY(la),c:document.createElementNS(N,'circle'),t:document.createElementNS(N,'text')};p.c.setAttribute('cx',p.x);p.c.setAttribute('cy',p.y);if(G.mi(la,lo))p.c.classList.add('n');if(W.gz?.[k])p.c.classList.add('z');p.t.textContent=x.n;return p});
   s.append(...HS.map(p=>p.c),...HS.map(p=>p.t));
   $('hkita').innerHTML=['',...Object.keys(KITA)].map(k=>`<button data-k="${k}">${k||'Dünya'}</button>`).join('');hBilgi();hGit(innerWidth<821?kita(WALKS[W.wc]?.c||'ABD'):'');$('hkapat').focus()}
 const hKapat=()=>{$('hrt').hidden=true;$('hsvg').replaceChildren();HS=[]};
-const hBilgi=p=>$('hbilgi').textContent=p?`${p.n}, ${p.u}. Orada saat ${hour(KONUM[p.k][2])}`:'Bir noktaya bas, orada yürü. Sarı: orada gece.';
+const hBilgi=p=>$('hbilgi').textContent=p?`${p.n}, ${p.u}. Orada saat ${hour(KONUM[p.k][2])}`:'Bir noktaya bas, orada yürü. Sarı: orada gece.'+(gezSay()?' Yeşil: gezdiğin.':'');
 const hYakin=(e,m)=>{const s=$('hsvg').getBoundingClientRect(),u=V[2]/s.width,x=V[0]+(e.clientX-s.left)*u,y=V[1]+(e.clientY-s.top)*u;let b=null,bd=m*u;HS.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=p}});return b};
 const hZum=(cx,cy,f)=>{const s=$('hsvg').getBoundingClientRect(),o=V[2],fx=(cx-s.left)/s.width,fy=(cy-s.top)/s.width,n=Math.min(Math.max(1000,HB/hOran()),Math.max(18,o*f));V[0]+=(o-n)*fx;V[1]+=(o-n)*fy;V[2]=n;hCiz()};
 $('wmap').onclick=hAc;$('hkapat').onclick=hKapat;$('hkita').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined)hGit(k)};
@@ -275,11 +268,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('hrt').hidden){hKapat();e
 /* tam ekran: iPhone sayfa öğesini tam ekran yapamaz, orada video bütün sayfayı kaplar */
 const full=on=>{document.body.classList.toggle('full',on);iw('wfull pf',on?'kucult':'tam',on?'Küçült':'Büyüt')};full(false);
 const fullTog=()=>{const on=!document.body.classList.contains('full');full(on);if(on)$('world').requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()};
-$('pf').hidden=$('pd').hidden=$('ts').hidden=boxed;$('wfull').onclick=$('pf').onclick=fullTog;
+$('pf').hidden=$('pd').hidden=$('ts').hidden=$('wuy').hidden=boxed;$('wfull').onclick=$('pf').onclick=fullTog;
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});
 addEventListener('keydown',e=>{if(!$('hrt').hidden||!document.body.classList.contains('walking')||boxed||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f')fullTog();else if(k==='m')sesTog();else if(k==='arrowright')$('wnext').click();else if(k==='arrowleft')$('wprev').click();else if(k===' '&&e.target===document.body){e.preventDefault();$('vd').click()}else if(e.key==='Escape'&&document.body.classList.contains('full')&&!document.fullscreenElement)full(false)});
 $('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.ev==='mah'?'e-'+W.ek:W.ev||'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
-addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;const ps=m.info?.playerState;if(ps===1||ps===2){if(ps===1&&!oyn)altTek();oynat(ps===1)}if(m.event==='onApiChange'&&altN++<60){clearTimeout(altO);altO=setTimeout(altYok,200)}if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
+addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;const ps=m.info?.playerState;if(m.info?.currentTime)kalYaz(m.info.currentTime);if(ps===1||ps===2){if(ps===1&&!oyn)altTek();oynat(ps===1)}if(m.event==='onApiChange'&&altN++<60){clearTimeout(altO);altO=setTimeout(altYok,200)}if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
 
 /* Amerika sayfasından evlere giriş */
 $('evler').innerHTML=Object.entries(EVLER).map(([k,x])=>`<a href="#e-${k}">${x.n}</a>`).join('');
@@ -289,18 +282,18 @@ $('evr').onclick=()=>{Object.assign(W,evRast('mah'));draft();go('dunya')};
 function render(){favState();kayitDur();usa();soz()}
 function go(r){location.hash===('#'+r)?route():location.hash=r}
 function route(){
-  let h=location.hash.slice(1);
+  let h=location.hash.slice(1);if(h==='sozler')h='ilham';
   const y=/^([ye])-(.+)$/.exec(h);if(y&&y[1]==='e')Object.assign(W,{ev:'mah',ek:y[2],wi:0});else if(y&&WALKS[y[2]])Object.assign(W,{wc:y[2],ev:0,kt:'',wi:0});
-  const ka=KANAL[h]?h:'';if(ka){if(W.ev!==ka)Object.assign(W,evRast(ka))}else if(KANAL[W.ev]&&!PL[h]&&h!=='amerika'&&h!=='sozler')Object.assign(W,{ev:0,wi:0});
+  const ka=KANAL[h]?h:'';if(ka){if(W.ev!==ka)Object.assign(W,evRast(ka))}else if(KANAL[W.ev]&&!PL[h]&&h!=='amerika'&&h!=='ilham')Object.assign(W,{ev:0,wi:0});
   const r=PL[h]?'yer':!ka&&ROOMS.some(x=>x[0]===h&&h!=='dunya')?h:'yuru';
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');if(r!=='yuru'&&document.body.classList.contains('full'))fullTog();
-  ink();$('toast').hidden=true;if(!$('hrt').hidden)hKapat();document.title='Boşver';if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
-  $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?ka||'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0);document.querySelector('aside').scrollTop=0}
+  $('toast').hidden=true;if(!$('hrt').hidden)hKapat();document.title='Boşver';if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
+  $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?ka||'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(r==='ilham')story();else otoDur();scrollTo(0,0);document.querySelector('aside').scrollTop=0}
 $('nav').innerHTML='<a href="#dunya"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ff5a3c"/><path d="M16 74L41 32l15 24 9-14 19 32z" fill="#05070d"/><circle cx="71" cy="26" r="8" fill="#05070d"/></svg>Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${ikon(r[0])}${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
 
 function start(d){
-  Object.assign(W,ls('w')||{},d?.W||{});if(!Array.isArray(W.st))W.st=+W.st||0;else W.st=0;if(!d&&!ls('w'))W.st=Math.floor(Date.parse(key())/864e5);
-  $('newU').value=W.nu||'';story();render();route()}
+  Object.assign(W,ls('w')||{},d?.W||{});
+  $('newU').value=W.nu||'';render();route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({W}));hot?.ready?hot.ready(start):start(hot?.data);
 if(!ready)(async()=>{
   const off=()=>{if(!ready){ready=true;say('Yalnızca bu tarayıcıda kayıtlı');render()}},tm=setTimeout(off,1e4);

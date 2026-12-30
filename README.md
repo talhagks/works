@@ -7,7 +7,7 @@ Canın sıkılınca sosyal medya ya da oyun yerine açıp içinde vakit geçirec
 - Harita: `harita.js` (Natural Earth, kamu malı), şehir konumları `walks.js` içinde `KONUM`. Hava bilgisi Open-Meteo'dan gelir (ücretsiz, anahtarsız). Yeni şehir eklerken `KONUM`a da ekle.
 - **Pencere**, **Tren**, **Canlı**: pencere manzaraları, makinist koltuğundan tren yolculukları ve canlı kameralar (`walks.js`, `KANAL`). Canlı yayınlar kapanabilir, o zaman kimliği değiştirilir.
 - **Amerika**: Amerika içinde uç, New York ve Los Angeles sokaklarını durak durak gez, yaşamak istediğin şehri seç, orada bir günü oku, yol haritanı işaretle
-- **Sözler**: son yıllardan İngilizce sözler, saklama ve 30 günlük kendi sözün
+- **İlham**: `ilham.js` içinde yüzlerce İngilizce motive edici söz, altı konu, karışık deste, saklama, paylaşma ve 30 günlük kendi sözün
 
 Dosyalar: `walks.js` videolar, `places.js` yerler, `photos.js` fotoğraf metinleri ve kaynakları, `img/` fotoğraflar (Unsplash lisansı; Paskalya Adası: Aurbina, kamu malı), `app.js` sayfalar ve kayıt.
 
