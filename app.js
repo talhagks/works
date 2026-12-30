@@ -197,12 +197,14 @@ function saatYaz(){const K=!W.ev&&KONUM[W.wc],h=K&&hava[W.wc],t=K?'Saat '+hour(K
 async function havaAl(){const k=W.wc,K=!W.ev&&KONUM[k];saatYaz();if(!K||boxed||Date.now()-(hava[k]?.at||0)<9e5)return;hava[k]={...hava[k],at:Date.now()};
   try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${K[0]}&longitude=${K[1]}&current=temperature_2m,weather_code`)).json(),t=Math.round(j.current.temperature_2m);if(Number.isFinite(t)){hava[k]={at:Date.now(),t,d:HAVA(j.current.weather_code)};saatYaz()}}catch{}}
 setInterval(()=>{if(!$('r-yuru').hidden)havaAl()},2e4);
+/* altyazı hiç çıkmasın: YouTube'da kapatan ayar yok, altyazı parçası her yüklendiğinde boşaltılır */
+let altN=0,altO,altT=[];const altYok=()=>{cmd('setOption',['captions','track',{}]);cmd('unloadModule',['captions']);cmd('unloadModule',['cc'])},altTek=()=>{altT.forEach(clearTimeout);altT=[0,700,1500,3000,6000,12000].map(t=>setTimeout(altYok,t))};
 let oyn=true;const oynat=o=>{oyn=o;iw('vd pd',o?'durdur':'oynat',o?'Durdur':'Oynat')},sesYaz=()=>iw('ts vs',sound?'ses':'sessiz','Ses',sound);
 function walk(){
   const v=cur(),at=W.ev&&W.ev!=='tren'?0:30+Math.floor(Math.random()*v.sec*.4),url='https://www.youtube.com/watch?v='+v.id;
   if(boxed)$('stage').innerHTML=`<div class="closed"><div><p>claude.ai sayfasında video oynatılamıyor.</p><p><a class="go" href="${SITE}">Siteyi aç</a></p><p><a href="${url}&t=${at}s">Bu videoyu YouTube'da aç</a></p></div></div>`;
   else{const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&controls=0${v.sec?`&loop=1&playlist=${v.id}`:''}&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1${at?'&start='+at:''}`;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=v.n+' yürüyüşü';
-    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);if(sound)setTimeout(()=>cmd('unMute'),900)};const y=document.createElement('p');y.id='yuk';y.textContent=v.n+' açılıyor…';$('stage').replaceChildren(y,f);fit()}
+    f.onload=()=>{f.contentWindow?.postMessage('{"event":"listening"}','https://www.youtube-nocookie.com');cmd('addEventListener',['onError']);cmd('addEventListener',['onApiChange']);altN=0;altTek();if(sound)setTimeout(()=>cmd('unMute'),900)};const y=document.createElement('p');y.id='yuk';y.textContent=v.n+' açılıyor…';$('stage').replaceChildren(y,f);fit()}
   oynat(true);sesYaz();havaAl();document.title=[v.n,v.c].filter(Boolean).join(', ')+' · Boşver';
   $('wname').textContent=v.n;$('wtour').textContent=`${v.sec?'Video':'Kamera'} ${v.i+1} / ${v.len}`;$('wby').textContent='Çeken: '+v.by;$('wby').href=url;$('wq').textContent='';
   const M=MOD[W.ev],s=!M||W.ev==='mah';iw('wrand','rast',M?M.ras:'Rastgele şehir');
@@ -226,7 +228,7 @@ $('wprev').onclick=()=>pickWalk({wi:(W.wi|0)-1});$('wnext').onclick=()=>pickWalk
 const evRast=(m=W.ev)=>{const L=Object.entries(MOD[m].v).flatMap(([k,x])=>x.v.map((_,i)=>[k,i])),[k,i]=L[Math.floor(Math.random()*L.length)];return{ev:m,ek:k,wi:i}};
 $('wrand').onclick=()=>pickWalk(W.ev?evRast():{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0});
 $('seg').onclick=e=>{const g=e.target.dataset.g;if(g)pickWalk(g==='m'?{ev:'mah',kt:'',wi:0}:{nt:+g,ev:0,wi:0})};
-const sesTog=()=>{sound=!sound;cmd(sound?'unMute':'mute');sesYaz()};$('ts').onclick=$('vs').onclick=sesTog;
+const sesTog=()=>{sound=!sound;cmd(sound?'unMute':'mute');altTek();sesYaz()};$('ts').onclick=$('vs').onclick=sesTog;
 $('vd').onclick=$('pd').onclick=()=>{cmd(oyn?'pauseVideo':'playVideo');oynat(!oyn)};
 /* videoya tıklayınca klavye YouTube'a geçmesin, F ve M çalışmaya devam etsin */
 addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName==='IFRAME'){f.blur();window.focus()}},250));
@@ -277,7 +279,7 @@ $('pf').hidden=$('pd').hidden=$('ts').hidden=boxed;$('wfull').onclick=$('pf').on
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});
 addEventListener('keydown',e=>{if(!$('hrt').hidden||!document.body.classList.contains('walking')||boxed||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f')fullTog();else if(k==='m')sesTog();else if(k==='arrowright')$('wnext').click();else if(k==='arrowleft')$('wprev').click();else if(k===' '&&e.target===document.body){e.preventDefault();$('vd').click()}else if(e.key==='Escape'&&document.body.classList.contains('full')&&!document.fullscreenElement)full(false)});
 $('wshare').onclick=async()=>{const v=cur(),u=SITE+'#'+(W.ev==='mah'?'e-'+W.ek:W.ev||'y-'+W.wc);try{if(navigator.share)await navigator.share({title:'Boşver: '+v.n,url:u});else{await navigator.clipboard.writeText(u);toast('Bağlantı kopyalandı.')}}catch(e){if(e.name!=='AbortError')toast(u)}};
-addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;const ps=m.info?.playerState;if(ps===1||ps===2)oynat(ps===1);if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
+addEventListener('message',e=>{const f=$('stage').querySelector('iframe');if(!f||e.source!==f.contentWindow)return;try{const m=JSON.parse(e.data),q=HD[m.info?.playbackQuality];if(q)$('wq').textContent='Kalite: '+q;const ps=m.info?.playerState;if(ps===1||ps===2){if(ps===1&&!oyn)altTek();oynat(ps===1)}if(m.event==='onApiChange'&&altN++<60){clearTimeout(altO);altO=setTimeout(altYok,200)}if(m.event==='onError'){toast('Video açılmadı, sıradakine geçtim.');const v=cur();pickWalk(v.len>1?{wi:(W.wi|0)+1}:{wc:pick(pool().map(x=>x[0]),W.wc)||W.wc,wi:0})}}catch{}});
 
 /* Amerika sayfasından evlere giriş */
 $('evler').innerHTML=Object.entries(EVLER).map(([k,x])=>`<a href="#e-${k}">${x.n}</a>`).join('');
