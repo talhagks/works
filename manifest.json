@@ -1,4 +1,5 @@
 {
+ "id": "/works/",
  "name": "Boşver",
  "short_name": "Boşver",
  "lang": "tr",
@@ -6,18 +7,78 @@
  "display": "standalone",
  "background_color": "#05070d",
  "theme_color": "#05070d",
+ "scope": "./",
+ "description": "Sosyal medya yerine: dünyanın sokaklarında yürü, trenle gez, motive ol.",
  "icons": [
   {
    "src": "img/icon-192.png",
    "sizes": "192x192",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
   },
   {
    "src": "img/icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Dünya",
+   "url": "./#dunya",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tren",
+   "url": "./#tren",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Canlı",
+   "url": "./#canli",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "İlham",
+   "url": "./#ilham",
+   "icons": [
+    {
+     "src": "img/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }

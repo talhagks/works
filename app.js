@@ -296,7 +296,7 @@ function route(){
   document.querySelectorAll('.room').forEach(e=>e.hidden=e.id!=='r-'+r);document.body.classList.toggle('walking',r==='yuru');if(r!=='yuru'&&document.body.classList.contains('full'))fullTog();
   $('toast').hidden=true;if(!$('hrt').hidden)hKapat();document.title='Boşver';if(r==='yuru')walk();else $('stage').replaceChildren();if(r==='yer')open(PL[h]);else if(snd){snd=false;$('snd').setAttribute('aria-pressed','false');air()}
   $('nav').querySelectorAll('a').forEach(a=>{const c=a.getAttribute('href')==='#'+(r==='yer'||r==='yuru'?ka||'dunya':r);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(r==='ilham')story();else{otoDur();vKapat()}scrollTo(0,0);document.querySelector('aside').scrollTop=0}
-$('nav').innerHTML='<a href="#dunya"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ff5a3c"/><path d="M16 74L41 32l15 24 9-14 19 32z" fill="#05070d"/><circle cx="71" cy="26" r="8" fill="#05070d"/></svg>Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${ikon(r[0])}${r[1]}</a>`).join('')+'<span id="where" role="status"></span>';addEventListener('hashchange',route);
+$('nav').innerHTML='<a href="#dunya"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ff5a3c"/><path d="M16 74L41 32l15 24 9-14 19 32z" fill="#05070d"/><circle cx="71" cy="26" r="8" fill="#05070d"/></svg>Boşver</a>'+ROOMS.map(r=>`<a href="#${r[0]}">${ikon(r[0])}${r[1]}</a>`).join('')+'<span id="where" role="status"></span><button id="yuk1" hidden>Uygulamayı yükle</button>';addEventListener('hashchange',route);
 
 /* motivasyon videoları: düğmeler videonun altında, oynatıcı yürüyüştekiyle aynı ölçekte (en az 720p) */
 let vS=null,vOyn=false,vSur=0,vT=0,vAt=0,vC=[],vCs=0,vSuruk=false;
@@ -328,6 +328,12 @@ addEventListener('message',e=>{const f=vF();if(!f||e.source!==f.contentWindow)re
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('iv').classList.contains('tam'))vTam(false)});
 addEventListener('keydown',e=>{if($('iv').hidden||boxed||e.ctrlKey||e.metaKey||e.altKey||e.target.type==='range')return;const k=e.key.toLowerCase();if(k==='f')vTam();else if(k===' '&&e.target===document.body){e.preventDefault();$('ivo').click()}else if(k==='arrowright'&&vF())vGit(vT+10);else if(k==='arrowleft'&&vF())vGit(vT-10);else if(k==='escape'&&$('iv').classList.contains('tam'))vTam(false)});
 
+/* uygulama olarak yükleme (bilgisayar): tarayıcı izin veriyorsa tek tık, yoksa nasıl yapılacağı */
+let yukP=null;const uyg=matchMedia('(display-mode: standalone)'),yukYaz=()=>$('yuk1').hidden=boxed||uyg.matches;yukYaz();uyg.addEventListener('change',yukYaz);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();yukP=e;yukYaz()});addEventListener('appinstalled',()=>{yukP=null;$('yuk1').hidden=true;toast('Boşver yüklendi. Masaüstünden ya da Başlat menüsünden açabilirsin.')});
+$('yuk1').onclick=async()=>{if(yukP){const p=yukP;yukP=null;try{await p.prompt();return}catch{}}
+  const u=navigator.userAgent,y=/Edg\//.test(u)?'Sağ üstteki <b>üç noktaya</b> bas, <b>Uygulamalar</b>, sonra <b>Bu siteyi uygulama olarak yükle</b>.':/Firefox\//.test(u)?'Firefox bunu her bilgisayarda desteklemiyor. Siteyi <b>Chrome, Brave ya da Edge</b> ile açıp bu düğmeye yeniden bas.':/Chrome\//.test(u)?'Adres çubuğunun sağındaki <b>yükle simgesine</b> bas. Simge yoksa tarayıcı menüsünde <b>Yayınla, kaydet ve paylaş</b>, sonra <b>Sayfayı uygulama olarak yükle</b>.':'Siteyi <b>Chrome, Brave ya da Edge</b> ile açıp bu düğmeye yeniden bas.';
+  $('yukm').innerHTML=y;$('yukd').showModal()};
 function start(d){
   Object.assign(W,ls('w')||{},d?.W||{});
   $('newU').value=W.nu||'';render();route()}

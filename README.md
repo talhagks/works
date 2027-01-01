@@ -14,3 +14,6 @@ Dosyalar: `walks.js` videolar, `places.js` yerler, `photos.js` fotoğraf metinle
 Kayıtlar claude.ai üzerinde kişiye özel veritabanında, başka yerde açılırsa o tarayıcıda (localStorage) tutulur.
 
 JavaScript dosyalarından biri değişince yayından önce `./surum.sh` çalıştır.
+
+
+Bilgisayarda uygulama olarak: siteyi Chrome, Brave ya da Edge ile aç, sağ üstteki **Uygulamayı yükle** düğmesine bas.
