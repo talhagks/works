@@ -26,13 +26,6 @@ jobs:
           Get-ChildItem -Recurse yayin, cikti | Select-Object FullName, Length | Format-Table -AutoSize -Wrap
       - name: Gerçek Windows'ta dene
         run: .\dene.ps1
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sonuc
-          path: |
-            masaustu/foto
-            masaustu/cikti
       - name: İndirilebilir yap
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |

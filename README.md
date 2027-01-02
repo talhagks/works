@@ -16,4 +16,4 @@ Kayıtlar claude.ai üzerinde kişiye özel veritabanında, başka yerde açıl�
 JavaScript dosyalarından biri değişince yayından önce `./surum.sh` çalıştır.
 
 
-Bilgisayarda uygulama olarak: siteyi Chrome, Brave ya da Edge ile aç, sağ üstteki **Uygulamayı yükle** düğmesine bas.
+**Windows uygulaması**: [Bosver-Kurulum.exe](https://github.com/talhagks/works/releases/latest/download/Bosver-Kurulum.exe). Kaynağı `masaustu/`, her değişiklikte GitHub Actions gerçek Windows'ta derleyip dener. Diğer bilgisayarlarda Chrome, Brave ya da Edge ile sitedeki **Uygulamayı yükle** düğmesi.

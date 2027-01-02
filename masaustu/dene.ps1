@@ -1,9 +1,8 @@
 ﻿# Kurulumu gerçek Windows'ta dener: kur, aç, içeriğe bak, tam ekran, kaldır
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-function Foto($ad){$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($i);$g.CopyFromScreen(0,0,0,0,$i.Size);$i.Save("$PWD\foto\$ad.png")}
+function Foto($ad){$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($i);$g.CopyFromScreen(0,0,0,0,$i.Size);$k=New-Object Drawing.Bitmap $i,800,([int](800*$b.Height/$b.Width));$m=New-Object IO.MemoryStream;$k.Save($m,[Drawing.Imaging.ImageFormat]::Jpeg);"FOTO $ad "+[Convert]::ToBase64String($m.ToArray())}
 function Bak($ne,$iyi){if($iyi){"tamam $ne"}else{throw "HATA $ne"}}
-mkdir foto -Force|Out-Null
 Start-Process cikti\Bosver-Kurulum.exe '/VERYSILENT /SUPPRESSMSGBOXES' -Wait
 $exe="$env:LOCALAPPDATA\Programs\Bosver\Bosver.exe"
 Bak 'kuruldu' (Test-Path $exe)

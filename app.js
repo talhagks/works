@@ -328,10 +328,12 @@ addEventListener('message',e=>{const f=vF();if(!f||e.source!==f.contentWindow)re
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('iv').classList.contains('tam'))vTam(false)});
 addEventListener('keydown',e=>{if($('iv').hidden||boxed||e.ctrlKey||e.metaKey||e.altKey||e.target.type==='range')return;const k=e.key.toLowerCase();if(k==='f')vTam();else if(k===' '&&e.target===document.body){e.preventDefault();$('ivo').click()}else if(k==='arrowright'&&vF())vGit(vT+10);else if(k==='arrowleft'&&vF())vGit(vT-10);else if(k==='escape'&&$('iv').classList.contains('tam'))vTam(false)});
 
-/* uygulama olarak yükleme (bilgisayar): tarayıcı izin veriyorsa tek tık, yoksa nasıl yapılacağı */
-let yukP=null;const uyg=matchMedia('(display-mode: standalone)'),yukYaz=()=>$('yuk1').hidden=boxed||uyg.matches;yukYaz();uyg.addEventListener('change',yukYaz);
+/* uygulama: Windows'ta kurulum dosyası iner (masaustu/), diğer bilgisayarlarda tarayıcıdan yüklenir */
+let yukP=null;const uyg=matchMedia('(display-mode: standalone)'),yukYaz=()=>$('yuk1').hidden=boxed||uyg.matches||!!window.bosverApp;yukYaz();uyg.addEventListener('change',yukYaz);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();yukP=e;yukYaz()});addEventListener('appinstalled',()=>{yukP=null;$('yuk1').hidden=true;toast('Boşver yüklendi. Masaüstünden ya da Başlat menüsünden açabilirsin.')});
-$('yuk1').onclick=async()=>{if(yukP){const p=yukP;yukP=null;try{await p.prompt();return}catch{}}
+const WIN=/Windows/.test(navigator.userAgent),EXE='https://github.com/talhagks/works/releases/latest/download/Bosver-Kurulum.exe';if(WIN)$('yuk1').textContent='Uygulamayı indir';
+$('yuk1').onclick=async()=>{if(WIN){$('yukm').innerHTML=`İndirme başladı. Bitince <b>Bosver-Kurulum</b> dosyasını aç, <b>Kur</b> de. Windows uyarı gösterirse <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b>. İnmediyse <a href="${EXE}">buradan indir</a>.`;$('yukd').showModal();location.href=EXE;return}
+  if(yukP){const p=yukP;yukP=null;try{await p.prompt();return}catch{}}
   const u=navigator.userAgent,y=/Edg\//.test(u)?'Sağ üstteki <b>üç noktaya</b> bas, <b>Uygulamalar</b>, sonra <b>Bu siteyi uygulama olarak yükle</b>.':/Firefox\//.test(u)?'Firefox bunu her bilgisayarda desteklemiyor. Siteyi <b>Chrome, Brave ya da Edge</b> ile açıp bu düğmeye yeniden bas.':/Chrome\//.test(u)?'Adres çubuğunun sağındaki <b>yükle simgesine</b> bas. Simge yoksa tarayıcı menüsünde <b>Yayınla, kaydet ve paylaş</b>, sonra <b>Sayfayı uygulama olarak yükle</b>.':'Siteyi <b>Chrome, Brave ya da Edge</b> ile açıp bu düğmeye yeniden bas.';
   $('yukm').innerHTML=y;$('yukd').showModal()};
 function start(d){

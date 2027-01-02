@@ -39,7 +39,7 @@ static class Program
 
 class Pencere : Form
 {
-    const string Site = "https://talhagks.github.io/works/";
+    new const string Site = "https://talhagks.github.io/works/";
     static readonly string Klasor = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bosver");
     static readonly string Yer = Path.Combine(Klasor, "pencere.txt");
     readonly WebView2 web = new WebView2 { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(5, 7, 13) };
