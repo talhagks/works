@@ -1,0 +1,42 @@
+name: Windows uygulaması
+on:
+  push:
+    branches: [claude/exciting-maxwell-gwh59i]
+    paths: ['masaustu/**', '.github/workflows/masaustu.yml']
+permissions:
+  contents: write
+jobs:
+  kur:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults: {run: {working-directory: masaustu, shell: pwsh}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle
+        run: |
+          dotnet publish Bosver.csproj -c Release -o yayin
+          if ($LASTEXITCODE) { exit 1 }
+          Remove-Item yayin\*.xml, yayin\*Wpf* -ErrorAction SilentlyContinue
+          Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile MicrosoftEdgeWebview2Setup.exe
+          if ((Get-AuthenticodeSignature MicrosoftEdgeWebview2Setup.exe).Status -ne 'Valid') { throw 'imza gecersiz' }
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc kur.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem -Recurse yayin, cikti | Select-Object FullName, Length | Format-Table -AutoSize -Wrap
+      - name: Gerçek Windows'ta dene
+        run: .\dene.ps1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonuc
+          path: |
+            masaustu/foto
+            masaustu/cikti
+      - name: İndirilebilir yap
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release view v1.0 2>$null
+          if ($LASTEXITCODE) { gh release create v1.0 cikti\Bosver-Kurulum.exe --target $env:GITHUB_SHA --title 'Boşver 1.0' --notes 'Windows 10 ve 11 için. Bosver-Kurulum.exe dosyasını indirip aç.' }
+          else { gh release upload v1.0 cikti\Bosver-Kurulum.exe --clobber }
+          exit $LASTEXITCODE
